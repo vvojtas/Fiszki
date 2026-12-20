@@ -5,7 +5,7 @@ description: Create a new flashcard deck (dataset, set, zestaw) in datasets/ fro
 
 # Create a flashcard deck
 
-You are building a deck of English/Polish flashcards for a 7-year-old beginner reader. The parent manages the cards. The format and rules are in `datasets/README.md`. Read it first. The requirements are in `openspec/specs/flashcard-datasets/spec.md`, or `openspec/changes/add-flashcard-datasets/specs/` while that change is open.
+You are building a deck of English/Polish flashcards for a 7-year-old beginner reader. The parent manages the cards. The format and rules are in `datasets/README.md`. Read it first. The requirements are in `openspec/specs/flashcard-datasets/spec.md`.
 
 Run every command from the repository root. For Python, use the repository's virtual environment if it exists (`.venv\Scripts\python` on Windows, `.venv/bin/python` elsewhere); otherwise use `python`. Do not commit or push unless the parent asks.
 
