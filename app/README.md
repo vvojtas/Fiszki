@@ -53,7 +53,9 @@ The app is published to Cloudflare Pages only when you publish a GitHub release.
 
 ### Publish a version
 
-On GitHub: Releases → Draft a new release → create a tag such as `v1` on `main` → Publish release. The *Publish app* action builds that tag (tests and dataset check included) and uploads it. To publish an older release again, run the action by hand from the Actions tab with its tag.
+On GitHub: Releases → Draft a new release → create a tag such as `v1` on `main` → Publish release.
+
+To try a version before merging, make a release from the feature branch with a tag such as `v1-test` and tick *Set as a pre-release*. It goes to the preview address (`https://preview.fiszki.pages.dev`) and leaves the live app alone. The *Publish app* action builds that tag (tests and dataset check included) and uploads it. To publish an older release again, run the action by hand from the Actions tab with its tag.
 
 ## Install on the phone
 
