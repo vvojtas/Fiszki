@@ -5,3 +5,6 @@
 __pycache__/
 .venv/
 .pytest_cache/
+
+# Flashcard datasets: audio batches kept only until recorded
+datasets/*.audio.csv

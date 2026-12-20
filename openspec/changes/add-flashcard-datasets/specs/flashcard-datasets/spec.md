@@ -156,7 +156,7 @@ A check script SHALL read every deck in `datasets/` and report every rule violat
 - **THEN** it reports how many decks and cards it checked and exits with a success status
 
 #### Scenario: Several problems at once
-- **GIVEN** one deck has a missing recording and another has an unknown source
+- **GIVEN** one deck has a missing recording and another has an empty source
 - **WHEN** the parent runs the check script
 - **THEN** both problems are reported and the script exits with a failure status
 
