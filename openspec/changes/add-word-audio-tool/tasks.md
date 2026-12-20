@@ -18,7 +18,7 @@
 
 ## 4. Integration check
 
-- [ ] 4.1 On the parent's Windows PC (needs their Google key and speakers; cannot run in CI or a cloud session): generate "sheep dog" with `en-gb-default` and "owczarek" with `pl-default`, play both files, re-run to see "skipped", and re-run with `--force` to see "created"; done when the parent confirms the audio sounds right
+- [x] 4.1 On the parent's Windows PC (needs their Google key and speakers; cannot run in CI or a cloud session): generate "sheep dog" with `en-gb-default` and "owczarek" with `pl-default`, play both files, re-run to see "skipped", and re-run with `--force` to see "created"; done when the parent confirms the audio sounds right
 
 ## Workflow follow-up
 
