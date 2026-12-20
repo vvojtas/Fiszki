@@ -33,6 +33,12 @@ The build stops with the check's message if any deck in `datasets/` is broken. E
   ```
 
   Add `--force` to record it again. Without the file the app skips the word.
+- **"Super moc, aktywacja!"**: `public/sounds/pl/super_moc_aktywacja.mp3`, the child superhero mascot's catchphrase, in the mascot voice `pl-mascot`. The app doesn't play it yet. Record it from the repository folder:
+
+  ```
+  python tools/word_audio/word_audio.py --voice pl-mascot --text "Super moc, aktywacja!" --out app/public/sounds/pl/super_moc_aktywacja.mp3
+  ```
+
 - **Reward pictures**: put free-licensed pictures (SVG, PNG, JPG, WebP) in `public/rewards/` and list each in `public/rewards/CREDITS.md` with its source address, author and licence. Good sources: Wikimedia Commons (CC0 or public domain), Openclipart (public domain), Pixabay. Square or nearly square pictures look best. Each run picks one at random; with none, the app uses its built-in rocket.
 - The triumph and wrong sounds are made in the browser (`src/audio/engine.ts`), so no files are needed.
 
