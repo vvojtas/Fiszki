@@ -11,7 +11,7 @@ All text the app shows to the child, other than the English words on cards, SHAL
 
 #### Scenario: Buttons in Polish
 - **WHEN** the child sees any screen of the app
-- **THEN** buttons and messages are in Polish, for example "Start", "Wybierz zestaw", "Odwróć", "Dobrze" and "Jeszcze nie"
+- **THEN** buttons and messages are in Polish, for example "Start", "Wybierz zestaw", "Sprawdź", "Odwróć", "Dobrze" and "Jeszcze nie"
 
 ### Requirement: Start screen
 The app SHALL open on a start screen with a single "Start" button that leads to deck selection.
@@ -81,16 +81,16 @@ When a side of a card comes into view, its word SHALL play once in that side's l
 - **THEN** the Polish recording "oczy" plays again
 
 ### Requirement: Flipping the card
-Each card side shown SHALL have an "Odwróć" button that turns the card to its other side. The child SHALL be able to flip the card any number of times; each flip plays the audio of the side that comes into view.
+A new card side SHALL show a "Sprawdź" button that turns the card to its other side. After the first turn the button SHALL read "Odwróć" and turn the card again. The child SHALL be able to turn the card any number of times; each turn plays the audio of the side that comes into view.
 
 #### Scenario: First flip
 - **GIVEN** the Polish side of "eyes/oczy" is shown
-- **WHEN** the child presses "Odwróć"
-- **THEN** the card turns to the English side and the English recording "eyes" plays
+- **WHEN** the child presses "Sprawdź"
+- **THEN** the card turns to the English side, the English recording "eyes" plays, and the button now reads "Odwróć"
 
 #### Scenario: Flipping back
-- **GIVEN** the card has been flipped to the English side
-- **WHEN** the child presses "Odwróć" again
+- **GIVEN** the card has been turned to the English side
+- **WHEN** the child presses "Odwróć"
 - **THEN** the card turns back to the Polish side and the Polish recording "oczy" plays
 
 ### Requirement: Answer buttons after a flip
@@ -106,7 +106,7 @@ The answer buttons, a green "Dobrze" and a red "Jeszcze nie", SHALL be hidden un
 - **THEN** "Dobrze" and "Jeszcze nie" are visible
 
 ### Requirement: Correct answer
-When the child presses "Dobrze", the app SHALL play a triumph sound, remove that card side from the run, increase the progress, and then show the next card side.
+When the child presses "Dobrze", the app SHALL play a triumph sound, remove that card side from the run, show the progress reveal described in "Progress reveal after a correct answer", and then show the next card side.
 
 #### Scenario: Pressing Dobrze
 - **GIVEN** a run with 26 card sides left, on the Polish side of "eyes/oczy"
@@ -140,17 +140,33 @@ A card side answered with "Jeszcze nie" SHALL come back after 3 to 5 other card 
 - **THEN** the same side is shown again
 
 ### Requirement: Reward picture progress
-Each run SHALL pick one reward picture at random from the reward pool and show it as the progress bar. The picture SHALL start hidden and uncover in equal steps, one per "Dobrze", so that it is fully shown when the run ends.
+Each run SHALL pick one reward picture at random from the reward pool as its progress picture. The picture SHALL start covered and uncover in steps, one per "Dobrze", so that the uncovered part grows with the share of card sides answered and the picture is fully uncovered when the run ends.
 
 #### Scenario: Picture uncovers with progress
 - **GIVEN** a run of 26 card sides
 - **WHEN** the child has answered 13 of them with "Dobrze"
-- **THEN** half of the reward picture is uncovered
+- **THEN** about half of the reward picture is uncovered
 
 #### Scenario: Random picture
 - **GIVEN** a reward pool with several pictures
 - **WHEN** the child starts several runs
 - **THEN** the reward picture is chosen at random for each run
+
+### Requirement: Progress miniature
+During a run the progress picture SHALL be shown as a small miniature beside the card, in its current state. Tapping the miniature SHALL open the progress picture large over the card; tapping the large picture SHALL close it and return to the same card side, unchanged.
+
+#### Scenario: Looking at the progress
+- **GIVEN** a run in progress with part of the reward picture uncovered
+- **WHEN** the child taps the miniature
+- **THEN** the progress picture opens large with the same parts uncovered, and closes back to the same card side when tapped
+
+### Requirement: Progress reveal after a correct answer
+After "Dobrze", the app SHALL open the progress picture large and animate the newly uncovered part, then close it on its own and show the next card side.
+
+#### Scenario: Animated reveal
+- **GIVEN** a run with 10 of 26 steps uncovered
+- **WHEN** the child presses "Dobrze"
+- **THEN** the large progress picture opens, the 11th step uncovers with an animation, and the next card side is shown after the picture closes
 
 ### Requirement: End of run
 When the last card side is answered with "Dobrze", the app SHALL show the whole reward picture with a celebration and a Polish message, and SHALL offer to go back to deck selection.

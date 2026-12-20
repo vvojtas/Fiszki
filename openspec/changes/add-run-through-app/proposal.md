@@ -8,10 +8,10 @@ The decks, pictures and recordings exist, but the child has no way to practise w
 
 - A new web app with a Polish interface: start screen, deck selection, one run through the chosen deck, and an end screen.
 - Each card is shown twice in one run, once from the Polish side and once from the English side, in random order.
-- The "check yourself" game: the child reads the side, says the other side aloud, flips the card, and marks the answer with "Dobrze" or "Jeszcze nie".
-- "Dobrze" removes that side from the run, plays a triumph sound and uncovers more of a reward picture. "Jeszcze nie" plays a short wrong sound, then "<word> oznacza <word>", and the side comes back a few cards later.
+- The "check yourself" game: the child reads the side, says the other side aloud, presses "Sprawdź" to turn the card (then "Odwróć" to turn it again), and marks the answer with "Dobrze" or "Jeszcze nie".
+- "Dobrze" removes that side from the run, plays a triumph sound and uncovers more of a reward picture, shown large with an animation; during the run a miniature of it can be tapped to see it large. "Jeszcze nie" plays a short wrong sound, then "<word> oznacza <word>", and the side comes back a few cards later.
 - Reward pictures: a pool of free-licensed pictures; each run picks one at random.
-- The app can be installed from a free HTTPS host to the phone's home screen and then works offline.
+- A new version is published to a free HTTPS host only when a GitHub release is made; the app can be installed from there to the phone's home screen and then works offline.
 - One new recording, the Polish word "oznacza", made with the existing Polish voice.
 - Nothing is saved between runs. Statistics and smarter practice are left for later changes.
 - Out of scope: superhero theme, character animations, statistics, deck editing in the app.

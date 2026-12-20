@@ -38,8 +38,8 @@ app/
 ### Decks built at build time
 `scripts/build-decks.mjs` runs before `vite build`: it first runs `python tools/check_datasets/check_datasets.py` (stop on failure), then reads `datasets/*.yaml` with `js-yaml`, writes `decks.json` (id, name, cards with labels and media paths), and copies only the linked media into the build output. Shared media between decks is copied once. Alternative of parsing YAML in the browser was rejected: it ships a parser and skips the check.
 
-### Hosting: Cloudflare Pages with Git integration
-Cloudflare Pages builds from a private GitHub repository on its free plan and serves over HTTPS. Build command roughly `pip install pyyaml && cd app && npm ci && npm run build`, output `app/dist`. Each push to `main` publishes; other branches get preview addresses. Alternatives: GitHub Pages (free only for public repositories); Netlify (similar, kept as fallback). The parent connects the repository once in the Cloudflare dashboard; exact build settings are confirmed during that setup.
+### Hosting: Cloudflare Pages, deployed from GitHub releases
+Cloudflare Pages serves the app over HTTPS on its free plan. Publishing happens only on a GitHub release (spec: Published only from a release): a GitHub Actions workflow on `release: published` checks out the release tag, installs Python and Node, runs `npm ci && npm run build` in `app/` (which runs the dataset check), and uploads `app/dist` with `wrangler pages deploy` to the production branch. The Cloudflare project uses direct upload, not Git integration, so pushes to `main` never publish. The workflow needs two repository secrets, a Cloudflare API token limited to Pages edit and the account id; the parent creates them once. A manual `workflow_dispatch` with a tag input allows re-publishing an older release for rollback. Alternatives: Cloudflare Git integration with `main` as production branch (rejected: publishes on every merge); GitHub Pages (free only for public repositories); Netlify (kept as fallback).
 
 ### Offline and updates
 Workbox precaches the whole build (app, `decks.json`, media, rewards, sounds); total size is small. The service worker does not take over mid-session: a new version installs in the background and becomes active the next time the app is opened, so a run is never interrupted (spec: Updates reach the phone).
@@ -54,7 +54,9 @@ Web Audio API: recordings are decoded once per run into buffers, which gives rel
 Made once with `tools/word_audio/word_audio.py` and the default Polish voice, stored in `app/public/sounds/pl/`. It needs the Google key, so it is recorded on the parent's PC.
 
 ### Reward reveal
-The reward picture is covered by a grid of tiles, as many as there are card sides in the run (26 for a 13-card deck, laid out to the picture's shape). Each "Dobrze" flips one random tile away with a short animation, so the reveal is visibly progressive and slightly surprising. On the last tile the full picture is shown with a confetti burst (canvas, no asset). Reward pictures come from free-licensed sources (Wikimedia Commons CC0/public domain, Openclipart, Pixabay-style free licences); each is listed in `public/rewards/CREDITS.md` with source, author and licence. The cloud workspace cannot reach image sites, so pictures are downloaded on the parent's PC.
+The run has S = 2 x N steps (one per "Dobrze"). The picture is covered by an R x C grid of tiles chosen as the smallest grid with R x C >= S whose shape is closest to the picture's aspect ratio (26 steps on a square picture: 6 x 5 = 30 tiles; 24 steps: 5 x 5 = 25). The tiles are shuffled into a reveal order and split into S groups whose sizes differ by at most one, so each step uncovers 1 or 2 tiles (for 26 steps on 30 tiles: 22 steps uncover 1 tile and 4 steps uncover 2). The steps that uncover 2 tiles are spread at random, and the last step always uncovers whatever is left, so the picture is complete exactly at the end. This keeps every step visible and the uncovered area within one tile of the exact share. Considered: exactly S irregular pieces (jigsaw or Voronoi shapes), more striking but harder to draw and test; kept as a later theming option.
+
+During a run a miniature of the covered picture sits in a corner; tapping it opens the large view. After "Dobrze" the large view opens by itself, the step's tiles flip away (short 3D flip with a sparkle), and the view closes after about one second; the next card side then appears. On the last step the full picture stays with a confetti burst (canvas, no asset). Reward pictures come from free-licensed sources (Wikimedia Commons CC0/public domain, Openclipart, Pixabay-style free licences); each is listed in `public/rewards/CREDITS.md` with source, author and licence. The cloud workspace cannot reach image sites, so pictures are downloaded on the parent's PC.
 
 ### Card flip
 CSS 3D transform (`rotateY`) with front and back faces; the starting side is the front. Layout uses CSS grid with viewport units so it fits a phone held upright and a PC window.
@@ -63,10 +65,10 @@ CSS 3D transform (`rotateY`) with front and back faces; the starting side is the
 
 - [Browser storage can be cleared by Android under storage pressure] -> The app re-downloads everything on next online open; data is small.
 - [Cloudflare free-plan terms or build image change] -> The output is a plain static folder; any static host (Netlify, GitHub Pages if the repo goes public) works with the same build.
-- [Build needs Python for the dataset check] -> Cloudflare's build image includes Python; if that changes, the check moves to a GitHub Actions step and the host build skips it.
+- [Cloudflare API token stored as a GitHub secret] -> Token scoped to Pages edit on one account only; rotate if leaked.
 - [Synthesised sounds may feel plain] -> Isolated behind one function each; swap for free sound files later.
 - [Reward picture licences misread] -> Only CC0/public domain or clearly free-use licences, recorded per picture.
 
 ## Migration Plan
 
-New app; nothing to migrate. Rollback is redeploying an earlier build from the Cloudflare dashboard.
+New app; nothing to migrate. Rollback is re-running the publish workflow for an earlier release tag, or redeploying an earlier build from the Cloudflare dashboard.

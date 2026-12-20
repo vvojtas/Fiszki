@@ -11,7 +11,7 @@ The app SHALL run in current Chrome on Android and in current Chrome, Edge and F
 
 #### Scenario: Phone held upright
 - **WHEN** a card side is shown on a phone held upright
-- **THEN** the card, the flip button, the answer buttons and the progress picture all fit on the screen
+- **THEN** the card, the flip button, the answer buttons and the progress miniature all fit on the screen
 
 #### Scenario: PC window
 - **WHEN** a card side is shown in a PC browser window
@@ -36,6 +36,18 @@ The app SHALL be published as a static website over HTTPS on a free host, with t
 #### Scenario: Opening the published app
 - **WHEN** the parent opens the app's address in a phone browser
 - **THEN** the start screen is shown over HTTPS
+
+### Requirement: Published only from a release
+A new version of the app SHALL be published only when the parent publishes a GitHub release. Pushes and merges to any branch, including `main`, SHALL NOT change the published app.
+
+#### Scenario: Merge without a release
+- **GIVEN** the published app was built from release `v1`
+- **WHEN** a pull request is merged into `main` and no release is made
+- **THEN** the published app is still the `v1` version
+
+#### Scenario: New release
+- **WHEN** the parent publishes release `v2` on GitHub
+- **THEN** the app is built from the `v2` tag and published, and the build stops without publishing if the dataset check fails
 
 ### Requirement: Installable on the phone
 The app SHALL be installable to the phone's home screen, and once installed SHALL open full screen like an app, with its own name and icon.
