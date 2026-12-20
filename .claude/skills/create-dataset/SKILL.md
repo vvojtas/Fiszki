@@ -26,7 +26,7 @@ Ask for anything missing in one short message. If `datasets/<id>.yaml` already e
 List every card in every existing deck:
 
 ```
-python -c "import yaml,pathlib; [print(p.name, c.get('id'), c.get('key'), c.get('en'), c.get('pl'), c.get('image'), c.get('audio_en'), c.get('audio_pl'), sep=' | ') for p in sorted(pathlib.Path('datasets').glob('*.yaml')) for c in (yaml.safe_load(p.read_text(encoding='utf-8')) or {}).get('cards') or []]"
+python -c "import yaml,pathlib; [print(p.name, c.get('id'), c.get('key'), c.get('en'), c.get('pl'), c.get('image'), c.get('audio_en'), c.get('audio_pl'), sep=' | ') for p in sorted(pathlib.Path('datasets').glob('*.yaml')) for c in (yaml.load(p.read_text(encoding='utf-8'), Loader=yaml.BaseLoader) or {}).get('cards') or []]"
 ```
 
 For each English word, compare it with the `en` labels (ignore case and surrounding spaces):
@@ -72,18 +72,18 @@ If the key already exists with different labels (a word with two meanings, such 
 
 ## 4. Write the deck file
 
-Write `datasets/<id>.yaml` as UTF-8, using exactly these fields (any other field is an error):
+Write `datasets/<id>.yaml` as UTF-8, using exactly these fields (any other field is an error). Always put `name`, `en` and `pl` in double quotes: unquoted, YAML turns words like `on`, `off`, `yes` and `no`, and numbers, into true/false or a number, and the check then fails.
 
 ```yaml
 id: tig-2
-name: Tiger 2, unit 1
+name: "Tiger 2, unit 1"
 date: 2026-12-20
 source: szkoła
 cards:
   - id: tig-2-1
     key: lion.lew
-    en: lion
-    pl: lew
+    en: "lion"
+    pl: "lew"
     image: media/tig-1/images/lion.lew.svg
     audio_en: media/tig-1/audio/en/lion.mp3
     audio_pl: media/tig-1/audio/pl/lew.mp3

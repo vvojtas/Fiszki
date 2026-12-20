@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import re
 import sys
 from dataclasses import dataclass, field
@@ -58,6 +59,12 @@ class CardRef:
     pl: str
 
 
+def _yaml_text(value: Any) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    return str(value)
+
+
 def _is_text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
@@ -93,6 +100,35 @@ def _check_link(value: Any, datasets_dir: Path) -> str | None:
         return f"link '{value}' must stay inside the datasets folder"
     if not target.is_file():
         return f"file '{value}' does not exist"
+    actual = _case_mismatch(datasets_dir, posix.parts)
+    if actual:
+        return f"link '{value}' differs in upper/lower case from the file on disk '{actual}'"
+    return None
+
+
+def _case_mismatch(datasets_dir: Path, parts: tuple[str, ...]) -> str | None:
+    """Return the real path if a link only matches because the file system ignores case."""
+    current = datasets_dir
+    real: list[str] = []
+    for part in parts:
+        if part in (".", ""):
+            continue
+        if part == "..":
+            current = current.parent
+            real.append(part)
+            continue
+        try:
+            names = os.listdir(current)
+        except OSError:
+            return None
+        if part not in names:
+            match = next((n for n in names if n.lower() == part.lower()), None)
+            if match is None:
+                return None
+            real.append(match)
+            return "/".join(real + list(parts[len(real):]))
+        real.append(part)
+        current = current / part
     return None
 
 
@@ -134,7 +170,15 @@ def check_card(
         report.problem(file, "card id must be text, for example tig-1-1", label)
 
     for name in ("en", "pl"):
-        if name in card and card[name] is not None and not _is_text(card[name]):
+        value = card.get(name)
+        if isinstance(value, (bool, int, float)):
+            report.problem(
+                file,
+                f"'{name}' was read as {_yaml_text(value)}, not as text (YAML turns unquoted on, off, "
+                f'yes, no and numbers into values); put the label in double quotes, for example {name}: "on"',
+                label,
+            )
+        elif name in card and value is not None and not _is_text(value):
             report.problem(file, f"'{name}' must be a non-empty word or phrase", label)
 
     key = card.get("key")
@@ -171,6 +215,10 @@ def check_deck(path: Path, datasets_dir: Path, report: Report, pairs: dict[str, 
         detail = " ".join(str(exc).split())
         report.problem(file, f"is not valid YAML: {detail}")
         return
+    except (ValueError, TypeError) as exc:
+        # PyYAML builds dates while parsing: `date: 2026-02-30` raises ValueError here.
+        report.problem(file, f"is not valid YAML: {exc} (check the date)")
+        return
     except OSError as exc:
         report.problem(file, f"could not be read: {exc}")
         return
@@ -205,7 +253,7 @@ def check_deck(path: Path, datasets_dir: Path, report: Report, pairs: dict[str, 
     if date is not None and not _check_date(date):
         report.problem(file, f"date '{date}' must be a calendar date written YYYY-MM-DD")
 
-    if "source" in data:
+    if data.get("source") is not None:
         source = data["source"]
         if not _is_text(source):
             report.problem(file, "source is empty")

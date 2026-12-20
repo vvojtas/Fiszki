@@ -15,20 +15,22 @@ python tools/check_datasets/check_datasets.py
 ```yaml
 # datasets/tig-1.yaml
 id: tig-1                 # short id: lowercase letters, digits, hyphens; same as the file name
-name: Tiger 1, unit 1
+name: "Tiger 1, unit 1"
 date: 2026-12-20          # YYYY-MM-DD
 source: szkoła            # known: szkoła, dodatkowe (other values are allowed, the check prints a note)
 cards:
   - id: tig-1-1           # deck id, hyphen, number
     key: eraser.gumka     # the EN/PL pair, the same in every deck
-    en: eraser
-    pl: gumka
+    en: "eraser"          # labels always in double quotes
+    pl: "gumka"
     image: media/tig-1/images/eraser.gumka.svg
     audio_en: media/tig-1/audio/en/eraser.mp3
     audio_pl: media/tig-1/audio/pl/gumka.mp3
 ```
 
 All fields are required, and any other field is reported as an error. Save files as UTF-8.
+
+Put `name`, `en` and `pl` in double quotes. Without quotes, YAML reads words like `on`, `off`, `yes` and `no` as true/false and numbers as numbers, and the check reports them.
 
 ## Pair key
 

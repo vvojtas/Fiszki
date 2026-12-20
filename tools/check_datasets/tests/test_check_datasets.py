@@ -338,3 +338,62 @@ def test_missing_folder(tmp_path, capsys):
 def test_repository_datasets_folder_passes(capsys):
     code = check_datasets.run([])
     assert code == 0, capsys.readouterr().out
+
+
+# ---------------------------------------------------------------- review fixes
+
+
+def test_impossible_date_is_reported_and_others_checked(ds, capsys):
+    (ds / "bad-1.yaml").write_text("id: bad-1\nname: x\ndate: 2026-02-30\nsource: szkoła\ncards: []\n", encoding="utf-8")
+    write(ds, "tig-1", deck("tig-1", [lion()], source=""))
+    code, out = check(ds, capsys)
+    assert code == 1
+    assert "bad-1.yaml: is not valid YAML:" in out and "date" in out
+    assert "tig-1.yaml: source is empty" in out
+
+
+@pytest.mark.parametrize("word", ["on", "off", "yes", "no", "y", "n", "true", "10"])
+def test_unquoted_yaml_keyword_label_explained(ds, capsys, word):
+    write(ds, "tig-1", deck("tig-1", [lion()]))
+    p = ds / "tig-1.yaml"
+    p.write_text(p.read_text(encoding="utf-8").replace("en: lion", f"en: {word}"), encoding="utf-8")
+    code, out = check(ds, capsys)
+    if word in ("y", "n"):  # PyYAML keeps y/n as text
+        assert code == 0, out
+        return
+    assert code == 1
+    assert "tig-1-1: 'en' was read as" in out and "put the label in double quotes" in out
+
+
+def test_quoted_keyword_label_is_fine(ds, capsys):
+    write(ds, "tig-1", deck("tig-1", [card("tig-1", 1, "on", "na", "on.na")]))
+    assert '"on"' in (ds / "tig-1.yaml").read_text(encoding="utf-8") or "'on'" in (ds / "tig-1.yaml").read_text(encoding="utf-8")
+    code, out = check(ds, capsys)
+    assert code == 0, out
+
+
+def test_empty_source_value_reported_once(ds, capsys):
+    write(ds, "tig-1", deck("tig-1", [lion()]))
+    p = ds / "tig-1.yaml"
+    p.write_text(p.read_text(encoding="utf-8").replace("source: szkoła", "source:"), encoding="utf-8")
+    code, out = check(ds, capsys)
+    assert code == 1
+    assert out.count("source") == 1 and "missing field 'source'" in out
+
+
+def test_link_case_must_match_file_on_disk(ds, capsys):
+    write(ds, "tig-1", deck("tig-1", [lion()]))
+    real = ds / "media/tig-1/audio/en/lion.mp3"
+    real.rename(real.with_name("Lion.mp3"))
+    code, out = check(ds, capsys)
+    assert code == 1
+    assert "audio_en:" in out
+    # case-insensitive file systems (Windows) report the case mismatch, others a missing file
+    assert "Lion.mp3" in out or "does not exist" in out
+
+
+def test_case_mismatch_helper_finds_real_name(ds):
+    (ds / "media/tig-1/audio/en").mkdir(parents=True)
+    (ds / "media/tig-1/audio/en/Lion.mp3").write_bytes(b"x")
+    assert check_datasets._case_mismatch(ds, ("media", "tig-1", "audio", "en", "lion.mp3")) == "media/tig-1/audio/en/Lion.mp3"
+    assert check_datasets._case_mismatch(ds, ("media", "tig-1", "audio", "en", "Lion.mp3")) is None
