@@ -27,7 +27,7 @@
 
 ## 5. Reward pictures
 
-- [ ] 5.1 Download at least 5 free-licensed, child-friendly reward pictures on the parent's PC into `app/public/rewards/` and list source, author and licence of each in `CREDITS.md`; verify every picture has a CREDITS entry and the parent approves the selection
+- [x] 5.1 Download at least 5 free-licensed, child-friendly reward pictures on the parent's PC into `app/public/rewards/` and list source, author and licence of each in `CREDITS.md`; verify every picture has a CREDITS entry and the parent approves the selection
 
 ## 6. Install, offline and publishing
 
