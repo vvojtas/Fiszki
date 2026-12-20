@@ -15,11 +15,17 @@ python tools/word_audio/word_audio.py --voice en-gb-default --text "sheep dog" -
 
 ### 1. Python
 
-Install Python 3.10 or newer, then from the repository folder:
+Install Python 3.10 or newer. Then, from the repository folder, create a virtual environment so the tool's packages stay out of your global Python (`.venv` is git-ignored):
 
 ```
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 pip install -r tools/word_audio/requirements.txt
 ```
+
+Activate it (`.venv\Scripts\Activate.ps1` in PowerShell, `source .venv/bin/activate` on macOS or Linux) in each new terminal before running the commands below, or call `.venv\Scripts\python` directly instead of `python`. To start over, delete the `.venv` folder.
+
+If PowerShell refuses to run `Activate.ps1`, allow local scripts once with `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
 ### 2. Google Cloud
 
