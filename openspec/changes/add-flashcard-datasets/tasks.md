@@ -15,7 +15,7 @@
 ## 3. Batch audio script
 
 - [ ] 3.1 Add `tools/word_audio/word_audio_batch.py` with `--csv`, `--force` and `--voices-dir`, reusing `load_voice`, `build_request`, `synthesize` and `write_atomic` from `word_audio.py`; read the CSV with `utf-8-sig` and check the `phrase`, `voice` and `output_file` columns and the API key before any request; verify with pytest cases (mocked HTTP) for the missing-column, missing-key, BOM and Polish-letters scenarios in `specs/word-audio/spec.md`
-- [ ] 3.2 Implement per-row handling: skip existing files unless `--force`, report each row as created, skipped or error with its row number, continue past failed rows, print a created/skipped/failed summary, and exit 1 if any row failed; verify with pytest cases for a re-run where everything is skipped, an unknown voice in row 2 of 3, and an empty phrase
+- [ ] 3.2 Implement per-row handling: skip existing files unless `--force`, print one stdout line per row in the fixed `created|skipped|failed: row N: <path>[: reason]` format from design.md, continue past failed rows, end with the `summary:` line, and exit 1 if any row failed; verify with pytest cases for a re-run where everything is skipped, an unknown voice in row 2 of 3, an empty phrase, the mixed-results output in exact row order, and a service error whose reason contains no API key
 - [ ] 3.3 Document batch usage, the CSV format and an example file in `tools/word_audio/README.md`; verify the documented command runs against the example with a mocked or real key
 
 ## 4. create-dataset skill
