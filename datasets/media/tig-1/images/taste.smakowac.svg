@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<rect width="256" height="256" fill="#FFFFFF"/>
+<g transform="translate(0,22) scale(0.78)"><circle cx="48" cy="135" r="17" fill="#F8CBA0" stroke="#3B2A20" stroke-width="4"/><path d="M54 127 Q44 135 54 143" fill="none" stroke="#E8A97E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="208" cy="135" r="17" fill="#F8CBA0" stroke="#3B2A20" stroke-width="4"/><path d="M202 127 Q212 135 202 143" fill="none" stroke="#E8A97E" stroke-width="4" stroke-linecap="round"/>
+<circle cx="128" cy="130" r="80" fill="#F8CBA0" stroke="#3B2A20" stroke-width="5"/>
+<path d="M50 118 Q48 52 128 48 Q208 52 206 118 Q186 82 150 86 Q160 74 140 68 Q130 86 96 86 Q66 88 50 118 Z" fill="#8B5A2B" stroke="#3B2A20" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="86" cy="160" r="10" fill="#FF9AA2" fill-opacity="0.6"/><circle cx="170" cy="160" r="10" fill="#FF9AA2" fill-opacity="0.6"/>
+<path d="M87 126 Q100 138 113 126" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+<path d="M143 126 Q156 138 169 126" fill="none" stroke="#3B2A20" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="128" cy="150" rx="9" ry="7" fill="#E8A97E" stroke="#3B2A20" stroke-width="3"/>
+<ellipse cx="128" cy="176" rx="16" ry="12" fill="#C0392B" stroke="#3B2A20" stroke-width="4"/><path d="M132 176 Q158 172 162 186 Q154 198 134 188 Z" fill="#FF8FA3" stroke="#3B2A20" stroke-width="3"/></g><g transform="translate(-14,4)"><path d="M136 178 L176 178 L158 236 Z" fill="#E8B06A" stroke="#3B2A20" stroke-width="4" stroke-linejoin="round"/><path d="M144 190 L170 190 M148 204 L166 204 M152 218 L162 218" stroke="#B9814A" stroke-width="3"/><circle cx="156" cy="162" r="24" fill="#FF8FB8" stroke="#3B2A20" stroke-width="4"/><circle cx="148" cy="154" r="5" fill="#FFFFFF" fill-opacity="0.7"/><circle cx="164" cy="150" r="3" fill="#7B4A2A"/><circle cx="170" cy="166" r="3" fill="#7B4A2A"/><circle cx="152" cy="172" r="3" fill="#7B4A2A"/></g><ellipse cx="172" cy="214" rx="14" ry="12" fill="#F8CBA0" stroke="#3B2A20" stroke-width="4"/><line x1="176" y1="226" x2="196" y2="256" stroke="#3B2A20" stroke-width="24" stroke-linecap="round"/><line x1="176" y1="226" x2="196" y2="256" stroke="#F8CBA0" stroke-width="16" stroke-linecap="round"/>
+</svg>
