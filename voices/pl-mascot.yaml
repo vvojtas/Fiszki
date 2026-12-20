@@ -1,0 +1,8 @@
+# Polish voice for the child superhero mascot (picked by ear, sample sf2_p6_r120).
+# Google has no child voices; this is an adult voice with raised pitch and speed.
+# Chirp 3 HD voices can't change pitch, so this uses a Standard voice.
+name: pl-PL-Standard-F
+languageCode: pl-PL
+pitch: 6            # semitones higher than normal
+speakingRate: 1.2   # a little faster, for an excited kid
+audioEncoding: MP3
