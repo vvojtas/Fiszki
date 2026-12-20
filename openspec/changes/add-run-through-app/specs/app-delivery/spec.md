@@ -38,7 +38,7 @@ The app SHALL be published as a static website over HTTPS on a free host, with t
 - **THEN** the start screen is shown over HTTPS
 
 ### Requirement: Published only from a release
-A new version of the app SHALL be published only when the parent publishes a GitHub release. Pushes and merges to any branch, including `main`, SHALL NOT change the published app.
+A new version of the app SHALL be published only when the parent publishes a GitHub release. Pushes and merges to any branch, including `main`, SHALL NOT change the published app. A release marked as a pre-release SHALL be published to a separate preview address and SHALL NOT change the live app.
 
 #### Scenario: Merge without a release
 - **GIVEN** the published app was built from release `v1`
@@ -48,6 +48,11 @@ A new version of the app SHALL be published only when the parent publishes a Git
 #### Scenario: New release
 - **WHEN** the parent publishes release `v2` on GitHub
 - **THEN** the app is built from the `v2` tag and published, and the build stops without publishing if the dataset check fails
+
+#### Scenario: Pre-release from a feature branch
+- **GIVEN** the live app is release `v1`
+- **WHEN** the parent publishes pre-release `v2-test` tagged on a feature branch
+- **THEN** `v2-test` is available at the preview address and the live address still serves `v1`
 
 ### Requirement: Installable on the phone
 The app SHALL be installable to the phone's home screen, and once installed SHALL open full screen like an app, with its own name and icon.
