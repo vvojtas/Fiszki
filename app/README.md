@@ -46,7 +46,7 @@ The app is published to Cloudflare, as a Worker that only serves the built files
 2. Workers & Pages → Create application → *Upload your static files*, name it `fiszki`, and upload any small folder to finish. The app will live at `https://fiszki.<your-subdomain>.workers.dev`.
 3. Create an API token: My Profile → API Tokens → Create Token → *Edit Cloudflare Workers* template (or a custom token with *Account → Workers Scripts → Edit*), for your account only.
 4. Copy your Account ID from the Workers & Pages overview.
-5. In GitHub: repository Settings → Secrets and variables → Actions:
+5. In GitHub: repository Settings → Environments → `Fiszki env` (create it if missing) → add:
    - secret `CLOUDFLARE_API_TOKEN`: the token
    - secret `CLOUDFLARE_ACCOUNT_ID`: the account id
    - variable `CLOUDFLARE_PROJECT`: the Worker name, if it is not `fiszki`
