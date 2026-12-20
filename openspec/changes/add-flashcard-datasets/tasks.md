@@ -27,7 +27,7 @@
 ## 5. Integration check
 
 - [x] 5.1 In a cloud or local session without the Google key, run `/create-dataset` for a small deck (for example id `test-1`, words "lion, eraser, rubber"), approve the list, and confirm that the deck file and SVG pictures are written, missing recordings are reported, a `datasets/test-1.audio.csv` is left for the missing recordings, and the check script reports only the missing audio; delete the test deck and its media afterwards
-- [ ] 5.2 On the parent's Windows PC (needs their Google key): create a real first deck with `/create-dataset`, then create a second deck that repeats one word; done when the check script exits 0, the repeated word reused its key and its files under the first deck's `media/` folder, and the parent is happy with the pictures and audio
+- [x] 5.2 On the parent's Windows PC (needs their Google key): create a real first deck with `/create-dataset`, then create a second deck that repeats one word; done when the check script exits 0, the repeated word reused its key and its files under the first deck's `media/` folder, and the parent is happy with the pictures and audio
 
 ## Workflow follow-up
 
