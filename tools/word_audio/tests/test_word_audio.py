@@ -93,6 +93,23 @@ def test_unknown_voice_lists_available(voices):
     assert "en-us-robot" in msg and "en-test" in msg and "pl-test" in msg
 
 
+def test_non_utf8_voice_file(voices, tmp_path, capsys):
+    (voices / "ansi.yaml").write_bytes(
+        "# Domyślny głos\nname: x\nlanguageCode: pl-PL\n".encode("cp1250")
+    )
+    out = tmp_path / "x.mp3"
+    assert run(voices, out, voice="ansi") == 1
+    err = capsys.readouterr().err
+    assert "UTF-8" in err and "ansi.yaml" in err and not out.exists()
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="POSIX permissions")
+def test_created_file_is_world_readable(voices, tmp_path):
+    out = tmp_path / "x.mp3"
+    assert run(voices, out) == 0
+    assert out.stat().st_mode & 0o777 == 0o644
+
+
 def test_voice_name_cannot_escape_folder(voices):
     with pytest.raises(word_audio.ToolError):
         word_audio.load_voice(voices, "../voices/en-test")

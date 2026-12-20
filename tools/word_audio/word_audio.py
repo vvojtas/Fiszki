@@ -63,9 +63,15 @@ def load_voice(voices_dir: Path, voice_name: str) -> dict[str, Any]:
 
     path = voices_dir / f"{voice_name}.yaml"
     try:
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        content = path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        raise ToolError(f"voice file {path} must be saved as UTF-8") from None
+    except OSError as exc:
+        raise ToolError(f"could not read voice file {path}: {exc}") from None
+    try:
+        data = yaml.safe_load(content)
     except yaml.YAMLError as exc:
-        raise ToolError(f"voice file {path} is not valid YAML: {exc}") from exc
+        raise ToolError(f"voice file {path} is not valid YAML: {exc}") from None
 
     if not isinstance(data, dict):
         raise ToolError(f"voice file {path} must contain key: value settings")
@@ -148,6 +154,7 @@ def write_atomic(path: Path, data: bytes) -> None:
     try:
         with os.fdopen(fd, "wb") as tmp:
             tmp.write(data)
+        os.chmod(tmp_name, 0o644)  # mkstemp creates 0600; audio should be readable by others
         os.replace(tmp_name, path)
     except BaseException:
         if os.path.exists(tmp_name):

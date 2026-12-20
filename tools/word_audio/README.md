@@ -66,7 +66,7 @@ python tools/word_audio/word_audio.py --voice en-gb-default --text "sheep dog" -
 
 ## Voices
 
-Each voice is one YAML file in `voices/`. The voice name you pass to `--voice` is the file name without `.yaml`. The language comes from the voice file, so to switch language you switch voice.
+Each voice is one YAML file in `voices/`, saved as UTF-8 with the extension `.yaml` (`.yml` files are not picked up). The voice name you pass to `--voice` is the file name without `.yaml`. The language comes from the voice file, so to switch language you switch voice.
 
 ```yaml
 # voices/en-gb-default.yaml
