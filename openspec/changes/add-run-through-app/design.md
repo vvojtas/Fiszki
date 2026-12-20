@@ -12,7 +12,7 @@ Decks are YAML files in `datasets/` with SVG pictures and MP3 recordings under `
 - Game logic (order of sides, retries, progress) kept apart from the screens, so it can be tested without a browser and reused when the look changes.
 
 **Non-Goals:**
-- iPhone-specific polish (it should work in Safari, but only Android Chrome is tested).
+- iPhone and iPad: the child uses only Android, so Safari is not targeted or tested.
 - Saving anything on the device, accounts, or a server.
 
 ## Decisions
