@@ -1,0 +1,41 @@
+# Tasks
+
+## 1. App scaffold
+
+- [ ] 1.1 Create `app/` with Vite + TypeScript, Vitest and `vite-plugin-pwa`; verify `npm run dev` serves a blank page and `npm test` runs with no tests failing
+- [ ] 1.2 Add `scripts/build-decks.mjs`: run the dataset check, convert `datasets/*.yaml` to `decks.json`, copy linked media; verify `npm run build` produces `dist/decks.json` with tig-1's 13 cards and its media, and fails with the check's message on a broken deck (unit test with a temporary datasets folder)
+- [ ] 1.3 Document running, building and testing the app in `app/README.md`; verify the documented commands run as written
+
+## 2. Game logic
+
+- [ ] 2.1 Implement the run queue: two sides per card, seeded shuffle, no adjacent sides of one card; verify unit tests for run size, adjacency and the two-sides-left case
+- [ ] 2.2 Implement answers: "Dobrze" removes a side, "Jeszcze nie" reinserts it after 3-5 sides (capped, sibling-safe, repeats when last); verify unit tests for each scenario in the run-through spec
+- [ ] 2.3 Implement progress: steps done out of total, random reward choice; verify unit tests for half and full progress
+
+## 3. Audio
+
+- [ ] 3.1 Implement audio loading and playback with Web Audio, unlocked by the Start press, with new sounds cancelling old ones; verify by hand on Chrome Android and desktop that a side's word plays once on show and on the sound button
+- [ ] 3.2 Implement the "<word> oznacza <word>" sequence and the synthesised triumph and wrong sounds; verify unit tests for the clip order from each starting side, and by ear on the phone
+- [ ] 3.3 Record `oznacza.mp3` with `tools/word_audio/word_audio.py` and the default Polish voice on the parent's PC; verify the file plays and the parent approves it by ear
+
+## 4. Screens
+
+- [ ] 4.1 Build the start and deck selection screens in Polish; verify that "Start" leads to a list showing "Tiger 1, my body" and choosing it starts a run
+- [ ] 4.2 Build the card with Polish and English sides, flags, sound button and 3D flip; verify on a phone held upright and a PC window that both layouts match the spec without scrolling
+- [ ] 4.3 Show "Dobrze" and "Jeszcze nie" after the first flip and wire them to the game logic; verify a full run of tig-1 by hand, including a missed side coming back 3-5 sides later
+- [ ] 4.4 Build the tile reveal of the reward picture and the end screen with confetti and a way back to deck selection; verify the picture is half uncovered at 13 of 26 and fully at the end
+
+## 5. Reward pictures
+
+- [ ] 5.1 Download at least 5 free-licensed, child-friendly reward pictures on the parent's PC into `app/public/rewards/` and list source, author and licence of each in `CREDITS.md`; verify every picture has a CREDITS entry and the parent approves the selection
+
+## 6. Install, offline and publishing
+
+- [ ] 6.1 Add the web manifest ("Fiszki", icons, full screen) and precache everything with the service worker activating on next open; verify Lighthouse reports the app installable and a run works with the network off in Chrome DevTools
+- [ ] 6.2 Document Cloudflare Pages setup (connect private repo, build command, output folder) in `app/README.md`; verify the parent's setup publishes the app at an HTTPS address
+- [ ] 6.3 Install on the Android phone, then test offline in airplane mode and an update after a new push; verify a full run offline and that a new version appears on the second open
+
+## Workflow follow-up
+
+- Review the PR in a separate thread, including `/openspec-verify-change`.
+- Archive the change on the PR branch before merge.
