@@ -64,6 +64,32 @@ python tools/word_audio/word_audio.py --voice pl-default --text "owczarek" --out
 python tools/word_audio/word_audio.py --voice en-gb-default --text "sheep dog" --out audio/en/sheep_dog.mp3 --force
 ```
 
+## Many words at once (batch)
+
+`word_audio_batch.py` records every row of a CSV file in one run. The `/create-dataset` skill uses it, and you can use it by hand too, for example with a file saved from Excel as "CSV UTF-8".
+
+```
+python tools/word_audio/word_audio_batch.py --csv tools/word_audio/example_batch.csv
+```
+
+The file needs the header `phrase,voice,output_file`. Put a phrase that contains a comma in double quotes. Output paths are relative to the folder you run the command from. See [example_batch.csv](example_batch.csv):
+
+```
+phrase,voice,output_file
+sheep dog,en-gb-default,audio/en/sheep-dog.mp3
+owczarek,pl-default,audio/pl/owczarek.mp3
+```
+
+Each row works like one run of `word_audio.py`: an existing file is skipped unless you add `--force`, and missing folders are created. One failed row doesn't stop the others. The output has one line per row, in order, then a summary:
+
+```
+created: row 1: audio/en/sheep-dog.mp3
+skipped: row 2: audio/pl/owczarek.mp3: already exists
+summary: created 1, skipped 1, failed 0
+```
+
+A failed row reads `failed: row 3: <path>: <reason>`, and the exit status is then 1. A problem with the whole file (file not found, a missing column, the API key not set while something needs recording) prints a single `error: ...` line, and nothing is requested from Google.
+
 ## Voices
 
 Each voice is one YAML file in `voices/`, saved as UTF-8 with the extension `.yaml` (`.yml` files are not picked up). The voice name you pass to `--voice` is the file name without `.yaml`. The language comes from the voice file, so to switch language you switch voice.

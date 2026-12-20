@@ -1,0 +1,96 @@
+id: tig-1
+name: "Tiger 1, my body"
+date: 2026-12-20
+source: szkoła
+cards:
+  - id: tig-1-1
+    key: eyes.oczy
+    en: "eyes"
+    pl: "oczy"
+    image: media/tig-1/images/eyes.oczy.svg
+    audio_en: media/tig-1/audio/en/eyes.mp3
+    audio_pl: media/tig-1/audio/pl/oczy.mp3
+  - id: tig-1-2
+    key: ears.uszy
+    en: "ears"
+    pl: "uszy"
+    image: media/tig-1/images/ears.uszy.svg
+    audio_en: media/tig-1/audio/en/ears.mp3
+    audio_pl: media/tig-1/audio/pl/uszy.mp3
+  - id: tig-1-3
+    key: mouth.usta
+    en: "mouth"
+    pl: "usta"
+    image: media/tig-1/images/mouth.usta.svg
+    audio_en: media/tig-1/audio/en/mouth.mp3
+    audio_pl: media/tig-1/audio/pl/usta.mp3
+  - id: tig-1-4
+    key: head.glowa
+    en: "head"
+    pl: "głowa"
+    image: media/tig-1/images/head.glowa.svg
+    audio_en: media/tig-1/audio/en/head.mp3
+    audio_pl: media/tig-1/audio/pl/glowa.mp3
+  - id: tig-1-5
+    key: arms.rece
+    en: "arms"
+    pl: "ręce"
+    image: media/tig-1/images/arms.rece.svg
+    audio_en: media/tig-1/audio/en/arms.mp3
+    audio_pl: media/tig-1/audio/pl/rece.mp3
+  - id: tig-1-6
+    key: hands.dlonie
+    en: "hands"
+    pl: "dłonie"
+    image: media/tig-1/images/hands.dlonie.svg
+    audio_en: media/tig-1/audio/en/hands.mp3
+    audio_pl: media/tig-1/audio/pl/dlonie.mp3
+  - id: tig-1-7
+    key: legs.nogi
+    en: "legs"
+    pl: "nogi"
+    image: media/tig-1/images/legs.nogi.svg
+    audio_en: media/tig-1/audio/en/legs.mp3
+    audio_pl: media/tig-1/audio/pl/nogi.mp3
+  - id: tig-1-8
+    key: nose.nos
+    en: "nose"
+    pl: "nos"
+    image: media/tig-1/images/nose.nos.svg
+    audio_en: media/tig-1/audio/en/nose.mp3
+    audio_pl: media/tig-1/audio/pl/nos.mp3
+  - id: tig-1-9
+    key: taste.smakowac
+    en: "taste"
+    pl: "smakować"
+    image: media/tig-1/images/taste.smakowac.svg
+    audio_en: media/tig-1/audio/en/taste.mp3
+    audio_pl: media/tig-1/audio/pl/smakowac.mp3
+  - id: tig-1-10
+    key: smell.wachac
+    en: "smell"
+    pl: "wąchać"
+    image: media/tig-1/images/smell.wachac.svg
+    audio_en: media/tig-1/audio/en/smell.mp3
+    audio_pl: media/tig-1/audio/pl/wachac.mp3
+  - id: tig-1-11
+    key: touch.dotykac
+    en: "touch"
+    pl: "dotykać"
+    image: media/tig-1/images/touch.dotykac.svg
+    audio_en: media/tig-1/audio/en/touch.mp3
+    audio_pl: media/tig-1/audio/pl/dotykac.mp3
+  - id: tig-1-12
+    key: see.widziec
+    en: "see"
+    pl: "widzieć"
+    image: media/tig-1/images/see.widziec.svg
+    audio_en: media/tig-1/audio/en/see.mp3
+    audio_pl: media/tig-1/audio/pl/widziec.mp3
+  - id: tig-1-13
+    key: listen.sluchac
+    en: "listen"
+    pl: "słuchać"
+    image: media/tig-1/images/listen.sluchac.svg
+    audio_en: media/tig-1/audio/en/listen.mp3
+    audio_pl: media/tig-1/audio/pl/sluchac.mp3

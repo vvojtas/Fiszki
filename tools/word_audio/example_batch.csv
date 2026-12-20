@@ -1,0 +1,3 @@
+phrase,voice,output_file
+sheep dog,en-gb-default,audio/en/sheep-dog.mp3
+owczarek,pl-default,audio/pl/owczarek.mp3
