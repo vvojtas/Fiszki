@@ -1,5 +1,6 @@
 # Default Polish voice for flashcards (same persona as en-gb-default).
 # Settings use Google Text-to-Speech field names; see tools/word_audio/README.md.
+# A very short word (e.g. "nos") can sound English with this voice: record it as "nos." (see tools/word_audio/README.md).
 name: pl-PL-Chirp3-HD-Aoede
 languageCode: pl-PL
 speakingRate: 0.9   # a little slower than normal for a young learner

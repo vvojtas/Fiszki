@@ -46,6 +46,9 @@ def write(ds, name, data, make_media=True):
                 v = c.get(f)
                 if isinstance(v, str) and ".." not in v and "\\" not in v and not v.startswith("/"):
                     p = ds / v
+                    # A link like "C:/x.svg" replaces ds on Windows: never write outside the test folder.
+                    if not p.resolve().is_relative_to(ds.resolve()):
+                        continue
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_bytes(b"x")
 

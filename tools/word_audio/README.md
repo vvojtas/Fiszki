@@ -118,6 +118,18 @@ To add or tune a voice, copy a file, rename it, and change the settings. Setting
 
 A misspelled setting is reported as an error instead of being silently ignored. To hear voices before choosing, use the demo on the [Text-to-Speech page](https://cloud.google.com/text-to-speech).
 
+## When a word sounds wrong
+
+Google returns the same audio every time for the same text and voice, so re-recording with `--force` alone never changes a recording. Change the text instead.
+
+A very short Polish word can come out sounding English with the Chirp voice (`pl-default`), because the word on its own also looks English. For example, `nos` did. Adding a full stop fixed it:
+
+```
+python tools/word_audio/word_audio.py --voice pl-default --text "nos." --out datasets/media/tig-1/audio/pl/nos.mp3 --force
+```
+
+Other things to try: a capital letter (`Nos`), or another Polish voice such as `pl-PL-Wavenet-A` in a new voice file. Record a few versions to a temporary folder, listen to each, and keep the best one. Then put a comment on the card in the deck file saying which text was used, so the next re-recording uses it too.
+
 ## Tests
 
 ```

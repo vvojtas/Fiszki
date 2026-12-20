@@ -111,6 +111,7 @@ Write `datasets/<id>.audio.csv` (git-ignored) with the header `phrase,voice,outp
 - Polish: `phrase` = the `pl` label, `voice` = `pl-default`
 - `output_file` = `datasets/` + the link, for example `datasets/media/tig-2/audio/pl/linijka.mp3`
 - put a phrase that contains a comma in double quotes
+- if the Polish word is very short (about 3 letters) and could also be read as English, write it with a full stop (`nos.`). On its own, `nos` came out sounding English with `pl-default`. Add a comment on that card in the deck YAML saying which text was used, e.g. `# Recorded from the text "nos." (with a full stop): plain "nos" came out sounding English.`
 
 Then run:
 
@@ -121,6 +122,7 @@ python tools/word_audio/word_audio_batch.py --csv datasets/<id>.audio.csv
 Read the output. There is one `created`, `skipped` or `failed` line per row, then `summary: created N, skipped N, failed N`.
 
 - If everything was created or skipped, delete `datasets/<id>.audio.csv`.
+- If the parent says a recording sounds wrong (e.g. a Polish word sounds English), re-recording the same text changes nothing: Google returns identical audio. Follow "When a word sounds wrong" in `tools/word_audio/README.md`.
 - If rows failed, keep the CSV. Tell the parent which phrases failed and the reason from each line. Fix what you can (for example, a wrong voice name) and run the command again; finished files are skipped.
 - If the output is `error: environment variable FISZKI_GOOGLE_TTS_API_KEY is not set ...`, nothing was recorded. Keep the CSV and finish the other steps. In the summary, list the recordings still missing and give the parent the exact command above to run once the key is set (see `tools/word_audio/README.md`).
 
