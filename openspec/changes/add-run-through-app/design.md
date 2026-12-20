@@ -38,8 +38,8 @@ app/
 ### Decks built at build time
 `scripts/build-decks.mjs` runs before `vite build`: it first runs `python tools/check_datasets/check_datasets.py` (stop on failure), then reads `datasets/*.yaml` with `js-yaml`, writes `decks.json` (id, name, cards with labels and media paths), and copies only the linked media into the build output. Shared media between decks is copied once. Alternative of parsing YAML in the browser was rejected: it ships a parser and skips the check.
 
-### Hosting: Cloudflare Pages, deployed from GitHub releases
-Cloudflare Pages serves the app over HTTPS on its free plan. Publishing happens only on a GitHub release (spec: Published only from a release): a GitHub Actions workflow on `release: published` checks out the release tag, installs Python and Node, runs `npm ci && npm run build` in `app/` (which runs the dataset check), and uploads `app/dist` with `wrangler pages deploy` to the production branch. The Cloudflare project uses direct upload, not Git integration, so pushes to `main` never publish. The workflow needs two repository secrets, a Cloudflare API token limited to Pages edit and the account id; the parent creates them once. A manual `workflow_dispatch` with a tag input allows re-publishing an older release for rollback. Alternatives: Cloudflare Git integration with `main` as production branch (rejected: publishes on every merge); GitHub Pages (free only for public repositories); Netlify (kept as fallback).
+### Hosting: Cloudflare Workers static assets, deployed from GitHub releases
+Cloudflare serves the app over HTTPS on its free plan as a Worker with only static assets (`app/wrangler.jsonc`); the current dashboard creates these through Create application, "Upload your static files" (classic Pages projects are no longer offered there). Publishing happens only on a GitHub release (spec: Published only from a release): a GitHub Actions workflow on `release: published` checks out the release tag, installs Python and Node, runs `npm ci && npm test && npm run build` in `app/` (which runs the dataset check), then `wrangler deploy` for a release, or `wrangler versions upload --preview-alias preview` for a pre-release. The pre-release becomes a preview version at `preview-fiszki.<subdomain>.workers.dev` without changing the live version. The workflow needs two repository secrets, an API token with Workers Scripts edit and the account id. A manual `workflow_dispatch` with a tag input allows re-publishing an older release for rollback. Alternatives: Cloudflare Pages direct upload (the first plan; not offered in the dashboard any more); Git-connected builds (rejected: publish on every merge); GitHub Pages (free only for public repositories); Netlify (kept as fallback).
 
 ### Offline and updates
 Workbox precaches the whole build (app, `decks.json`, media, rewards, sounds); total size is small. The service worker does not take over mid-session: a new version installs in the background and becomes active the next time the app is opened, so a run is never interrupted (spec: Updates reach the phone).
@@ -64,11 +64,11 @@ CSS 3D transform (`rotateY`) with front and back faces; the starting side is the
 ## Risks / Trade-offs
 
 - [Browser storage can be cleared by Android under storage pressure] -> The app re-downloads everything on next online open; data is small.
-- [Cloudflare free-plan terms or build image change] -> The output is a plain static folder; any static host (Netlify, GitHub Pages if the repo goes public) works with the same build.
-- [Cloudflare API token stored as a GitHub secret] -> Token scoped to Pages edit on one account only; rotate if leaked.
+- [Cloudflare free-plan terms or dashboard change] -> The output is a plain static folder; any static host (Netlify, GitHub Pages if the repo goes public) works with the same build.
+- [Cloudflare API token stored as a GitHub secret] -> Token scoped to Workers Scripts edit on one account only; rotate if leaked.
 - [Synthesised sounds may feel plain] -> Isolated behind one function each; swap for free sound files later.
 - [Reward picture licences misread] -> Only CC0/public domain or clearly free-use licences, recorded per picture.
 
 ## Migration Plan
 
-New app; nothing to migrate. Rollback is re-running the publish workflow for an earlier release tag, or redeploying an earlier build from the Cloudflare dashboard.
+New app; nothing to migrate. Rollback is re-running the publish workflow for an earlier release tag, or rolling back to an earlier version in the Cloudflare dashboard.

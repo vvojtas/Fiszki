@@ -29,5 +29,5 @@ The decks, pictures and recordings exist, but the child has no way to practise w
 
 - New `app/` folder with the web app, and a build step that turns `datasets/*.yaml` and their media into the files the app loads.
 - New reward pictures with a list of their sources and licences.
-- A free static host (for example Cloudflare Pages) connected to the repository, which the parent sets up once.
+- A free static host (Cloudflare, Workers static assets) that the parent sets up once; GitHub Actions publishes to it on each release.
 - No change to the deck format, the dataset check or the audio tools, apart from one extra recording.

@@ -38,24 +38,24 @@ The build stops with the check's message if any deck in `datasets/` is broken. E
 
 ## Publishing
 
-The app is published to Cloudflare Pages only when you publish a GitHub release. Pushes and merges to any branch never change the live app. The workflow is `.github/workflows/publish-app.yml`.
+The app is published to Cloudflare, as a Worker that only serves the built files (`app/wrangler.jsonc`), and only when you publish a GitHub release. Pushes and merges to any branch never change the live app. The workflow is `.github/workflows/publish-app.yml`.
 
 ### One-time setup
 
 1. Sign in at [dash.cloudflare.com](https://dash.cloudflare.com) (a free account is enough).
-2. Create the Pages project for direct upload (not "Connect to Git", which would publish every merge): Workers & Pages → Create → Pages → Upload assets. Name it `fiszki`, upload any small folder to finish the wizard. The app will live at `https://fiszki.pages.dev` (or the name Cloudflare gives you).
-3. Create an API token: My Profile → API Tokens → Create Token → Custom token with permission *Account → Cloudflare Pages → Edit*, for your account only.
+2. Workers & Pages → Create application → *Upload your static files*, name it `fiszki`, and upload any small folder to finish. The app will live at `https://fiszki.<your-subdomain>.workers.dev`.
+3. Create an API token: My Profile → API Tokens → Create Token → *Edit Cloudflare Workers* template (or a custom token with *Account → Workers Scripts → Edit*), for your account only.
 4. Copy your Account ID from the Workers & Pages overview.
 5. In GitHub: repository Settings → Secrets and variables → Actions:
    - secret `CLOUDFLARE_API_TOKEN`: the token
    - secret `CLOUDFLARE_ACCOUNT_ID`: the account id
-   - variable `CLOUDFLARE_PROJECT`: the project name, if it is not `fiszki`
+   - variable `CLOUDFLARE_PROJECT`: the Worker name, if it is not `fiszki`
 
 ### Publish a version
 
-On GitHub: Releases → Draft a new release → create a tag such as `v1` on `main` → Publish release.
+On GitHub: Releases → Draft a new release → create a tag such as `v1` on `main` → Publish release. The *Publish app* action builds that tag (tests and dataset check included) and deploys it. The run's summary lists the address. To publish an older release again, run the action by hand from the Actions tab with its tag.
 
-To try a version before merging, make a release from the feature branch with a tag such as `v1-test` and tick *Set as a pre-release*. It goes to the preview address (`https://preview.fiszki.pages.dev`) and leaves the live app alone. The *Publish app* action builds that tag (tests and dataset check included) and uploads it. To publish an older release again, run the action by hand from the Actions tab with its tag.
+To try a version before merging, make a release from the feature branch with a tag such as `v1-test` and tick *Set as a pre-release*. It is uploaded as a preview version at `https://preview-fiszki.<your-subdomain>.workers.dev` and leaves the live app alone.
 
 ## Install on the phone
 

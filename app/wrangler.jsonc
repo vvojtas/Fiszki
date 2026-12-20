@@ -1,0 +1,9 @@
+// Cloudflare Workers static-assets site for the app (no server code).
+// Deployed by .github/workflows/publish-app.yml; the name can be overridden there.
+{
+  "name": "fiszki",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "preview_urls": true
+}
