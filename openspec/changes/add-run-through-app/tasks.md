@@ -14,9 +14,9 @@
 
 ## 3. Audio
 
-- [ ] 3.1 Implement audio loading and playback with Web Audio, unlocked by the Start press, with new sounds cancelling old ones; verify by hand on Chrome Android and desktop that a side's word plays once on show and on the sound button
-- [ ] 3.2 Implement the "<word> oznacza <word>" sequence and the synthesised triumph and wrong sounds; verify unit tests for the clip order from each starting side, and by ear on the phone
-- [ ] 3.3 Record `oznacza.mp3` with `tools/word_audio/word_audio.py` and the default Polish voice on the parent's PC; verify the file plays and the parent approves it by ear
+- [x] 3.1 Implement audio loading and playback with Web Audio, unlocked by the Start press, with new sounds cancelling old ones; verify by hand on Chrome Android and desktop that a side's word plays once on show and on the sound button
+- [x] 3.2 Implement the "<word> oznacza <word>" sequence and the synthesised triumph and wrong sounds; verify unit tests for the clip order from each starting side, and by ear on the phone
+- [x] 3.3 Record `oznacza.mp3` with `tools/word_audio/word_audio.py` and the default Polish voice on the parent's PC; verify the file plays and the parent approves it by ear
 
 ## 4. Screens
 
