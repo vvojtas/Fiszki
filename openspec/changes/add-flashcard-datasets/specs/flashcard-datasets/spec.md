@@ -20,17 +20,22 @@ Each deck SHALL be stored as one UTF-8 YAML file directly in the `datasets/` fol
 - **THEN** an error names the file and says that its id does not match the file name
 
 ### Requirement: Deck fields
-A deck SHALL have an `id`, a `name`, a `date`, a `source` and a non-empty list of `cards`. The `id` SHALL be short and use only lowercase ASCII letters, digits and hyphens (for example `tig-1` or `lion-2`). The `date` SHALL be a calendar date written `YYYY-MM-DD`. The `source` SHALL be either `szkoła` or `dodatkowe`.
+A deck SHALL have an `id`, a `name`, a `date`, a `source` and a non-empty list of `cards`. The `id` SHALL be short and use only lowercase ASCII letters, digits and hyphens (for example `tig-1` or `lion-2`). The `date` SHALL be a calendar date written `YYYY-MM-DD`. The `source` SHALL be a non-empty text. `szkoła` and `dodatkowe` are the known sources; other values SHALL be accepted, so that new sources can be added without changing the check.
 
 #### Scenario: Valid deck header
 - **GIVEN** a deck with id `tig-1`, name "Tiger 1, unit 1", date `2026-12-20`, source `szkoła` and one valid card
 - **WHEN** the decks are checked
 - **THEN** no error is reported for the deck
 
-#### Scenario: Unknown source
-- **GIVEN** a deck whose source is `school`
+#### Scenario: New source value
+- **GIVEN** a deck whose source is `wakacje`
 - **WHEN** the decks are checked
-- **THEN** an error names the deck and lists the allowed sources `szkoła` and `dodatkowe`
+- **THEN** no error is reported for the source, and the check prints a note naming the deck and the value that is not one of the known sources `szkoła` and `dodatkowe`, without changing the exit status
+
+#### Scenario: Empty source
+- **GIVEN** a deck whose source is empty
+- **WHEN** the decks are checked
+- **THEN** an error names the deck and says that the source is empty
 
 #### Scenario: Missing field
 - **GIVEN** a deck with no `date`
@@ -109,7 +114,7 @@ All cards that share a pair key, in any deck, SHALL have the same English label 
 The `image`, `audio_en` and `audio_pl` links SHALL be paths relative to the `datasets/` folder, written with forward slashes, and SHALL point to files that exist inside `datasets/`.
 
 #### Scenario: Recording not made yet
-- **GIVEN** a card whose `audio_en` is `media/audio/en/lion.mp3` and that file does not exist
+- **GIVEN** a card whose `audio_en` is `media/tig-1/audio/en/lion.mp3` and that file does not exist
 - **WHEN** the decks are checked
 - **THEN** an error names the deck, the card id and the missing file
 
@@ -119,20 +124,26 @@ The `image`, `audio_en` and `audio_pl` links SHALL be paths relative to the `dat
 - **THEN** an error says that the link must stay inside the `datasets/` folder
 
 ### Requirement: Shared media with default names
-Media SHALL be kept in `datasets/media/`, shared by all decks. By default, a recording SHALL be named after its own language's label (`media/audio/en/<english>.mp3`, `media/audio/pl/<polish>.mp3`) and a picture after the pair key (`media/images/<key>.<ext>`), using the same writing rules as the key. A card MAY link to any other file in `datasets/`.
+Media SHALL be kept in `datasets/media/<deck-id>/`, where the deck id is the deck that first needed the file; later decks link to that file instead of copying it. By default, a recording SHALL be named after its own language's label (`audio/en/<english>.mp3`, `audio/pl/<polish>.mp3`) and a picture after the pair key (`images/<key>.<ext>`), using the key's writing rules. A card MAY link to any file in `datasets/`.
 
 #### Scenario: One Polish recording for two pairs
 - **GIVEN** the cards eraser/gumka and rubber/gumka use default names
 - **WHEN** their recordings are made
-- **THEN** both cards link to `media/audio/pl/gumka.mp3`, which exists once
+- **AND** both cards are in deck `tig-1`
+- **THEN** both cards link to `media/tig-1/audio/pl/gumka.mp3`, which exists once
+
+#### Scenario: Polish word first recorded in an earlier deck
+- **GIVEN** `media/tig-1/audio/pl/gumka.mp3` exists for the card eraser/gumka in deck `tig-1`
+- **WHEN** deck `tig-3` gets a new card rubber/gumka
+- **THEN** its `audio_pl` links to `media/tig-1/audio/pl/gumka.mp3`, while its new picture and English recording go under `media/tig-3/`
 
 #### Scenario: Pair reused in a new deck
-- **GIVEN** `media/images/lion.lew.png`, `media/audio/en/lion.mp3` and `media/audio/pl/lew.mp3` already exist from deck `tig-1`
+- **GIVEN** `media/tig-1/images/lion.lew.svg`, `media/tig-1/audio/en/lion.mp3` and `media/tig-1/audio/pl/lew.mp3` already exist from deck `tig-1`
 - **WHEN** a new deck `lion-2` gets a card lion/lew
-- **THEN** the card links to those existing files and no new picture or recording is made
+- **THEN** the card links to those files under `media/tig-1/`, nothing is created under `media/lion-2/` for it, and no new picture or recording is made
 
 #### Scenario: Card with its own picture
-- **GIVEN** a card rubber/gumka whose `image` links to `media/images/eraser.gumka.png`
+- **GIVEN** a card rubber/gumka whose `image` links to `media/tig-1/images/eraser.gumka.svg`
 - **WHEN** the decks are checked
 - **THEN** no error is reported, because a card may share another pair's picture
 
@@ -168,7 +179,7 @@ A project AI skill SHALL create a new deck from a list of English words given by
 - **THEN** the skill stops without changing any file and asks for another id
 
 ### Requirement: Skill reuses existing pairs
-For each English word, the skill SHALL look for cards with the same English label in existing decks. When there is one pair, it SHALL reuse that pair's key, Polish label and media links. When there are several, it SHALL show them and let the parent choose one or ask for a new pair.
+For each English word, the skill SHALL look for cards with the same English label in existing decks. When there is one pair, it SHALL reuse that pair's key, Polish label and media links. When there are several, it SHALL show them and let the parent choose one or ask for a new pair. For a new pair, it SHALL reuse an existing recording of the same English or Polish label.
 
 #### Scenario: Word already in an earlier deck
 - **GIVEN** deck `tig-1` has the card lion/lew with key `lion.lew`
@@ -188,7 +199,7 @@ Before writing any file, the skill SHALL show the parent every planned card (id,
 - **THEN** the card is written with pl "gumka" and key `eraser.gumka`, and no file was written before the parent approved
 
 ### Requirement: Skill makes the missing media
-After writing the deck file, the skill SHALL create every linked picture or recording that does not exist yet. It SHALL draw each missing picture as a simple image of the word without text, and record each missing recording with the word-audio tool using the default English and Polish voices.
+After writing the deck file, the skill SHALL create every linked picture or recording that does not exist yet. It SHALL draw each missing picture as a simple image of the word without text, and make all missing recordings in one run of the word-audio batch script, using the default English and Polish voices.
 
 #### Scenario: Media for a new pair
 - **GIVEN** none of the files for the pair eraser/gumka exist
