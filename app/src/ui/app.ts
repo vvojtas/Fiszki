@@ -5,7 +5,7 @@ import { pickReward, uncoveredTiles } from "../game/progress";
 import type { Lang } from "../game/queue";
 import { Run } from "../game/run";
 import { confetti } from "./confetti";
-import { el, speakerIcon, wait } from "./dom";
+import { el, icon, setLabel, wait } from "./dom";
 import { RewardView, measureAspect } from "./reward";
 
 const REVEAL_HOLD_MS = 1300;
@@ -30,7 +30,8 @@ export class App {
   }
 
   private showStart(): void {
-    const button = el("button", { class: "btn btn-start", type: "button" }, "Start");
+    const button = el("button", { class: "btn btn-start", type: "button" });
+    setLabel(button, "play", "Start");
     button.addEventListener("click", () => {
       this.audio.unlock();
       this.showDecks();
@@ -87,7 +88,8 @@ export class App {
   }
 
   showEnd(picture: string, run: Run): void {
-    const back = el("button", { class: "btn btn-start", type: "button" }, "Wybierz zestaw");
+    const back = el("button", { class: "btn btn-start btn-back", type: "button" });
+    setLabel(back, "decks", "Wybierz zestaw");
     back.addEventListener("click", () => this.backToDecks());
     const reward = new RewardView(picture, run.reveal, uncoveredTiles(run.reveal, run.totalSteps), "reward-end");
     this.screen("end", el("h1", { class: "bravo" }, "Brawo!"), el("p", { class: "subtitle" }, "Cały zestaw zrobiony!"), reward.root, back);
@@ -114,7 +116,7 @@ class RunScreen {
   ) {}
 
   show(): void {
-    const quit = el("button", { class: "btn-icon quit", type: "button", "aria-label": "Zakończ" }, "✕");
+    const quit = el("button", { class: "btn-icon quit", type: "button", "aria-label": "Zakończ" }, icon("cross"));
     quit.addEventListener("click", () => this.app.backToDecks());
     this.leftLabel = el("span", { class: "left" });
     this.miniSlot = el("button", { class: "mini", type: "button", "aria-label": "Pokaż obrazek" });
@@ -126,11 +128,14 @@ class RunScreen {
     this.cardEl.addEventListener("click", () => this.flip());
     const stage = el("div", { class: "stage" }, el("div", { class: "card-scene" }, this.cardEl));
 
-    this.flipButton = el("button", { class: "btn btn-flip", type: "button" }, "Sprawdź");
+    this.flipButton = el("button", { class: "btn btn-flip", type: "button" });
+    setLabel(this.flipButton, "eye", "Sprawdź");
     this.flipButton.addEventListener("click", () => this.flip());
-    const good = el("button", { class: "btn btn-good", type: "button" }, "Dobrze");
+    const good = el("button", { class: "btn btn-good", type: "button" });
+    setLabel(good, "check", "Dobrze");
     good.addEventListener("click", () => void this.correct());
-    const notYet = el("button", { class: "btn btn-bad", type: "button" }, "Jeszcze nie");
+    const notYet = el("button", { class: "btn btn-bad", type: "button" });
+    setLabel(notYet, "cross", "Jeszcze nie");
     notYet.addEventListener("click", () => void this.missed());
     this.answers = el("div", { class: "answers" }, notYet, good);
 
@@ -160,7 +165,7 @@ class RunScreen {
 
   private face(lang: Lang, cls: string): HTMLDivElement {
     const card = this.card;
-    const sound = el("button", { class: "sound", type: "button", "aria-label": "Posłuchaj" }, speakerIcon());
+    const sound = el("button", { class: "sound", type: "button", "aria-label": "Posłuchaj" }, icon("speaker"));
     sound.addEventListener("click", (e) => {
       e.stopPropagation();
       void this.app.sound.play(this.audioFor(lang));
@@ -193,7 +198,7 @@ class RunScreen {
     scene.classList.remove("enter");
     void scene.offsetWidth; // restart the entry animation
     scene.classList.add("enter");
-    this.flipButton.textContent = "Sprawdź";
+    setLabel(this.flipButton, "eye", "Sprawdź");
     this.answers.classList.remove("visible");
     this.setBusy(false);
     void this.app.sound.play(this.audioFor(side.start));
@@ -203,7 +208,7 @@ class RunScreen {
     if (this.busy) return;
     this.flipped = !this.flipped;
     this.cardEl.classList.toggle("flipped", this.flipped);
-    this.flipButton.textContent = "Odwróć";
+    setLabel(this.flipButton, "flip", "Odwróć");
     this.answers.classList.add("visible");
     const start = this.run.current!.start;
     void this.app.sound.play(this.audioFor(this.flipped ? otherSide(start) : start));
