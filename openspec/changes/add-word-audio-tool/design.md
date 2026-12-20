@@ -24,7 +24,7 @@ A single script at `tools/word_audio/word_audio.py` with a `requirements.txt`, r
 - Alternative: Node/TypeScript, which would share a toolchain with a web app, but the app stack is not decided and Godot would not use Node anyway.
 
 ### Call the REST endpoint with an API key
-POST to `https://texttospeech.googleapis.com/v1/text:synthesize?key=...` with `requests`, and base64-decode `audioContent`.
+POST to `https://texttospeech.googleapis.com/v1/text:synthesize` with `requests`, key in the `X-Goog-Api-Key` header,, and base64-decode `audioContent`.
 - Why: the parent uses a restricted API key in an environment variable. The official `google-cloud-texttospeech` client is built around service-account / application-default credentials, which is heavier to set up and grants broader access.
 - The key is sent as the `X-Goog-Api-Key` header, not in the URL, so it does not appear in error messages or logs that echo the URL.
 
