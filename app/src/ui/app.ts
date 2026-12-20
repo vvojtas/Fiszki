@@ -107,6 +107,8 @@ class RunScreen {
   private overlay: HTMLDivElement | undefined;
   private flipped = false;
   private busy = false;
+  /** Set when the child leaves the run; pending feedback then stops instead of carrying on. */
+  private closed = false;
 
   constructor(
     private app: App,
@@ -117,7 +119,10 @@ class RunScreen {
 
   show(): void {
     const quit = el("button", { class: "btn-icon quit", type: "button", "aria-label": "Zakończ" }, icon("cross"));
-    quit.addEventListener("click", () => this.app.backToDecks());
+    quit.addEventListener("click", () => {
+      this.closed = true;
+      this.app.backToDecks();
+    });
     this.leftLabel = el("span", { class: "left" });
     this.miniSlot = el("button", { class: "mini", type: "button", "aria-label": "Pokaż obrazek" });
     this.miniSlot.addEventListener("click", () => {
@@ -231,8 +236,10 @@ class RunScreen {
     const tiles = this.run.correct();
     const large = this.openLarge(uncoveredTiles(this.run.reveal, beforeDone));
     await wait(300);
+    if (this.closed) return;
     large.reveal(tiles);
     await wait(REVEAL_HOLD_MS);
+    if (this.closed) return;
     this.closeLarge();
     if (this.run.finished) {
       this.app.showEnd(this.picture, this.run);
@@ -251,8 +258,10 @@ class RunScreen {
     scene.classList.remove("enter");
     scene.classList.add("shake");
     await this.app.sound.wrong();
+    if (this.closed) return;
     scene.classList.remove("shake");
     await this.app.sound.sequence(clips);
+    if (this.closed) return;
     this.run.missed();
     this.showSide();
   }

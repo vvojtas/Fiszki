@@ -22,10 +22,12 @@ function hasAdjacentSiblings(queue: readonly CardSide[]): boolean {
 
 /** Moves sides so no two sides of one card touch, where that is possible. */
 function repairAdjacency(queue: CardSide[]): CardSide[] {
-  for (let i = 1; i < queue.length; i++) {
-    if (!isSibling(queue[i - 1], queue[i])) continue;
+  // Each move can close up a new pair, so scan again from the start; the cap keeps a
+  // queue with no possible fix (a single card) from looping.
+  for (let pass = 0; pass < queue.length * 2 && hasAdjacentSiblings(queue); pass++) {
+    const i = queue.findIndex((side, k) => k > 0 && isSibling(queue[k - 1], side));
     const moved = queue.splice(i, 1)[0];
-    const slot = findSlot(queue, moved, Array.from({ length: queue.length + 1 }, (_, p) => p), 1);
+    const slot = findSlot(queue, moved, Array.from({ length: queue.length + 1 }, (_, p) => p), 0);
     queue.splice(slot ?? i, 0, moved);
   }
   return queue;

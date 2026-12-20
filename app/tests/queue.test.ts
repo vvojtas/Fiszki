@@ -94,3 +94,15 @@ describe("answers", () => {
     }
   });
 });
+
+describe("repair after many failed shuffles", () => {
+  it("still separates the sides of each card", () => {
+    // A generator stuck at 0 shuffles every time into the same order, which has
+    // adjacent sides, so createRun falls back to the repair step.
+    for (const n of [2, 3, 6, 13]) {
+      const q = createRun(n, () => 0);
+      expect(q).toHaveLength(2 * n);
+      expect(adjacentSiblings(q)).toBe(false);
+    }
+  });
+});
