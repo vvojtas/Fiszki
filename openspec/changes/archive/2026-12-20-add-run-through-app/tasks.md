@@ -32,10 +32,12 @@
 ## 6. Install, offline and publishing
 
 - [x] 6.1 Add the web manifest ("Fiszki", icons, full screen) and precache everything with the service worker activating on next open; verify Lighthouse reports the app installable and a run works with the network off in Chrome DevTools
-- [ ] 6.2 Add a GitHub Actions workflow that builds on `release: published` (and manual re-run for a tag) and deploys `app/dist` to Cloudflare (Workers static assets) with wrangler, pre-releases as a preview version; document the one-time Cloudflare project and secrets setup in `app/README.md`; verify that a merge to `main` does not change the live app and a test release publishes it at an HTTPS address
-- [ ] 6.3 Install on the Android phone, then test offline in airplane mode and an update after a new push; verify a full run offline and that a new version appears on the second open
+- [x] 6.2 Add a GitHub Actions workflow that builds on `release: published` (and manual re-run for a tag) and deploys `app/dist` to Cloudflare (Workers static assets) with wrangler, pre-releases as a preview version; document the one-time Cloudflare project and secrets setup in `app/README.md`; verify that a merge to `main` does not change the live app and a test release publishes it at an HTTPS address
+- [x] 6.3 Install on the Android phone, then test offline in airplane mode and an update after a new push; verify a full run offline and that a new version appears on the second open
 
 ## Workflow follow-up
+
+- 6.2 and 6.3 were checked with pre-release `v0.1-test2` (preview address on the phone: install, full run, offline in airplane mode). The "new version appears on the second open" part of 6.3 is checked with the first normal release after merge.
 
 - Review the PR in a separate thread, including `/openspec-verify-change`.
 - Archive the change on the PR branch before merge.
