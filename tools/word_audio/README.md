@@ -46,10 +46,10 @@ In PowerShell:
 setx FISZKI_GOOGLE_TTS_API_KEY "paste-your-key-here"
 ```
 
-Close and reopen the terminal, then check:
+Close and reopen the terminal, then check it's set (this doesn't print the key):
 
 ```
-echo $env:FISZKI_GOOGLE_TTS_API_KEY
+if ($env:FISZKI_GOOGLE_TTS_API_KEY) { 'set' } else { 'missing' }
 ```
 
 The key is never stored in the repository. If it ever leaks, delete it in the console and create a new one.
