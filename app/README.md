@@ -1,0 +1,64 @@
+# Fiszki app
+
+A Polish "check yourself" flashcard game: choose a deck, then go once through every card from the Polish side and from the English side. It runs in a phone or PC browser, installs to an Android home screen and then works offline.
+
+Requirements: Node.js 22 or newer, and Python with PyYAML for the dataset check (the same setup as `tools/check_datasets`). On Windows the build calls `python`; elsewhere `python3`. Set the `PYTHON` variable to use another one.
+
+## Run it while developing
+
+```
+cd app
+npm install
+npm run dev
+```
+
+`npm run dev` prints a local address and a network address. Open the network one on a phone on the same Wi-Fi to try it there (sound and install work fully only on the published HTTPS version).
+
+## Test and build
+
+```
+npm test          # unit tests: run order, retries, reward reveal, deck build
+npm run build     # dataset check, decks -> public/data/, then dist/
+npm run preview   # serves dist/ like the real host
+```
+
+The build stops with the check's message if any deck in `datasets/` is broken. Every deck in `datasets/` is included, newest first.
+
+## Sounds and pictures
+
+- **"oznacza"**: `public/sounds/pl/oznacza.mp3`, used after "Jeszcze nie". Record it once from the repository folder:
+
+  ```
+  python tools/word_audio/word_audio.py --voice pl-default --text "oznacza" --out app/public/sounds/pl/oznacza.mp3
+  ```
+
+  Add `--force` to record it again. Without the file the app skips the word.
+- **Reward pictures**: put free-licensed pictures (SVG, PNG, JPG, WebP) in `public/rewards/` and list each in `public/rewards/CREDITS.md` with its source address, author and licence. Good sources: Wikimedia Commons (CC0 or public domain), Openclipart (public domain), Pixabay. Square or nearly square pictures look best. Each run picks one at random; with none, the app uses its built-in rocket.
+- The triumph and wrong sounds are made in the browser (`src/audio/engine.ts`), so no files are needed.
+
+## Publishing
+
+The app is published to Cloudflare Pages only when you publish a GitHub release. Pushes and merges to any branch never change the live app. The workflow is `.github/workflows/publish-app.yml`.
+
+### One-time setup
+
+1. Sign in at [dash.cloudflare.com](https://dash.cloudflare.com) (a free account is enough).
+2. Create the Pages project for direct upload (not "Connect to Git", which would publish every merge): Workers & Pages → Create → Pages → Upload assets. Name it `fiszki`, upload any small folder to finish the wizard. The app will live at `https://fiszki.pages.dev` (or the name Cloudflare gives you).
+3. Create an API token: My Profile → API Tokens → Create Token → Custom token with permission *Account → Cloudflare Pages → Edit*, for your account only.
+4. Copy your Account ID from the Workers & Pages overview.
+5. In GitHub: repository Settings → Secrets and variables → Actions:
+   - secret `CLOUDFLARE_API_TOKEN`: the token
+   - secret `CLOUDFLARE_ACCOUNT_ID`: the account id
+   - variable `CLOUDFLARE_PROJECT`: the project name, if it is not `fiszki`
+
+### Publish a version
+
+On GitHub: Releases → Draft a new release → create a tag such as `v1` on `main` → Publish release. The *Publish app* action builds that tag (tests and dataset check included) and uploads it. To publish an older release again, run the action by hand from the Actions tab with its tag.
+
+## Install on the phone
+
+1. Open the app's address in Chrome on the Android phone, while online.
+2. Chrome menu → *Add to Home screen* → *Install*.
+3. The *Fiszki* icon opens the app full screen. It now works without internet.
+
+A newly published version downloads in the background the next time the app is opened online, and is used from the start after that (close the app fully and open it again). A run in progress is never interrupted.

@@ -2,15 +2,15 @@
 
 ## 1. App scaffold
 
-- [ ] 1.1 Create `app/` with Vite + TypeScript, Vitest and `vite-plugin-pwa`; verify `npm run dev` serves a blank page and `npm test` runs with no tests failing
-- [ ] 1.2 Add `scripts/build-decks.mjs`: run the dataset check, convert `datasets/*.yaml` to `decks.json`, copy linked media; verify `npm run build` produces `dist/decks.json` with tig-1's 13 cards and its media, and fails with the check's message on a broken deck (unit test with a temporary datasets folder)
-- [ ] 1.3 Document running, building and testing the app in `app/README.md`; verify the documented commands run as written
+- [x] 1.1 Create `app/` with Vite + TypeScript, Vitest and `vite-plugin-pwa`; verify `npm run dev` serves a blank page and `npm test` runs with no tests failing
+- [x] 1.2 Add `scripts/build-decks.mjs`: run the dataset check, convert `datasets/*.yaml` to `decks.json`, copy linked media; verify `npm run build` produces `dist/decks.json` with tig-1's 13 cards and its media, and fails with the check's message on a broken deck (unit test with a temporary datasets folder)
+- [x] 1.3 Document running, building and testing the app in `app/README.md`; verify the documented commands run as written
 
 ## 2. Game logic
 
-- [ ] 2.1 Implement the run queue: two sides per card, seeded shuffle, no adjacent sides of one card; verify unit tests for run size, adjacency and the two-sides-left case
-- [ ] 2.2 Implement answers: "Dobrze" removes a side, "Jeszcze nie" reinserts it after 3-5 sides (capped, sibling-safe, repeats when last); verify unit tests for each scenario in the run-through spec
-- [ ] 2.3 Implement progress: grid choice for S steps, tile groups of size differing by at most one, random reveal order and reward choice; verify unit tests for 26 and 24 steps, that every step uncovers 1-2 tiles and that the last step completes the picture
+- [x] 2.1 Implement the run queue: two sides per card, seeded shuffle, no adjacent sides of one card; verify unit tests for run size, adjacency and the two-sides-left case
+- [x] 2.2 Implement answers: "Dobrze" removes a side, "Jeszcze nie" reinserts it after 3-5 sides (capped, sibling-safe, repeats when last); verify unit tests for each scenario in the run-through spec
+- [x] 2.3 Implement progress: grid choice for S steps, tile groups of size differing by at most one, random reveal order and reward choice; verify unit tests for 26 and 24 steps, that every step uncovers 1-2 tiles and that the last step completes the picture
 
 ## 3. Audio
 
@@ -20,10 +20,10 @@
 
 ## 4. Screens
 
-- [ ] 4.1 Build the start and deck selection screens in Polish; verify that "Start" leads to a list showing "Tiger 1, my body" and choosing it starts a run
-- [ ] 4.2 Build the card with Polish and English sides, flags, sound button and 3D flip, with the button reading "Sprawdź" before the first turn and "Odwróć" after; verify on a phone held upright and a PC window that both layouts match the spec without scrolling
-- [ ] 4.3 Show "Dobrze" and "Jeszcze nie" after the first flip and wire them to the game logic; verify a full run of tig-1 by hand, including a missed side coming back 3-5 sides later
-- [ ] 4.4 Build the progress miniature, the large view on tap, the automatic animated reveal after "Dobrze", and the end screen with confetti and a way back to deck selection; verify by hand that tapping the miniature opens and closes the large view without changing the card, that each "Dobrze" shows the reveal and then the next card, and that the picture is complete at the end
+- [x] 4.1 Build the start and deck selection screens in Polish; verify that "Start" leads to a list showing "Tiger 1, my body" and choosing it starts a run
+- [x] 4.2 Build the card with Polish and English sides, flags, sound button and 3D flip, with the button reading "Sprawdź" before the first turn and "Odwróć" after; verify on a phone held upright and a PC window that both layouts match the spec without scrolling
+- [x] 4.3 Show "Dobrze" and "Jeszcze nie" after the first flip and wire them to the game logic; verify a full run of tig-1 by hand, including a missed side coming back 3-5 sides later
+- [x] 4.4 Build the progress miniature, the large view on tap, the automatic animated reveal after "Dobrze", and the end screen with confetti and a way back to deck selection; verify by hand that tapping the miniature opens and closes the large view without changing the card, that each "Dobrze" shows the reveal and then the next card, and that the picture is complete at the end
 
 ## 5. Reward pictures
 
@@ -31,7 +31,7 @@
 
 ## 6. Install, offline and publishing
 
-- [ ] 6.1 Add the web manifest ("Fiszki", icons, full screen) and precache everything with the service worker activating on next open; verify Lighthouse reports the app installable and a run works with the network off in Chrome DevTools
+- [x] 6.1 Add the web manifest ("Fiszki", icons, full screen) and precache everything with the service worker activating on next open; verify Lighthouse reports the app installable and a run works with the network off in Chrome DevTools
 - [ ] 6.2 Add a GitHub Actions workflow that builds on `release: published` (and manual re-run for a tag) and deploys `app/dist` to Cloudflare Pages with wrangler; document the one-time Cloudflare project and secrets setup in `app/README.md`; verify that a merge to `main` does not change the live app and a test release publishes it at an HTTPS address
 - [ ] 6.3 Install on the Android phone, then test offline in airplane mode and an update after a new push; verify a full run offline and that a new version appears on the second open
 
