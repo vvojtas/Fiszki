@@ -58,6 +58,7 @@ cards:
     pl: "nos"
     image: media/tig-1/images/nose.nos.svg
     audio_en: media/tig-1/audio/en/nose.mp3
+    # Recorded from the text "nos." (with a full stop): plain "nos" came out sounding English.
     audio_pl: media/tig-1/audio/pl/nos.mp3
   - id: tig-1-9
     key: taste.smakowac
