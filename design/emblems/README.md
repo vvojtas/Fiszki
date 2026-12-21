@@ -18,7 +18,7 @@ Emblem style: black outer border, red fill, a thin yellow line just inside the b
 
 ## Emblem as a progress bar
 
-`demo.html` shows the emblem used as a progress bar, with a slider and buttons for the four animations. Open it in a browser.
+`demo.html` shows the emblem used as a progress bar, with a slider and buttons for the five animations. Open it in a browser.
 
 - The yellow border line draws itself clockwise from the top centre (`pathLength="100"`, so `stroke-dashoffset = 100 - percent`).
 - The red fill is a circle growing from the centre, clipped to the emblem shape. The unfilled part is transparent. The circle's radius comes from a small table, so the red area you can see matches the percentage (corners fill last).
