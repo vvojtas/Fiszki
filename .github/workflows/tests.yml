@@ -1,0 +1,126 @@
+# Runs all checks on every pull request and on every push to main, so a broken
+# change shows up on the PR instead of only when a release is published.
+# It never publishes anything (publishing is in publish-app.yml).
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      update_screenshots:
+        description: Make new saved screen pictures and offer them for download (after an intended layout change)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tools:
+    name: Tools and datasets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: tools/*/requirements.txt
+
+      - name: Install
+        run: pip install -r tools/check_datasets/requirements.txt -r tools/word_audio/requirements.txt
+
+      - name: Dataset check
+        run: python tools/check_datasets/check_datasets.py
+
+      - name: Tool tests
+        run: python -m pytest tools
+
+  app:
+    name: App
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The build reads the git tag and commit for the version label.
+          fetch-depth: 0
+
+      # The app build runs the dataset check, which needs Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dataset check
+        run: pip install -r tools/check_datasets/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install
+        working-directory: app
+        run: npm ci
+
+      - name: Unit tests
+        working-directory: app
+        run: npm test
+
+      - name: Build
+        working-directory: app
+        run: npm run build
+
+  screens:
+    name: Screen tests (phone and PC window)
+    runs-on: ubuntu-latest
+    # The official Playwright image (same version as @playwright/test in app/), so the
+    # browser and fonts are the same here as wherever saved screen pictures are made.
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      FISZKI_SCREEN_PICTURES: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare the container (PyYAML, Roboto font)
+        run: app/e2e/ci/setup-container.sh
+
+      - name: Install
+        working-directory: app
+        run: npm ci
+
+      - name: Screen tests
+        if: ${{ !inputs.update_screenshots }}
+        working-directory: app
+        run: npm run e2e
+
+      - name: Make new saved screen pictures
+        if: ${{ inputs.update_screenshots }}
+        working-directory: app
+        run: npm run e2e:update
+
+      - name: Upload new saved screen pictures
+        if: ${{ inputs.update_screenshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: app/e2e/__screenshots__/
+
+      - name: Upload test report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            app/playwright-report/
+            app/test-results/
+          retention-days: 14
