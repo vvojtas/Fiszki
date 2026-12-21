@@ -63,6 +63,15 @@ On GitHub: Releases → Draft a new release → create a tag such as `v1` on `ma
 
 To try a version before merging, make a release from the feature branch with a tag such as `v1-test` and tick *Set as a pre-release*. It is uploaded as a preview version at `https://preview-fiszki.<your-subdomain>.workers.dev` and leaves the live app alone.
 
+### Which version is running
+
+The start screen shows the build's version in small text in its lower right corner. It is read from git when the app is built (`vite.config.ts`), so it also shows offline:
+
+- built from a commit with a tag (every release and pre-release): the tag and the short commit hash, for example `v1.2 [a1b2c3d]`
+- built from a commit without a tag (a local build): only the hash, for example `[a1b2c3d]`
+- built with uncommitted changes: a `+` after the hash, for example `[a1b2c3d+]`
+- built without git (for example from a downloaded zip): no version is shown
+
 ## Install on the phone
 
 1. Open the app's address in Chrome on the Android phone, while online.

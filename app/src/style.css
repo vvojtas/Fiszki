@@ -64,9 +64,19 @@ h1 {
 .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28); }
 
 /* Start */
-.screen-start, .screen-end, .screen-loading { justify-content: center; }
+.screen-start, .screen-end, .screen-loading { position: relative; justify-content: center; }
 .logo img { width: min(40vw, 180px); filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35)); animation: bob 3s ease-in-out infinite; }
 .btn-start { background: linear-gradient(180deg, #facc15, #f59e0b); color: var(--ink); font-size: 1.7rem; padding: 0.7em 2.2em; animation: pulse 1.8s ease-in-out infinite; }
+.app-version {
+  position: absolute;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  margin: 0;
+  font-size: 0.75rem;
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+}
 
 /* Decks */
 .decks-header { width: min(100%, 520px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; flex: none; }
