@@ -14,3 +14,11 @@ Every superhero in the app shares one emblem outline: a regular hexagon with a s
 All animations are CSS inside the SVG, so they need no library. They stop when the device asks for reduced motion. To replay a play-once file, insert the element again.
 
 Emblem style: black outer border, red fill, a thin yellow line just inside the border. Only red `#D62828`, yellow `#FFC300` and black `#111111`.
+
+## Emblem as a progress bar
+
+`demo.html` shows the emblem used as a progress bar, with a slider and buttons for the four animations. Open it in a browser.
+
+- The yellow border line draws itself clockwise from the top centre (`pathLength="100"`, so `stroke-dashoffset = 100 - percent`).
+- The red fill is a circle growing from the centre, clipped to the emblem shape. Empty emblem is black.
+- The SVG must be inline in the page (not an `<img>`) so the app can set the value. The page's `setEmblemProgress(p)` (p from 0 to 1) is the whole API; animations are switched with the classes `m-base`, `m-entrance`, `m-correct` and `m-incorrect` on the `<svg>`.
