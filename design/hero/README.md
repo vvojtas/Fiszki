@@ -16,7 +16,8 @@ reference images the model sees are in `refs/`.
 
 1. Concepts: `python tools/hero_art/gen_hero.py --set concepts` (4 costume ideas x 3).
    Try another style with `--style comic`.
-2. Pick one, shrink it to under 512 px, save it in `refs/`, and list it first under
+2. Pick one, shrink it to under 512 px, save it in `refs/` (the chosen hero is
+   `refs/red-lion-hero.png`), and list it first under
    `turnaround` and `expressions` in `prompts.yaml`.
 3. `--set turnaround` and `--set expressions` give the reference sheet.
 4. The chosen sheet is committed here and used as the reference for every later picture.

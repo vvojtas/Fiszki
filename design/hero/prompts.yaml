@@ -17,6 +17,14 @@ styles:
     friendly eyes, energetic heroic mood, plain white background, wordless image with no
     text or speech bubbles.
 
+  # Comic look without the action streaks, for reference sheets.
+  comic-sheet: >-
+    Bright children's comic-book illustration: thick black ink outlines, flat bold colours,
+    small halftone dot shading, rounded friendly shapes, chunky proportions with a big head
+    about one third of the body height, large friendly eyes, cheerful mood, plain white
+    background with nothing else on it, wordless image with no text, labels or speech
+    bubbles.
+
 sets:
   # Round 1: who is the Red Lion? Several costume ideas, the emblem as the only reference.
   concepts:
@@ -52,26 +60,31 @@ sets:
         A big version of the red hexagon emblem with the lion face from the reference
         image fills his chest. The costume uses only red, yellow and black.
 
-  # Round 2: fill in after a concept is chosen. Put the chosen picture (shrunk to under
-  # 512 px) in refs/ and list it first.
+  # Round 2: the reference sheet of the chosen hero (comic-mask-badge-1, chosen by
+  # Wojciech 2026-12-21), saved as refs/red-lion-hero.png. The hero is listed first.
   turnaround:
-    style: flat2d
-    count: 2
+    style: comic-sheet
+    count: 3
     size: [1536, 768]
-    refs: [refs/red-lion-emblem.png]
+    refs: [refs/red-lion-hero.png, refs/red-lion-emblem.png]
     subjects:
       sheet: >-
-        Character turnaround sheet of the same boy superhero as in the first reference
-        image: four full-body views side by side on a plain white background, front,
-        three-quarter, side profile and back, same height, same proportions, same costume,
-        neutral standing pose, evenly spaced.
+        Character turnaround sheet of the boy superhero from the first reference image:
+        four full-body views of the same boy side by side, front, three-quarter, side
+        profile and back, same height, same proportions, neutral standing pose with arms
+        relaxed, evenly spaced. He has messy black hair, a black eye mask, a bright red
+        suit with black side stripes, a yellow cape, yellow wristbands, a yellow belt and
+        red boots with yellow tops, and the red hexagon lion emblem from the second
+        reference image on his chest.
   expressions:
-    style: flat2d
-    count: 2
+    style: comic-sheet
+    count: 3
     size: [1536, 768]
-    refs: [refs/red-lion-emblem.png]
+    refs: [refs/red-lion-hero.png, refs/red-lion-emblem.png]
     subjects:
       faces: >-
-        Four head-and-shoulders portraits of the same boy superhero as in the first
-        reference image, in a row on white: big happy grin, surprised with wide eyes,
-        embarrassed with a sheepish smile, determined and focused.
+        Four head-and-shoulders portraits in a row of the same boy superhero from the
+        first reference image, with messy black hair, a black eye mask and a red suit with
+        a yellow cape: a big happy grin, surprised with wide eyes and open mouth,
+        embarrassed with a sheepish smile and a hand scratching his head, determined and
+        focused with clenched teeth.
