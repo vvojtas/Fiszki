@@ -167,3 +167,20 @@ test.describe("small phone", () => {
     }
   });
 });
+
+test("tapping the large emblem during the Dobrze reveal hides it and goes on with the run", async ({ page }) => {
+  await startRun(page);
+  await page.getByRole("button", { name: "Sprawdź" }).click();
+  await page.getByRole("button", { name: "Dobrze" }).click();
+  const large = page.locator(".overlay .lion-emblem");
+  await expect(large).toBeVisible();
+  const tapped = Date.now();
+  await large.click();
+  await expect(page.locator(".overlay")).toHaveCount(0);
+  await waitReady(page);
+  // The full reveal takes about 2 s; a tap ends it straight away.
+  expect(Date.now() - tapped).toBeLessThan(1000);
+  expect(await progress(page)).toEqual({ done: 1, total: 4 });
+  expect((await emblem(page)).progress).toBe(25);
+  await expect(page.getByRole("button", { name: "Sprawdź" })).toBeVisible();
+});

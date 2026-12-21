@@ -16,7 +16,7 @@ Each run SHALL show its progress on the hero emblem (the Red Lion for now): it s
 - **THEN** the emblem still shows 10 of 26
 
 ### Requirement: Emblem in the top bar
-During a run the emblem SHALL be shown in the top bar, about one and a half times the size of the earlier picture miniature (about 96 px on a phone), large enough to see the lion's face. Tapping it SHALL open the emblem large over the card with the same progress; tapping the large emblem SHALL close it and return to the same card side, unchanged.
+During a run the emblem SHALL be shown in the top bar, about one and a half times the size of the earlier picture miniature (about 96 px on a phone), large enough to see the lion's face, on a dark backing in the emblem's shape so that its red fill shows on the hero's red screen. Tapping it SHALL open the emblem large over the card with the same progress; tapping the large emblem SHALL close it and return to the same card side, unchanged.
 
 #### Scenario: Looking at the progress
 - **GIVEN** a run in progress at 40%
@@ -36,12 +36,17 @@ When a run starts, the emblem in the top bar SHALL play its entrance animation o
 - **THEN** the first card side and its audio appear straight away, while the emblem in the top bar spins in and then starts idling
 
 ### Requirement: Emblem reveal after a correct answer
-After "Dobrze", the app SHALL open the emblem large over the dimmed card, play its correct (roar) animation, then raise its progress gradually to the new value, hold it for about a second, close it on its own and show the next card side. The top-bar emblem SHALL then show the new progress and idle again.
+After "Dobrze", the app SHALL open the emblem large over the dimmed card, play its correct (roar) animation, then raise its progress gradually to the new value, and close it as soon as the rise ends, without a pause, then show the next card side. A tap on the large emblem SHALL close it at once and go on with the run. The top-bar emblem SHALL then show the new progress and idle again.
 
 #### Scenario: Correct answer feedback
 - **GIVEN** a run at 10 of 26 steps
 - **WHEN** the child presses "Dobrze"
-- **THEN** the large emblem opens, the lion roars, then the yellow line and red fill grow from 10/26 to 11/26, the emblem closes, and the next card side is shown with the top-bar emblem idling at 11/26
+- **THEN** the large emblem opens, the lion roars, then the yellow line and red fill grow from 10/26 to 11/26, the emblem closes right away, and the next card side is shown with the top-bar emblem idling at 11/26
+
+#### Scenario: Skipping the reveal
+- **GIVEN** the large emblem is showing after "Dobrze"
+- **WHEN** the child taps it
+- **THEN** it closes at once, the next card side is shown, and the top-bar emblem shows the new progress
 
 ### Requirement: Emblem reaction to a missed side
 After "Jeszcze nie", the emblem in the top bar SHALL play its incorrect animation once, while the wrong sound and the "oznacza" sentence play, and then return to its idle loop.

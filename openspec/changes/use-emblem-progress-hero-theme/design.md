@@ -27,7 +27,7 @@ Copy the `<svg>` from `demo.html` to `app/src/ui/emblem/red-lion.svg` and its em
 
 ### `Emblem` class with unique ids per instance
 `new Emblem(hero)` parses the markup, rewrites every `id` and `url(#…)` reference with a per-instance suffix (up to four emblems can be on screen: belt, top bar, overlay, end screen), and exposes:
-- `setProgress(p, { animate })`: the demo's radius table and ring offset. The progress transition is lengthened from 0.5 s to about 0.9 s for the "rise gradually" step; `animate: false` sets it at once (new overlay, belt, end screen).
+- `setProgress(p, { animate })`: the demo's radius table and ring offset. The progress transition is lengthened from 0.5 s to 0.72 s for the "rise gradually" step; `animate: false` sets it at once (new overlay, belt, end screen).
 - `play(mode)`: the demo's `playMode`, including `settleFastSpin`. Returns a promise that resolves when a one-time animation ends (entrance 1.6 s, correct 1.4 s, incorrect 2 s; resolves at once under reduced motion), then switches back to `m-base` unless told otherwise.
 - `data-progress` (0–100, rounded) and `data-mode` on the root SVG for the screen tests.
 
@@ -36,17 +36,21 @@ The id suffixing and radius table are pure functions (`emblem/progress.ts`), uni
 ### Feedback timing in the run
 ```
 Dobrze:   triumph sound + open overlay (emblem at old %, play "correct")
-          -> after roar (1.4 s): setProgress(new %, animate) (0.9 s)
-          -> hold 1 s -> close overlay -> top-bar emblem setProgress(new %) -> next side
+          -> after roar (1.12 s): setProgress(new %, animate) (0.72 s)
+          -> close overlay at once -> top-bar emblem setProgress(new %) -> next side
+          (a tap on the overlay jumps straight to "close overlay")
 Last:     triumph skipped; showEnd() straight away
 Jeszcze nie: top-bar play("incorrect") in parallel with wrong sound + "oznacza" sequence
           -> next side once both are done (emblem already back in idle)
 Run start: top-bar emblem at 0%, play("entrance") -> idle; first side shown at once
 ```
-The overlay emblem is a fresh instance created at the old progress, so the top-bar emblem keeps its idle angle; the top bar takes the new progress (without transition) when the overlay closes. `REVEAL_HOLD_MS` and the tile-reveal code go away.
+The overlay emblem is a fresh instance created at the old progress, so the top-bar emblem keeps its idle angle; the top bar takes the new progress (without transition) when the overlay closes. The tile-reveal code goes away. After trying it on the phone, Wojciech asked for no pause after the rise and for the roar and rise to run at 0.8x their first times, so the app's copy of the roar is 1.12 s (the demo keeps 1.4 s).
 
 ### End screen
 The end screen creates a large emblem at 100% (no transition), plays `entrance`, then `full` (loops). Confetti starts with it; `super_moc_aktywacja.mp3` is preloaded in `startRun` with the deck audio and played through `AudioEngine.play` instead of `triumph()`. "Brawo!" sits on a CSS/SVG starburst.
+
+### Small emblem backing
+On a red hero screen the red fill of the top-bar emblem would vanish. The emblem SVG has a `.backing` path (the emblem's own outline shape, first in the turning group) filled with `--emblem-backing`, transparent by default. The top-bar emblem sets it to the hero's ink colour at about 80%, so the fill and ring show while the shape stays the emblem's.
 
 ### Hero data and colours as CSS custom properties
 `app/src/heroes.ts` exports `RED_LION = { id: "red-lion", name: "Red Lion", svg, colors: { main: "#D62828", accent: "#FFC300", ink: "#111111" } }` and `CURRENT_HERO = RED_LION`. The run and end screens set `--hero-main`, `--hero-accent`, `--hero-ink` from it on their `<main>` element; their CSS uses only these variables (backgrounds: main with a halftone of ink; top bar and starburst: accent + ink outline). Answer buttons keep fixed `--good`/`--bad` and gain `outline`/`box-shadow` in black.
@@ -66,7 +70,7 @@ Fixtures stop routing `rewards.json`. Screenshots keep `animations: "disabled"`,
 
 ## Risks / Trade-offs
 
-- [The "Dobrze" feedback grows from about 1.6 s to about 3.3 s, so a 26-side run gets about 45 s longer] → keep the three timings as named constants; the parent can ask to shorten the hold after trying it on the phone.
+- [The "Dobrze" feedback grows from about 1.6 s to about 2 s] → no hold after the rise, a tap skips the reveal, and the timings are named constants.
 - [Four SVG emblems with infinite CSS animations could cost battery or frame rate on an older Android phone] → only the top-bar or overlay emblem animates during a run (the overlay is removed after closing), the belt exists only on the start screen, and reduced motion stops all of it.
 - [Duplicate ids across emblem instances break clip paths, especially in Firefox] → id suffixing in `Emblem`; a unit test checks that two instances share no ids.
 - [Red background makes the red "Jeszcze nie" button hard to see] → black outline and hard shadow on both answer buttons, kept white text; checked in the saved screen pictures.

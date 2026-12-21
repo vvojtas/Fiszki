@@ -5,9 +5,9 @@ import { clamp01, radiusFor, suffixIds } from "./progress";
 export type EmblemMode = "base" | "entrance" | "correct" | "incorrect" | "full";
 
 /** How long each one-time animation runs (matches emblem.css). */
-const ONCE_MS: Partial<Record<EmblemMode, number>> = { entrance: 1600, correct: 1400, incorrect: 2000 };
+const ONCE_MS: Partial<Record<EmblemMode, number>> = { entrance: 1600, correct: 1120, incorrect: 2000 };
 /** How long a progress change takes to grow (matches --emblem-rise in emblem.css). */
-export const RISE_MS = 900;
+export const RISE_MS = 720;
 const FAST_MS = 2000;
 const STEP_MS = FAST_MS / 6;
 const MODES = ["m-base", "m-entrance", "m-correct", "m-incorrect", "m-full"];

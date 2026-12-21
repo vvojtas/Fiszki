@@ -9,10 +9,8 @@ import { el, icon, setLabel, wait } from "./dom";
 import { Emblem, RISE_MS } from "./emblem/emblem";
 import { heroBelt, starburst } from "./theme";
 
-/** "Dobrze": how long the large emblem stays after the progress has risen. */
-const REVEAL_HOLD_MS = 1000;
 /** "Dobrze": pause before the roar, while the large emblem pops in. */
-const REVEAL_OPEN_MS = 250;
+const REVEAL_OPEN_MS = 200;
 
 export class App {
   private audio = new AudioEngine();
@@ -263,12 +261,15 @@ class RunScreen {
     }
     void this.app.sound.triumph();
     const large = this.openLarge(before);
-    await wait(REVEAL_OPEN_MS);
-    if (this.closed) return;
-    await large.play("correct");
-    if (this.closed) return;
-    large.setProgress(this.run.progress);
-    await wait(RISE_MS + REVEAL_HOLD_MS);
+    // A tap on the large emblem skips the rest of the reveal and goes on with the run.
+    let skip!: () => void;
+    const skipped = new Promise<"skip">((resolve) => (skip = () => resolve("skip")));
+    this.overlay!.addEventListener("click", () => skip());
+    const step = async (p: Promise<void>) => (await Promise.race([p, skipped])) !== "skip";
+    if ((await step(wait(REVEAL_OPEN_MS))) && !this.closed && (await step(large.play("correct"))) && !this.closed) {
+      large.setProgress(this.run.progress);
+      await step(wait(RISE_MS));
+    }
     if (this.closed) return;
     this.closeLarge();
     this.renderProgress();

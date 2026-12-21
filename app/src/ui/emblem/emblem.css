@@ -1,6 +1,9 @@
-/* Red Lion emblem animations. Copied from design/emblems/demo.html (the reference); keep the two in step. */
-.lion-emblem .fill{transition:r var(--emblem-rise,.9s) ease}
-.lion-emblem .ring{stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset var(--emblem-rise,.9s) ease}
+/* Red Lion emblem animations. Copied from design/emblems/demo.html (the reference); keep the two in step.
+   App differences: the roar runs 0.8x the demo's time (1.12 s), progress rises in 0.72 s, and
+   a backing shape (transparent unless --emblem-backing is set) sits behind the emblem. */
+.lion-emblem .backing{fill:var(--emblem-backing,transparent)}
+.lion-emblem .fill{transition:r var(--emblem-rise,.72s) ease}
+.lion-emblem .ring{stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset var(--emblem-rise,.72s) ease}
 .lion-emblem.no-rise .fill,.lion-emblem.no-rise .ring{transition:none}
 .lion-emblem .spinner,.lion-emblem .emb,.lion-emblem .lion,.lion-emblem .breathe,.lion-emblem .mane,.lion-emblem .burst,.lion-emblem .all,.lion-emblem .band{transform-box:view-box;transform-origin:0 0}
 .lion-emblem .eyes,.lion-emblem .eyer{transform-box:view-box;transform-origin:0 -2px}
@@ -35,11 +38,11 @@
 .m-entrance .lion{animation:le-e-lion 1.6s both}
 @keyframes le-e-lion{0%,40%{transform:scale(0)}65%{transform:scale(1.18)}82%{transform:scale(.94)}100%{transform:scale(1)}}
 /* one-time: correct (roar) */
-.m-correct .mane{animation:le-c-mane 1.4s both}
+.m-correct .mane{animation:le-c-mane 1.12s both}
 @keyframes le-c-mane{0%,100%{transform:scale(1)}20%,70%{transform:scale(1.12)}}
-.m-correct .om{animation:le-c-om 1.4s both}
+.m-correct .om{animation:le-c-om 1.12s both}
 @keyframes le-c-om{0%,85%,100%{opacity:0}12%,75%{opacity:1}}
-.m-correct .burst{animation:le-c-burst 1.4s both}
+.m-correct .burst{animation:le-c-burst 1.12s both}
 @keyframes le-c-burst{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 /* one-time: incorrect (shake and wink) */
 .m-incorrect .all{animation:le-i-shake 2s both}

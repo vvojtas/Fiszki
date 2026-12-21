@@ -28,4 +28,4 @@ The spin, shine, breathing and blinking run only in the idle loop. The mane's ye
 
 When the app leaves full power, the fast spin runs on to the next 60° step and stops there, so the emblem always rests square and the idle turns stay on 60° steps. The demo's `playMode()` does this.
 
-The app uses its own copy of the emblem: `app/src/ui/emblem/red-lion.svg` (the demo's `<svg>`) and `app/src/ui/emblem/emblem.css` (the demo's emblem CSS, with a slower progress rise). Change the demo first, then copy the change across.
+The app uses its own copy of the emblem: `app/src/ui/emblem/red-lion.svg` (the demo's `<svg>`) and `app/src/ui/emblem/emblem.css` (the demo's emblem CSS, with a faster roar, a slower progress rise and an optional backing shape). Change the demo first, then copy the change across.

@@ -31,6 +31,12 @@
 - [x] 5.2 Regenerate the saved screen pictures for phone and PC in the fixed Playwright image (CI manual update input), commit them, and verify the `screens` job passes on the PR twice in a row
 - [x] 5.3 Update `app/README.md` where it mentions reward pictures (adding pictures, credits) and describe the emblem and hero colours; verify no remaining mention of `public/rewards`
 
+## 6. Phone feedback
+
+- [x] 6.1 Remove the pause after the progress rise, run the roar (1.12 s) and the rise (0.72 s) at 0.8x their first times; verify the whole-run e2e test passes
+- [x] 6.2 A tap on the large emblem during the "Dobrze" reveal closes it at once and goes on with the run; verify with the new e2e test that the next side shows within a second of the tap at 25%
+- [x] 6.3 Put a dark backing in the emblem's own shape behind the top-bar emblem so its red fill shows on the red screen; verify in the saved card pictures
+
 ## Workflow follow-up
 
 - Publish a pre-release from the PR branch and have Wojciech try the run on his phone (timing of the "Dobrze" feedback, readability of the answer buttons, the belt).

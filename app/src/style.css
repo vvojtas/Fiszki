@@ -222,7 +222,9 @@ h1 { color: #fff; -webkit-text-stroke: 1.5px var(--outline); paint-order: stroke
 .emblem-large { width: min(82vw, 62dvh, 460px); aspect-ratio: 1; animation: pop-in 0.35s cubic-bezier(0.2, 1.5, 0.5, 1) both; filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.45)); }
 .emblem-end { width: min(72vw, 40dvh, 380px); aspect-ratio: 1; margin: 0.4em 0 1.6em; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.4)); }
 /* A glow of the hero's accent behind the emblem, so a full red emblem stands out on the red screen. */
-.emblem-end, .emblem-mini, .emblem-large { background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 60%, transparent) 0 38%, transparent 70%); border-radius: 50%; }
+/* The small emblem sits on a dark backing in its own shape, so its red fill shows on the red screen. */
+.emblem-mini { --emblem-backing: color-mix(in srgb, var(--hero-ink) 78%, transparent); }
+.emblem-end, .emblem-large { background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 60%, transparent) 0 38%, transparent 70%); border-radius: 50%; }
 .screen-end .subtitle { margin: 0.2em 0 0.4em; font-weight: 800; text-shadow: 0 2px 0 var(--hero-ink); }
 .screen-end .btn-start { background: var(--hero-accent); color: var(--hero-ink); }
 .bravo { font-size: clamp(3rem, 14vw, 5rem); }
