@@ -36,9 +36,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .lion-emblem .spinner,.lion-emblem .counter{animation-timing-function:cubic-bezier(.65,0,.35,1);animation-play-state:paused}
 .m-base .spinner,.m-base .counter{animation-play-state:running}
 /* full power: constant fast spin on its own layer, paused (keeps its angle) otherwise */
-.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 1.2s linear infinite;animation-play-state:paused}
+.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 2s linear infinite;animation-play-state:paused}
 .lion-emblem .fastcounter{animation-direction:reverse}
-.m-full .fastspin,.m-full .fastcounter{animation-play-state:running}
+.m-full .fastspin,.m-full .fastcounter,.m-settle .fastspin,.m-settle .fastcounter{animation-play-state:running}
 @keyframes le-fast{to{transform:rotate(360deg)}}
 @keyframes le-spin{0.000%,9.167%{transform:rotate(0deg)}16.667%,25.833%{transform:rotate(60deg)}33.333%,42.500%{transform:rotate(120deg)}50.000%,59.167%{transform:rotate(180deg)}66.667%,75.833%{transform:rotate(240deg)}83.333%,92.500%{transform:rotate(300deg)}14.167%{transform:rotate(60deg)}30.833%{transform:rotate(120deg)}47.500%{transform:rotate(180deg)}64.167%{transform:rotate(240deg)}80.833%{transform:rotate(300deg)}97.500%,100%{transform:rotate(360deg)}}
 @keyframes le-counter{0.000%,9.167%{transform:rotate(-0deg)}16.667%,25.833%{transform:rotate(-60deg)}33.333%,42.500%{transform:rotate(-120deg)}50.000%,59.167%{transform:rotate(-180deg)}66.667%,75.833%{transform:rotate(-240deg)}83.333%,92.500%{transform:rotate(-300deg)}14.167%{transform:rotate(-60deg)}30.833%{transform:rotate(-120deg)}47.500%{transform:rotate(-180deg)}64.167%{transform:rotate(-240deg)}80.833%{transform:rotate(-300deg)}97.500%,100%{transform:rotate(-360deg)}}
@@ -148,11 +148,37 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
     ring.style.strokeDashoffset = String(100 - p * 100);
   }
 
+  // Leaving full power: let the fast spin run on to the next 60° step, then stop
+  // exactly there, so the emblem always rests square and idle turns stay aligned.
+  const FAST_MS = 2000, STEP_MS = FAST_MS / 6;
+  let settleTimer = 0;
+  function fastAnims() {
+    return [...svg.querySelectorAll('.fastspin, .fastcounter')].flatMap(el => el.getAnimations());
+  }
+  function settleFastSpin() {
+    const anims = fastAnims();
+    if (!anims.length) return;
+    const t = anims[0].currentTime % FAST_MS;
+    const wait = (STEP_MS - (t % STEP_MS)) % STEP_MS;
+    svg.classList.add('m-settle');
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      svg.classList.remove('m-settle');
+      // once paused, snap to the exact step (the pause lands a frame late)
+      requestAnimationFrame(() => {
+        for (const a of fastAnims()) a.currentTime = Math.round(a.currentTime / STEP_MS) * STEP_MS;
+      });
+    }, wait);
+  }
+
   function playMode(mode) {
-    // Only the one-time effect restarts; spin, shine and the mane loop keep going.
+    const wasFull = svg.classList.contains('m-full');
+    // Only the one-time effect restarts; the spin keeps its angle.
     svg.classList.remove('m-base', 'm-entrance', 'm-correct', 'm-incorrect', 'm-full');
     void svg.getBoundingClientRect();
     svg.classList.add('m-' + mode);
+    if (mode === 'full') { clearTimeout(settleTimer); svg.classList.remove('m-settle'); }
+    else if (wasFull) settleFastSpin();
   }
 
   slider.addEventListener('input', () => {
