@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .lion-emblem .spinner,.lion-emblem .counter{animation-timing-function:cubic-bezier(.65,0,.35,1);animation-play-state:paused}
 .m-base .spinner,.m-base .counter{animation-play-state:running}
 /* full power: constant fast spin on its own layer, paused (keeps its angle) otherwise */
-.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 2s linear infinite;animation-play-state:paused}
+.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 1s linear infinite;animation-play-state:paused}
 .lion-emblem .fastcounter{animation-direction:reverse}
 .m-full .fastspin,.m-full .fastcounter,.m-settle .fastspin,.m-settle .fastcounter{animation-play-state:running}
 @keyframes le-fast{to{transform:rotate(360deg)}}
@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .m-full .mane{animation:le-f-mane .3s ease-in-out infinite alternate}
 @keyframes le-f-mane{from{transform:scale(1)}to{transform:scale(1.05)}}
 .m-full .energy{animation-duration:.7s}
-@media(prefers-reduced-motion:reduce){.lion-emblem *{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.lion-emblem *{animation:none!important;transition:none!important}.m-full .spark{opacity:1}}
 </style>
 </head>
 <body>
@@ -150,7 +150,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
   // Leaving full power: let the fast spin run on to the next 60° step, then stop
   // exactly there, so the emblem always rests square and idle turns stay aligned.
-  const FAST_MS = 2000, STEP_MS = FAST_MS / 6;
+  const FAST_MS = 1000, STEP_MS = FAST_MS / 6;
   let settleTimer = 0;
   function fastAnims() {
     return [...svg.querySelectorAll('.fastspin, .fastcounter')].flatMap(el => el.getAnimations());
