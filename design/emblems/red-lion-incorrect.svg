@@ -54,7 +54,7 @@
 @keyframes le-pulse{from{stroke-width:2.5}to{stroke-width:4}}
 .m-full .spark{animation:le-spark 2.2s steps(1) infinite}
 @keyframes le-spark{0%{opacity:1}12%{opacity:0}18%{opacity:1}26%,100%{opacity:0}}
-.m-full .all{animation:le-buzz .14s linear infinite}
+.m-full .lion{animation:le-buzz .14s linear infinite}
 @keyframes le-buzz{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,.5px)}75%{transform:translate(.5px,1px)}}
 .m-full .mane{animation:le-f-mane .3s ease-in-out infinite alternate}
 @keyframes le-f-mane{from{transform:scale(1)}to{transform:scale(1.05)}}
