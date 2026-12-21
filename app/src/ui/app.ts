@@ -107,7 +107,7 @@ export class App {
       "end",
       el("div", { class: "title-burst bravo-burst" }, starburst("burst-bravo"), el("h1", { class: "bravo" }, "Brawo!")),
       el("p", { class: "subtitle" }, "Cały zestaw zrobiony!"),
-      el("div", { class: "end-row" }, heroFigure("hero-end"), el("div", { class: "emblem-end" }, emblem.root)),
+      el("div", { class: "end-row" }, el("div", { class: "hero-aura" }, heroFigure("hero-end")), el("div", { class: "emblem-end" }, emblem.root)),
       back,
     );
     applyHeroColors(screen, hero);
