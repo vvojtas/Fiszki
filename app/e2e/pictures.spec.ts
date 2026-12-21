@@ -5,8 +5,9 @@ import { test, expect, PICTURES, openDecks, startRun, tapPulsing, waitReady } fr
 // see "Screen tests" in the README for making new ones.
 test.skip(!PICTURES, "screen pictures are compared only in the CI image (FISZKI_SCREEN_PICTURES=1)");
 
-// Seed 5 starts the test deck with the Polish side of oczy / eyes.
-test.use({ seed: 5 });
+// Seed 5 starts the test deck with the Polish side of oczy / eyes. Reduced motion keeps
+// the emblems still (full power shows its sparks as a still picture), so pictures match.
+test.use({ seed: 5, reducedMotion: "reduce" });
 
 test("start screen", async ({ page }) => {
   await page.goto("/");

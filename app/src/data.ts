@@ -16,18 +16,9 @@ export interface Deck {
 }
 
 export const OZNACZA_AUDIO = "sounds/pl/oznacza.mp3";
-export const FALLBACK_REWARD = "fallback-reward.svg";
+export const SUPER_POWER_AUDIO = "sounds/pl/super_moc_aktywacja.mp3";
 
 export async function loadDecks(): Promise<Deck[]> {
   const r = await fetch("data/decks.json");
   return ((await r.json()) as { decks: Deck[] }).decks;
-}
-
-export async function loadRewards(): Promise<string[]> {
-  try {
-    const r = await fetch("data/rewards.json");
-    return ((await r.json()) as { rewards: string[] }).rewards;
-  } catch {
-    return [];
-  }
 }

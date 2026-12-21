@@ -1,6 +1,5 @@
 // Turns datasets/*.yaml into public/data/decks.json, copies the media the decks
-// link to into public/data/media/, and lists the reward pictures in
-// public/data/rewards.json. Runs the dataset check first and stops if it fails.
+// link to into public/data/media/. Runs the dataset check first and stops if it fails.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,7 +8,6 @@ import { load } from "js-yaml";
 
 const APP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_DIR = path.resolve(APP_DIR, "..");
-const REWARD_EXT = new Set([".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif"]);
 
 export class BuildError extends Error {}
 
@@ -38,12 +36,11 @@ function copyFile(from, to) {
 }
 
 /**
- * @param {{datasetsDir?: string, outDir?: string, rewardsDir?: string, check?: boolean}} options
+ * @param {{datasetsDir?: string, outDir?: string, check?: boolean}} options
  */
 export function buildDecks(options = {}) {
   const datasetsDir = options.datasetsDir ?? path.join(REPO_DIR, "datasets");
   const outDir = options.outDir ?? path.join(APP_DIR, "public", "data");
-  const rewardsDir = options.rewardsDir ?? path.join(APP_DIR, "public", "rewards");
   if (options.check !== false) runDatasetCheck(datasetsDir);
 
   fs.rmSync(outDir, { recursive: true, force: true });
@@ -80,15 +77,6 @@ export function buildDecks(options = {}) {
   decks.sort((a, b) => b.date.localeCompare(a.date) || a.name.localeCompare(b.name, "pl"));
   fs.writeFileSync(path.join(outDir, "decks.json"), JSON.stringify({ decks }, null, 2));
 
-  const rewards = fs.existsSync(rewardsDir)
-    ? fs
-        .readdirSync(rewardsDir)
-        .filter((f) => REWARD_EXT.has(path.extname(f).toLowerCase()))
-        .sort()
-        .map((f) => `rewards/${f}`)
-    : [];
-  fs.writeFileSync(path.join(outDir, "rewards.json"), JSON.stringify({ rewards }, null, 2));
-
   const oznacza = path.join(APP_DIR, "public", "sounds", "pl", "oznacza.mp3");
   if (!fs.existsSync(oznacza)) {
     console.warn(
@@ -96,19 +84,15 @@ export function buildDecks(options = {}) {
         "Record it with tools/word_audio/word_audio.py (see app/README.md).",
     );
   }
-  if (rewards.length === 0) {
-    console.warn("warning: no reward pictures in public/rewards/; the app uses its built-in rocket picture.");
-  }
-
-  return { decks, rewards, mediaCount: copied.size };
+  return { decks, mediaCount: copied.size };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { decks, rewards, mediaCount } = buildDecks();
+    const { decks, mediaCount } = buildDecks();
     console.log(
       `decks: ${decks.length} (${decks.map((d) => `${d.id}: ${d.cards.length} cards`).join(", ")}), ` +
-        `media files: ${mediaCount}, reward pictures: ${rewards.length}`,
+        `media files: ${mediaCount}`,
     );
   } catch (err) {
     console.error(err instanceof BuildError ? err.message : err);
