@@ -117,3 +117,53 @@ test("deck selection shows only the test deck", async ({ page }) => {
   await expect(page.locator(".deck")).toContainText("Test deck");
   await expect(page.locator(".deck")).toContainText("2 karty");
 });
+
+test("tapping the top-bar emblem opens it large at the same progress and closes back to the same side", async ({ page }) => {
+  await startRun(page);
+  await page.getByRole("button", { name: "Sprawdź" }).click();
+  await page.getByRole("button", { name: "Dobrze" }).click();
+  await waitReady(page);
+  const side = await currentSide(page);
+  const top = await emblem(page);
+  expect(top.progress).toBe(25);
+
+  await page.getByRole("button", { name: "Pokaż postęp" }).click();
+  const large = page.locator(".overlay .lion-emblem");
+  await expect(large).toHaveAttribute("data-progress", String(top.progress));
+  await large.click();
+  await expect(page.locator(".overlay")).toHaveCount(0);
+  expect(await currentSide(page)).toEqual(side);
+  await expect(page.getByRole("button", { name: "Sprawdź" })).toBeVisible();
+});
+
+test("the hero belt is decoration: tapping it keeps the start screen", async ({ page }) => {
+  await page.goto("/");
+  const belt = page.locator(".hero-belt");
+  await expect(belt).toBeVisible();
+  await expect(belt.locator(".belt-slot")).toHaveCount(5);
+  await expect(belt.locator(".belt-hero .lion-emblem")).toHaveAttribute("data-mode", "base");
+  await belt.click({ force: true });
+  await belt.locator(".belt-empty").first().click({ force: true });
+  await expect(page.getByRole("heading", { name: "Super Fiszki" })).toBeVisible();
+  await expect(page.locator(".screen-start")).toBeVisible();
+});
+
+test.describe("small phone", () => {
+  test.use({ viewport: { width: 360, height: 640 } });
+
+  test("the belt and Start are both fully on screen and do not overlap", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".hero-belt")).toBeVisible();
+    const start = (await page.locator(".btn-start").boundingBox())!;
+    const view = page.viewportSize()!;
+    const inside = (b: { x: number; y: number; width: number; height: number }) =>
+      b.x >= 0 && b.y >= 0 && b.x + b.width <= view.width && b.y + b.height <= view.height;
+    // The Start button pulses up to 6% larger, so allow for that.
+    expect(start.y + start.height * 1.06).toBeLessThan((await page.locator(".hero-belt").boundingBox())!.y);
+    expect(inside(start)).toBe(true);
+    for (const slot of await page.locator(".belt-slot").all()) {
+      const box = (await slot.boundingBox())!;
+      expect(inside(box), `slot at x=${box.x} is inside the screen`).toBe(true);
+    }
+  });
+});

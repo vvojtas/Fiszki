@@ -104,14 +104,14 @@ h1 { color: #fff; -webkit-text-stroke: 1.5px var(--outline); paint-order: stroke
 .btn-start { background: linear-gradient(180deg, #ffe14d, var(--comic-yellow)); color: var(--ink); font-size: 1.7rem; padding: 0.7em 2.2em; animation: pulse 1.8s ease-in-out infinite; }
 
 /* Golden hero belt: five emblem slots, decoration only. */
-.hero-belt { position: relative; flex: none; width: calc(100% + 32px); margin: 12px -16px 0; height: clamp(72px, 20vw, 104px); pointer-events: none; }
+.hero-belt { position: relative; flex: none; width: calc(100% + 32px); margin: 12px -16px 0; height: clamp(56px, 15.5vw, 104px); pointer-events: none; }
 .belt-band {
   position: absolute; left: 0; right: 0; top: 50%; height: 44%; transform: translateY(-50%);
   background: linear-gradient(180deg, #ffe680, #f5b700 45%, #c98a00);
   border-top: 3px solid var(--outline); border-bottom: 3px solid var(--outline);
 }
 .belt-band::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 2px dashed rgba(17, 17, 17, 0.45); }
-.belt-slots { position: absolute; inset: 0; width: min(100%, 560px); margin: 0 auto; display: flex; align-items: center; justify-content: space-evenly; }
+.belt-slots { position: absolute; inset: 0; width: min(100% - 32px, 560px); margin: 0 auto; display: flex; align-items: center; justify-content: space-evenly; }
 .belt-slot { height: 100%; aspect-ratio: 1; display: grid; place-items: center; }
 .belt-slot svg { width: 100%; height: 100%; overflow: visible; }
 .belt-empty { display: block; }
@@ -128,6 +128,8 @@ h1 { color: #fff; -webkit-text-stroke: 1.5px var(--outline); paint-order: stroke
   pointer-events: none;
   user-select: none;
 }
+/* On the start screen the label sits at the top, clear of the hero belt. */
+.screen-start .app-version { top: max(8px, env(safe-area-inset-top)); bottom: auto; }
 
 /* Decks */
 .decks-header { width: min(100%, 520px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; flex: none; }
@@ -220,7 +222,7 @@ h1 { color: #fff; -webkit-text-stroke: 1.5px var(--outline); paint-order: stroke
 .emblem-large { width: min(82vw, 62dvh, 460px); aspect-ratio: 1; animation: pop-in 0.35s cubic-bezier(0.2, 1.5, 0.5, 1) both; filter: drop-shadow(0 10px 0 rgba(0, 0, 0, 0.45)); }
 .emblem-end { width: min(72vw, 40dvh, 380px); aspect-ratio: 1; margin: 0.4em 0 1.6em; filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.4)); }
 /* A glow of the hero's accent behind the emblem, so a full red emblem stands out on the red screen. */
-.emblem-end, .emblem-mini { background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 60%, transparent) 0 38%, transparent 70%); border-radius: 50%; }
+.emblem-end, .emblem-mini, .emblem-large { background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 60%, transparent) 0 38%, transparent 70%); border-radius: 50%; }
 .screen-end .subtitle { margin: 0.2em 0 0.4em; font-weight: 800; text-shadow: 0 2px 0 var(--hero-ink); }
 .screen-end .btn-start { background: var(--hero-accent); color: var(--hero-ink); }
 .bravo { font-size: clamp(3rem, 14vw, 5rem); }
