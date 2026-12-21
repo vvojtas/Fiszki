@@ -47,8 +47,16 @@ npx playwright show-report           # open the last report
 
 - The tests use their own two-card deck and recordings (`e2e/fixtures/`) and a fixed shuffle, so new decks in `datasets/` never change their results.
 - No sound device is needed: the tests record which recording the app starts.
-- **Saved screen pictures** are in `e2e/__screenshots__/phone/` and `e2e/__screenshots__/desktop/`. They are compared only on Linux, because fonts differ on Windows; on Windows those tests show as skipped and the rest still run. When a pull request fails a picture check, download the `playwright-report` artifact from the failed run: it shows the expected, actual and difference pictures.
-- **After an intended layout change**, make new saved pictures on Linux: run `npm run e2e:update` in a Linux (cloud) session, or run the *Tests* workflow by hand on your branch with *update screenshots* ticked and copy the `screenshots` artifact into `e2e/__screenshots__/`. Look at the new pictures before committing them.
+- **Saved screen pictures** are in `e2e/__screenshots__/phone/` and `e2e/__screenshots__/desktop/`. Fonts differ from machine to machine, so pictures are compared only in CI, inside the official Playwright Docker image with the Android font Roboto (`e2e/ci/setup-container.sh`). Everywhere else those tests show as skipped and the rest still run. When a pull request fails a picture check, download the `playwright-report` artifact from the failed run: it shows the expected, actual and difference pictures.
+- **After an intended layout change**, make new saved pictures in that same image, then look at them before committing:
+  - with Docker, from the repository folder:
+
+    ```
+    docker run --rm -v "${PWD}:/repo" -w /repo/app -e FISZKI_SCREEN_PICTURES=1 mcr.microsoft.com/playwright:v1.63.0-noble bash -c "e2e/ci/setup-container.sh && npm ci && npm run e2e:update"
+    ```
+
+  - or without Docker: run the *Tests* workflow by hand (Actions → Tests → Run workflow) on your branch with *update screenshots* ticked, and copy the `screenshots` artifact into `e2e/__screenshots__/`. (This works once the workflow is on `main`.)
+- When updating Playwright, change the image tag in `.github/workflows/tests.yml` and in the command above to the same version.
 
 ## Sounds and pictures
 

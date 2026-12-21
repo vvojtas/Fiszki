@@ -18,7 +18,7 @@
 
 ## 4. Screen pictures and offline
 
-- [x] 4.1 Add picture comparisons for start, deck selection, PL side, EN side and end screen with animations off and the version label masked, skipped on non-Linux; generate saved pictures on Linux and verify a second run passes and a deliberate CSS change fails with a diff
+- [x] 4.1 Add picture comparisons for start, deck selection, PL side, EN side and end screen with animations off and the version label masked, compared only in the fixed Playwright image (FISZKI_SCREEN_PICTURES=1); generate saved pictures in that image and verify a second run passes and a deliberate CSS change fails with a diff
 - [x] 4.2 Add the offline test on the desktop project; verify it passes, and fails when the service worker registration is removed
 
 ## 5. CI and docs

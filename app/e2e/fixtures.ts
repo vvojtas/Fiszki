@@ -130,8 +130,12 @@ export const test = base.extend<Fixtures>({
 
 export { expect };
 
-/** Screen-picture checks only on Linux: fonts differ on Windows and macOS. */
-export const PICTURES = process.platform === "linux";
+/**
+ * Screen pictures are compared only inside the Playwright image prepared by
+ * e2e/ci/setup-container.sh (CI sets FISZKI_SCREEN_PICTURES=1): fonts differ from
+ * machine to machine, and so would the pictures.
+ */
+export const PICTURES = process.env.FISZKI_SCREEN_PICTURES === "1";
 
 /**
  * Taps a button that pulses all the time (Start, Wróć na start on the end screen).

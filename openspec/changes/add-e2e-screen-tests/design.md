@@ -36,9 +36,9 @@ See proposal.md for why. The app is plain TypeScript building the DOM itself (`a
 
 **Sound recorder via an init script.** The init script wraps `fetch` (remembering which URL each `arrayBuffer()` came from), `AudioContext.prototype.decodeAudioData` (mapping the decoded buffer to that URL) and `AudioBufferSourceNode.prototype.start` (pushing the URL onto `window.__played`). Oscillator sounds are recorded as `triumph` / `wrong` by wrapping `OscillatorNode.prototype.start`. Chromium is launched with `--autoplay-policy=no-user-gesture-required` and plays into its built-in fake output, so no sound device is needed and the real timing (end of each clip) still applies. Alternative: a full fake `AudioContext`; rejected because the real one keeps the app's waiting behaviour honest.
 
-**Screen pictures with `toHaveScreenshot`.** Start, deck selection, Polish side, English side (after flip) and the end screen, per project. Animations are disabled, the caret hidden, and the version label masked. A small tolerance (`maxDiffPixelRatio` about 0.01) absorbs anti-aliasing. Saved pictures live in `app/e2e/__screenshots__/` and are made on Linux only, because fonts differ by OS ("Trebuchet MS" exists on Windows, not on Linux).
+**Screen pictures with `toHaveScreenshot`.** Start, deck selection, Polish side, English side (after flip) and the end screen, per project. Animations are disabled, the caret hidden, and the version label masked. A small tolerance (`maxDiffPixelRatio` about 0.01) absorbs anti-aliasing. Saved pictures live in `app/e2e/__screenshots__/<project>/`.
 
-**Picture comparisons are Linux-only.** On Windows the picture assertions are skipped (flow, sound and offline tests still run); `npm run e2e` says so. CI on Linux is the judge. To update pictures after an intended change, run `npm run e2e:update` in a Linux cloud session or use the workflow's manual "update screenshots" input, which uploads the new pictures as a run artifact to commit.
+**Pictures compared only in one fixed image.** Fonts differ between machines: the first CI run failed because the cloud session (Inter) and the GitHub runner resolved `system-ui` to different fonts. So the `screens` CI job runs in the official Playwright Docker image of the pinned version, prepared by `app/e2e/ci/setup-container.sh` (PyYAML for the build, Roboto as the only sans-serif, matching Android). Picture checks run only when `FISZKI_SCREEN_PICTURES=1`, which the CI job sets; elsewhere (Windows, other Linux) they are skipped and flow, sound and offline tests still run. New pictures are made in the same image with Docker, or by the workflow's manual "update screenshots" input, which uploads them as an artifact. Alternative: bundle a web font for tests only; rejected because it changes how the app looks under test.
 
 **Offline check (desktop project only).** Load the app, wait for `navigator.serviceWorker.ready` and the precache, set the browser context offline, reload, then start the test deck. One project is enough: the service worker does not depend on screen size.
 
@@ -46,8 +46,8 @@ See proposal.md for why. The app is plain TypeScript building the DOM itself (`a
 
 ## Risks / Trade-offs
 
-- [Saved pictures made in a cloud session may differ slightly from the GitHub runner] → both use Playwright's pinned Chromium on Ubuntu; if they still differ, regenerate them from the CI artifact once.
+- [Saved pictures depend on the image's fonts and Chromium build] → one pinned image everywhere; the image tag and `@playwright/test` version are updated together.
 - [Real audio timing makes tests slower (~2 s per answer)] → the fixture deck has only 2 cards (4 sides); total run target under 2 minutes for both projects.
-- [Windows runs skip picture checks, so a local pass is not the full result] → stated in the README and in the command output; CI decides.
+- [Local runs skip picture checks, so a local pass is not the full result] → stated in the README and in the skip message; CI decides.
 - [Wrapping browser APIs could hide an app bug in sound loading] → the recorder only observes and forwards calls; a missing recording still shows up as a missing entry.
 - [Chromium download (~150 MB) on every CI run] → cache `~/.cache/ms-playwright` keyed by the Playwright version.

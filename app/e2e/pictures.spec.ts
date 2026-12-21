@@ -1,9 +1,9 @@
 import { test, expect, PICTURES, openDecks, startRun, tapPulsing, waitReady } from "./fixtures";
 
 // Key screens compared with saved pictures in e2e/__screenshots__/<phone|desktop>/.
-// Saved pictures are made on Linux (CI); fonts differ on Windows and macOS, so
-// there these checks are skipped. Update them with `npm run e2e:update` on Linux.
-test.skip(!PICTURES, "screen pictures are compared on Linux only");
+// They are compared only in the Playwright image used by CI, where fonts are fixed;
+// see "Screen tests" in the README for making new ones.
+test.skip(!PICTURES, "screen pictures are compared only in the CI image (FISZKI_SCREEN_PICTURES=1)");
 
 // Seed 5 starts the test deck with the Polish side of oczy / eyes.
 test.use({ seed: 5 });

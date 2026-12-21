@@ -81,43 +81,22 @@ jobs:
   screens:
     name: Screen tests (phone and PC window)
     runs-on: ubuntu-latest
+    # The official Playwright image (same version as @playwright/test in app/), so the
+    # browser and fonts are the same here as wherever saved screen pictures are made.
+    container: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      FISZKI_SCREEN_PICTURES: "1"
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # The app build runs the dataset check, which needs Python.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Install dataset check
-        run: pip install -r tools/check_datasets/requirements.txt
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: app/package-lock.json
+      - name: Prepare the container (PyYAML, Roboto font)
+        run: app/e2e/ci/setup-container.sh
 
       - name: Install
         working-directory: app
         run: npm ci
-
-      - name: Playwright version
-        id: pw
-        working-directory: app
-        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browser
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
-
-      - name: Install Chromium
-        working-directory: app
-        run: npx playwright install --with-deps chromium
 
       - name: Screen tests
         if: ${{ !inputs.update_screenshots }}
