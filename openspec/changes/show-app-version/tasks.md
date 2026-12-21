@@ -15,7 +15,7 @@
 
 ## 3. Release check
 
-- [ ] 3.1 On a pre-release tagged on the feature branch, check the preview address shows `<tag> [<hash>]` with no `+`; if the tag is missing, add `fetch-tags: true` to the checkout step in `.github/workflows/publish-app.yml` and try again
+- [x] 3.1 On a pre-release tagged on the feature branch, check the preview address shows `<tag> [<hash>]` with no `+`; if the tag is missing, add `fetch-tags: true` to the checkout step in `.github/workflows/publish-app.yml` and try again
 
 ## Workflow follow-up
 
