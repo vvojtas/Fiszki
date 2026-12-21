@@ -24,6 +24,32 @@ npm run preview   # serves dist/ like the real host
 
 The build stops with the check's message if any deck in `datasets/` is broken. Every deck in `datasets/` is included, newest first.
 
+All checks (dataset check, tool tests, unit tests, build and screen tests) run on every pull request and push to `main` in `.github/workflows/tests.yml`. They never publish anything.
+
+## Screen tests
+
+The screen tests (`e2e/`, [Playwright](https://playwright.dev)) build the app, serve it and play it in Chromium twice: on an Android phone screen (`phone`) and in a 1280×720 PC window (`desktop`). They play a whole run, check which recordings play and in which order, compare key screens with saved pictures, and check that the app opens offline.
+
+Once, install the browser:
+
+```
+npx playwright install chromium
+```
+
+Then:
+
+```
+npm run e2e                          # all screen tests, both screen sizes
+npx playwright test --project phone  # only the phone screen
+npx playwright test --headed         # watch them in a browser window
+npx playwright show-report           # open the last report
+```
+
+- The tests use their own two-card deck and recordings (`e2e/fixtures/`) and a fixed shuffle, so new decks in `datasets/` never change their results.
+- No sound device is needed: the tests record which recording the app starts.
+- **Saved screen pictures** are in `e2e/__screenshots__/phone/` and `e2e/__screenshots__/desktop/`. They are compared only on Linux, because fonts differ on Windows; on Windows those tests show as skipped and the rest still run. When a pull request fails a picture check, download the `playwright-report` artifact from the failed run: it shows the expected, actual and difference pictures.
+- **After an intended layout change**, make new saved pictures on Linux: run `npm run e2e:update` in a Linux (cloud) session, or run the *Tests* workflow by hand on your branch with *update screenshots* ticked and copy the `screenshots` artifact into `e2e/__screenshots__/`. Look at the new pictures before committing them.
+
 ## Sounds and pictures
 
 - **"oznacza"**: `public/sounds/pl/oznacza.mp3`, used after "Jeszcze nie". Record it once from the repository folder:

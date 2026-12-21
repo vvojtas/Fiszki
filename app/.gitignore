@@ -2,3 +2,5 @@ node_modules/
 dist/
 # made by scripts/build-decks.mjs
 public/data/
+playwright-report/
+test-results/

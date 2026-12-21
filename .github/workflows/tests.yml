@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      update_screenshots:
+        description: Make new saved screen pictures and offer them for download (after an intended layout change)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -72,3 +77,71 @@ jobs:
       - name: Build
         working-directory: app
         run: npm run build
+
+  screens:
+    name: Screen tests (phone and PC window)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # The app build runs the dataset check, which needs Python.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dataset check
+        run: pip install -r tools/check_datasets/requirements.txt
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install
+        working-directory: app
+        run: npm ci
+
+      - name: Playwright version
+        id: pw
+        working-directory: app
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Chromium
+        working-directory: app
+        run: npx playwright install --with-deps chromium
+
+      - name: Screen tests
+        if: ${{ !inputs.update_screenshots }}
+        working-directory: app
+        run: npm run e2e
+
+      - name: Make new saved screen pictures
+        if: ${{ inputs.update_screenshots }}
+        working-directory: app
+        run: npm run e2e:update
+
+      - name: Upload new saved screen pictures
+        if: ${{ inputs.update_screenshots }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: app/e2e/__screenshots__/
+
+      - name: Upload test report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            app/playwright-report/
+            app/test-results/
+          retention-days: 14
