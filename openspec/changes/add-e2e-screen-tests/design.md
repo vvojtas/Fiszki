@@ -30,7 +30,7 @@ See proposal.md for why. The app is plain TypeScript building the DOM itself (`a
 
 **Test the production build.** The config's `webServer` runs `npm run build` then `vite preview` on a fixed port; locally it reuses a running server. This is the same output that gets published, including the service worker.
 
-**Fixed test data via network routes, not app changes.** Each test routes `data/decks.json` to a fixture deck of two real cards from `tig-1` (oczy/eyes, uszy/ears, using their existing pictures and recordings) and `data/rewards.json` to one fixed reward. Adding decks to `datasets/` therefore never changes test results or saved pictures. Alternative: a test-only build flag or URL parameter in the app; rejected because it adds code that ships to the child.
+**Fixed test data via network routes, not app changes.** Each test routes `data/decks.json` to a fixture deck of two real cards from `tig-1` (oczy/eyes, uszy/ears, with copies of their pictures and recordings in `app/e2e/fixtures/`) and `data/rewards.json` to an empty list, so the reward is always the app's built-in rocket. Adding decks to `datasets/` therefore never changes test results or saved pictures. Alternative: a test-only build flag or URL parameter in the app; rejected because it adds code that ships to the child.
 
 **Seeded randomness via an init script.** Before the app loads, an init script replaces `Math.random` with a seeded generator (the same mulberry32 the unit tests use), seed set per test. Same order every run; a test can pick a seed that gives a Polish-first side.
 
@@ -42,7 +42,7 @@ See proposal.md for why. The app is plain TypeScript building the DOM itself (`a
 
 **Offline check (desktop project only).** Load the app, wait for `navigator.serviceWorker.ready` and the precache, set the browser context offline, reload, then start the test deck. One project is enough: the service worker does not depend on screen size.
 
-**CI job.** A third job `screens` in `.github/workflows/tests.yml`: setup Python (the build runs the dataset check) and Node, `npm ci`, `npx playwright install --with-deps chromium` (cached by Playwright version), `npm run e2e`. On failure it uploads `playwright-report/` and `test-results/` (expected/actual/diff pictures). Retries: 0 locally, 1 in CI, with traces only on retry.
+**CI job.** A third job `screens` in `.github/workflows/tests.yml` runs inside the pinned Playwright image (`container: mcr.microsoft.com/playwright:v1.63.0-noble`, browser included), runs `app/e2e/ci/setup-container.sh`, then `npm ci` and `npm run e2e` with `FISZKI_SCREEN_PICTURES=1`. On failure it uploads `playwright-report/` and `test-results/` (expected/actual/diff pictures). A manual run with "update screenshots" makes new pictures and uploads them as an artifact. Retries: 0 locally, 1 in CI, with traces only on retry.
 
 ## Risks / Trade-offs
 
@@ -50,4 +50,4 @@ See proposal.md for why. The app is plain TypeScript building the DOM itself (`a
 - [Real audio timing makes tests slower (~2 s per answer)] → the fixture deck has only 2 cards (4 sides); total run target under 2 minutes for both projects.
 - [Local runs skip picture checks, so a local pass is not the full result] → stated in the README and in the skip message; CI decides.
 - [Wrapping browser APIs could hide an app bug in sound loading] → the recorder only observes and forwards calls; a missing recording still shows up as a missing entry.
-- [Chromium download (~150 MB) on every CI run] → cache `~/.cache/ms-playwright` keyed by the Playwright version.
+- [Pulling the Playwright image (~1 GB) on every CI run] → acceptable for a free public-repo runner (about a minute); no browser download step is needed.

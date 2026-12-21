@@ -49,10 +49,10 @@ npx playwright show-report           # open the last report
 - No sound device is needed: the tests record which recording the app starts.
 - **Saved screen pictures** are in `e2e/__screenshots__/phone/` and `e2e/__screenshots__/desktop/`. Fonts differ from machine to machine, so pictures are compared only in CI, inside the official Playwright Docker image with the Android font Roboto (`e2e/ci/setup-container.sh`). Everywhere else those tests show as skipped and the rest still run. When a pull request fails a picture check, download the `playwright-report` artifact from the failed run: it shows the expected, actual and difference pictures.
 - **After an intended layout change**, make new saved pictures in that same image, then look at them before committing:
-  - with Docker, from the repository folder:
+  - with Docker, from the repository folder (the extra `node_modules` volume keeps the Linux packages inside the container, so your own `app/node_modules` stays as it is):
 
     ```
-    docker run --rm -v "${PWD}:/repo" -w /repo/app -e FISZKI_SCREEN_PICTURES=1 mcr.microsoft.com/playwright:v1.63.0-noble bash -c "e2e/ci/setup-container.sh && npm ci && npm run e2e:update"
+    docker run --rm -v "${PWD}:/repo" -v /repo/app/node_modules -w /repo/app -e FISZKI_SCREEN_PICTURES=1 mcr.microsoft.com/playwright:v1.63.0-noble bash -c "e2e/ci/setup-container.sh && npm ci && npm run e2e:update"
     ```
 
   - or without Docker: run the *Tests* workflow by hand (Actions → Tests → Run workflow) on your branch with *update screenshots* ticked, and copy the `screenshots` artifact into `e2e/__screenshots__/`. (This works once the workflow is on `main`.)

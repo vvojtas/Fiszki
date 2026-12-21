@@ -86,6 +86,8 @@ test("the cross leaves the run for the deck selection, and Wróć na start goes 
 test("the same seed gives the same side order", async ({ page }) => {
   const order = async () => {
     await startRun(page);
+    // The tests serve no reward pictures, so the reward is always the built-in rocket.
+    await expect(page.locator(".mini .reward img")).toHaveAttribute("src", "fallback-reward.svg");
     const sides: string[] = [];
     for (let i = 0; i < 4; i++) {
       sides.push(`${(await currentSide(page)).lang}:${(await currentSide(page)).word}`);
