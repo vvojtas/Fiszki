@@ -17,7 +17,7 @@ npm run dev
 ## Test and build
 
 ```
-npm test          # unit tests: run order, retries, reward reveal, deck build
+npm test          # unit tests: run order, retries, progress, emblem ids, deck build
 npm run build     # dataset check, decks -> public/data/, then dist/
 npm run preview   # serves dist/ like the real host
 ```
@@ -67,13 +67,13 @@ npx playwright show-report           # open the last report
   ```
 
   Add `--force` to record it again. Without the file the app skips the word.
-- **"Super moc, aktywacja!"**: `public/sounds/pl/super_moc_aktywacja.mp3`, the child superhero mascot's catchphrase, in the mascot voice `pl-mascot`. The app doesn't play it yet. Record it from the repository folder:
+- **"Super moc, aktywacja!"**: `public/sounds/pl/super_moc_aktywacja.mp3`, the child superhero mascot's catchphrase, in the mascot voice `pl-mascot`, played on the end screen when the emblem reaches full power. Record it from the repository folder:
 
   ```
   python tools/word_audio/word_audio.py --voice pl-mascot --text "Super moc, aktywacja!" --out app/public/sounds/pl/super_moc_aktywacja.mp3
   ```
 
-- **Reward pictures**: put free-licensed pictures (SVG, PNG, JPG, WebP) in `public/rewards/` and list each in `public/rewards/CREDITS.md` with its source address, author and licence. Good sources: Wikimedia Commons (CC0 or public domain), Openclipart (public domain), Pixabay. Square or nearly square pictures look best. Each run picks one at random; with none, the app uses its built-in rocket.
+- **Hero emblem**: a run's progress is shown on the current hero's emblem. The app's copy of the Red Lion is `src/ui/emblem/red-lion.svg` with its animations in `src/ui/emblem/emblem.css` (both copied from `design/emblems/demo.html`). `src/heroes.ts` holds each hero's emblem and colours; the run and end screens take their colours from it (`--hero-main`, `--hero-accent`, `--hero-ink`), while the start and deck screens use the hero-independent comic HQ colours in `src/style.css`. A new hero needs its emblem SVG (same ids and classes as the Red Lion) and an entry in `heroes.ts`.
 - The triumph and wrong sounds are made in the browser (`src/audio/engine.ts`), so no files are needed.
 
 ## Publishing

@@ -1,0 +1,61 @@
+/* Red Lion emblem animations. Copied from design/emblems/demo.html (the reference); keep the two in step. */
+.lion-emblem .fill{transition:r var(--emblem-rise,.9s) ease}
+.lion-emblem .ring{stroke-dasharray:100 100;stroke-dashoffset:100;transition:stroke-dashoffset var(--emblem-rise,.9s) ease}
+.lion-emblem.no-rise .fill,.lion-emblem.no-rise .ring{transition:none}
+.lion-emblem .spinner,.lion-emblem .emb,.lion-emblem .lion,.lion-emblem .breathe,.lion-emblem .mane,.lion-emblem .burst,.lion-emblem .all,.lion-emblem .band{transform-box:view-box;transform-origin:0 0}
+.lion-emblem .eyes,.lion-emblem .eyer{transform-box:view-box;transform-origin:0 -2px}
+.lion-emblem .eyer{transform-origin:9.5px -2px}
+.lion-emblem .om,.lion-emblem .burst{opacity:0}
+.lion-emblem .band{transform:rotate(25deg) translateX(-150px)}
+/* idle only. The spin is paused (not removed) outside idle, so the emblem keeps its angle. */
+.lion-emblem .spinner{animation:le-spin 24s infinite}
+/* the shine turns back the other way, so it stays still while the emblem turns */
+.lion-emblem .counter{transform-box:view-box;transform-origin:0 0;animation:le-counter 24s infinite;animation-timing-function:cubic-bezier(.65,0,.35,1);animation-play-state:paused}
+.lion-emblem .spinner,.lion-emblem .counter{animation-timing-function:cubic-bezier(.65,0,.35,1);animation-play-state:paused}
+.m-base .spinner,.m-base .counter{animation-play-state:running}
+/* full power: constant fast spin on its own layer, paused (keeps its angle) otherwise */
+.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 2s linear infinite;animation-play-state:paused}
+.lion-emblem .fastcounter{animation-direction:reverse}
+.m-full .fastspin,.m-full .fastcounter,.m-settle .fastspin,.m-settle .fastcounter{animation-play-state:running}
+@keyframes le-fast{to{transform:rotate(360deg)}}
+@keyframes le-spin{0.000%,9.167%{transform:rotate(0deg)}16.667%,25.833%{transform:rotate(60deg)}33.333%,42.500%{transform:rotate(120deg)}50.000%,59.167%{transform:rotate(180deg)}66.667%,75.833%{transform:rotate(240deg)}83.333%,92.500%{transform:rotate(300deg)}14.167%{transform:rotate(60deg)}30.833%{transform:rotate(120deg)}47.500%{transform:rotate(180deg)}64.167%{transform:rotate(240deg)}80.833%{transform:rotate(300deg)}97.500%,100%{transform:rotate(360deg)}}
+@keyframes le-counter{0.000%,9.167%{transform:rotate(-0deg)}16.667%,25.833%{transform:rotate(-60deg)}33.333%,42.500%{transform:rotate(-120deg)}50.000%,59.167%{transform:rotate(-180deg)}66.667%,75.833%{transform:rotate(-240deg)}83.333%,92.500%{transform:rotate(-300deg)}14.167%{transform:rotate(-60deg)}30.833%{transform:rotate(-120deg)}47.500%{transform:rotate(-180deg)}64.167%{transform:rotate(-240deg)}80.833%{transform:rotate(-300deg)}97.500%,100%{transform:rotate(-360deg)}}
+.m-base .band{animation:le-shine 4s ease-in-out infinite}
+@keyframes le-shine{0%,8%{transform:rotate(25deg) translateX(-150px)}45%,100%{transform:rotate(25deg) translateX(160px)}}
+.m-base .breathe{animation:le-breathe 4s ease-in-out infinite}
+@keyframes le-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.m-base .eyes{animation:le-blink 5s infinite}
+@keyframes le-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+/* every mode */
+.lion-emblem .energy{stroke-dasharray:14 8;animation:le-energy 3s linear infinite}
+@keyframes le-energy{to{stroke-dashoffset:-88}}
+/* one-time: entrance */
+.m-entrance .emb{animation:le-e-emb 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes le-e-emb{0%{transform:scale(0) rotate(-300deg)}55%,100%{transform:scale(1) rotate(0)}}
+.m-entrance .lion{animation:le-e-lion 1.6s both}
+@keyframes le-e-lion{0%,40%{transform:scale(0)}65%{transform:scale(1.18)}82%{transform:scale(.94)}100%{transform:scale(1)}}
+/* one-time: correct (roar) */
+.m-correct .mane{animation:le-c-mane 1.4s both}
+@keyframes le-c-mane{0%,100%{transform:scale(1)}20%,70%{transform:scale(1.12)}}
+.m-correct .om{animation:le-c-om 1.4s both}
+@keyframes le-c-om{0%,85%,100%{opacity:0}12%,75%{opacity:1}}
+.m-correct .burst{animation:le-c-burst 1.4s both}
+@keyframes le-c-burst{0%{opacity:0;transform:scale(.8)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
+/* one-time: incorrect (shake and wink) */
+.m-incorrect .all{animation:le-i-shake 2s both}
+@keyframes le-i-shake{0%{transform:rotate(0)}8%{transform:rotate(-9deg)}18%{transform:rotate(8deg)}28%{transform:rotate(-5deg)}37%{transform:rotate(3deg)}45%,100%{transform:rotate(0)}}
+.m-incorrect .eyer{animation:le-i-wink 2s both}
+@keyframes le-i-wink{0%,55%,88%,100%{transform:scaleY(1)}62%,80%{transform:scaleY(.12)}}
+/* full power: loops while the emblem is full */
+.lion-emblem .zap,.lion-emblem .spark{opacity:0}
+.m-full .zap{opacity:1;stroke-dasharray:1.2 3.8;animation:le-zap .5s linear infinite}
+@keyframes le-zap{to{stroke-dashoffset:-10}}
+.m-full .ring{animation:le-pulse .35s ease-in-out infinite alternate}
+@keyframes le-pulse{from{stroke-width:2.5}to{stroke-width:4}}
+.m-full .spark{animation:le-spark 2.2s steps(1) infinite}
+@keyframes le-spark{0%{opacity:1}12%{opacity:0}18%{opacity:1}26%,100%{opacity:0}}
+.m-full .eyes ellipse{fill:#FFC300}
+.m-full .mane{animation:le-f-mane .3s ease-in-out infinite alternate}
+@keyframes le-f-mane{from{transform:scale(1)}to{transform:scale(1.05)}}
+.m-full .energy{animation-duration:.7s}
+@media(prefers-reduced-motion:reduce){.lion-emblem *{animation:none!important;transition:none!important}.m-full .spark{opacity:1}}

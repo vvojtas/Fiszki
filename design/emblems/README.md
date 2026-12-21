@@ -26,4 +26,6 @@ Emblem style: black outer border, red fill, a thin yellow line just inside the b
 
 The spin, shine, breathing and blinking run only in the idle loop. The mane's yellow line loops in every mode and file. The spin turns 60° at a time and keeps counting up (it never jumps back), and outside idle it is paused, not removed, so the emblem keeps its angle when the animation changes. The shine is turned back the other way at the same pace, so it stays level while the emblem turns.
 
-When the app leaves full power, the fast spin runs on to the next 60° step and stops there, so the emblem always rests square and the idle turns stay on 60° steps. The demo's `playMode()` does this; copy it into the app.
+When the app leaves full power, the fast spin runs on to the next 60° step and stops there, so the emblem always rests square and the idle turns stay on 60° steps. The demo's `playMode()` does this.
+
+The app uses its own copy of the emblem: `app/src/ui/emblem/red-lion.svg` (the demo's `<svg>`) and `app/src/ui/emblem/emblem.css` (the demo's emblem CSS, with a slower progress rise). Change the demo first, then copy the change across.

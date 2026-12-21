@@ -29,7 +29,9 @@ Copy the `<svg>` from `demo.html` to `app/src/ui/emblem/red-lion.svg` and its em
 `new Emblem(hero)` parses the markup, rewrites every `id` and `url(#…)` reference with a per-instance suffix (up to four emblems can be on screen: belt, top bar, overlay, end screen), and exposes:
 - `setProgress(p, { animate })`: the demo's radius table and ring offset. The progress transition is lengthened from 0.5 s to about 0.9 s for the "rise gradually" step; `animate: false` sets it at once (new overlay, belt, end screen).
 - `play(mode)`: the demo's `playMode`, including `settleFastSpin`. Returns a promise that resolves when a one-time animation ends (entrance 1.6 s, correct 1.4 s, incorrect 2 s; resolves at once under reduced motion), then switches back to `m-base` unless told otherwise.
-- `data-progress` on the root SVG (0–100, rounded) for the screen tests.
+- `data-progress` (0–100, rounded) and `data-mode` on the root SVG for the screen tests.
+
+The id suffixing and radius table are pure functions (`emblem/progress.ts`), unit tested without a DOM library.
 
 ### Feedback timing in the run
 ```
@@ -54,7 +56,7 @@ The end screen creates a large emblem at 100% (no transition), plays `entrance`,
 A hero-independent palette: night blue (`#0B1440` to `#1E2A78`), comic yellow for highlights, white panels with 3–4 px black outlines and offset hard shadows. The skyline is one inline SVG silhouette at the bottom of the screen layer; halftone dots are a `radial-gradient` background. The title "Super Fiszki" sits on an SVG starburst. Deck buttons become white comic panels with black outlines and a slight tilt alternating left/right.
 
 ### Hero belt
-A flex row at the bottom of the start screen inside a golden band (yellow-to-amber gradient, black outline, stitched dashed line). Five slots of equal size (about 64 px on a phone, capped for PC): slot 3 holds an `Emblem` at 100% in idle; the other four hold the shared outline (`design/emblems/emblem-outline.svg` copied to `app/public/emblem-outline.svg`) filled dark with low opacity. The belt has `pointer-events: none`. The start screen layout becomes a column whose middle (logo, title, Start) shrinks before the belt does, so both fit on a phone.
+A flex row at the bottom of the start screen inside a golden band (yellow-to-amber gradient, black outline, stitched dashed line). Five slots of equal size (about 64 px on a phone, capped for PC): slot 3 holds an `Emblem` at 100% in idle; the other four hold the shared outline (`design/emblems/emblem-outline.svg` copied to `app/src/ui/emblem/emblem-outline.svg` and inlined) filled dark night blue. The belt has `pointer-events: none`. The start screen layout becomes a column whose middle (logo, title, Start) shrinks before the belt does, so both fit on a phone.
 
 ### Removing the reward pictures
 Delete `public/rewards/`, `public/fallback-reward.svg`, `src/ui/reward.ts`, `pickReward`/`planReveal`/`uncoveredTiles` and their tests; `Run` drops its `reveal` and picture-aspect parameter. `build-decks.mjs` stops writing `rewards.json` (and its warning); `data.ts` drops `loadRewards`/`FALLBACK_REWARD`. The service worker precache list follows the build output, so the pictures drop out of it automatically.

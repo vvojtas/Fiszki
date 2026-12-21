@@ -1,4 +1,4 @@
-import { test, expect, OZNACZA, currentSide, openDecks, progress, startRun, tapPulsing, waitReady } from "./fixtures";
+import { test, expect, OZNACZA, SUPER_POWER, currentSide, emblem, openDecks, progress, startRun, tapPulsing, waitReady } from "./fixtures";
 
 const RECORDING: Record<string, string> = {
   oczy: "e2e/oczy.mp3",
@@ -8,9 +8,10 @@ const RECORDING: Record<string, string> = {
 };
 const OTHER: Record<string, string> = { oczy: "eyes", eyes: "oczy", uszy: "ears", ears: "uszy" };
 
-test("a whole run, answered Dobrze every time, ends with Brawo and goes back to start", async ({ page }) => {
+test("a whole run, answered Dobrze every time, fills the emblem, ends with Brawo and goes back to start", async ({ page, played }) => {
   await startRun(page);
   expect(await progress(page)).toEqual({ done: 0, total: 4 });
+  expect((await emblem(page)).progress).toBe(0);
 
   for (let step = 1; step <= 4; step++) {
     const flip = page.getByRole("button", { name: "Sprawdź" });
@@ -20,12 +21,19 @@ test("a whole run, answered Dobrze every time, ends with Brawo and goes back to 
     await expect(page.getByRole("button", { name: "Odwróć" })).toBeVisible();
     await page.getByRole("button", { name: "Dobrze" }).click();
     if (step < 4) {
+      // The large emblem roars, then rises to the new progress.
+      await expect(page.locator(".overlay .lion-emblem")).toBeVisible();
       await waitReady(page);
       expect(await progress(page)).toEqual({ done: step, total: 4 });
+      expect(await emblem(page)).toEqual({ progress: step * 25, mode: "base" });
     }
   }
 
   await expect(page.getByRole("heading", { name: "Brawo!" })).toBeVisible({ timeout: 15_000 });
+  const end = page.locator(".screen-end .lion-emblem");
+  await expect(end).toHaveAttribute("data-progress", "100");
+  await expect(end).toHaveAttribute("data-mode", "full", { timeout: 5_000 });
+  await expect.poll(played).toContain(SUPER_POWER);
   await tapPulsing(page.getByRole("button", { name: "Wróć na start" }));
   await expect(page.getByRole("heading", { name: "Super Fiszki" })).toBeVisible();
 });
@@ -52,7 +60,9 @@ test.describe("Jeszcze nie", () => {
 
     await page.getByRole("button", { name: "Sprawdź" }).click();
     await page.getByRole("button", { name: "Jeszcze nie" }).click();
+    expect((await emblem(page)).mode).toBe("incorrect");
     await waitReady(page);
+    expect(await emblem(page)).toEqual({ progress: 0, mode: "base" });
 
     const sounds = await played();
     const after = sounds.slice(sounds.indexOf("wrong"));
@@ -86,8 +96,6 @@ test("the cross leaves the run for the deck selection, and Wróć na start goes 
 test("the same seed gives the same side order", async ({ page }) => {
   const order = async () => {
     await startRun(page);
-    // The tests serve no reward pictures, so the reward is always the built-in rocket.
-    await expect(page.locator(".mini .reward img")).toHaveAttribute("src", "fallback-reward.svg");
     const sides: string[] = [];
     for (let i = 0; i < 4; i++) {
       sides.push(`${(await currentSide(page)).lang}:${(await currentSide(page)).word}`);

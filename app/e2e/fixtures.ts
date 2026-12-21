@@ -36,6 +36,7 @@ export const TEST_DECK = {
 };
 
 export const OZNACZA = "sounds/pl/oznacza.mp3";
+export const SUPER_POWER = "sounds/pl/super_moc_aktywacja.mp3";
 
 /**
  * Runs in the page before the app: a seeded Math.random (mulberry32, as in
@@ -99,10 +100,9 @@ function pageSetup(seed: number): void {
   } as typeof realOscStart;
 }
 
-/** Serves the test deck, its media and no extra reward pictures (the app then uses its built-in rocket). */
+/** Serves the test deck and its media. */
 export async function useTestData(page: Page): Promise<void> {
   await page.route("**/data/decks.json", (route) => route.fulfill({ json: { decks: [TEST_DECK] } }));
-  await page.route("**/data/rewards.json", (route) => route.fulfill({ json: { rewards: [] } }));
   await page.route("**/e2e/*", (route) => {
     const name = path.basename(new URL(route.request().url()).pathname);
     return route.fulfill({ path: path.join(FIXTURES, name) });
@@ -175,6 +175,12 @@ export async function progress(page: Page): Promise<{ done: number; total: numbe
   const text = await page.locator(".topbar .left").innerText();
   const [done, total] = text.split("/").map((s) => Number(s.trim()));
   return { done, total };
+}
+
+/** The top-bar emblem's progress (0-100) and animation mode. */
+export async function emblem(page: Page): Promise<{ progress: number; mode: string }> {
+  const svg = page.locator(".topbar .lion-emblem");
+  return { progress: Number(await svg.getAttribute("data-progress")), mode: (await svg.getAttribute("data-mode")) ?? "" };
 }
 
 /** Waits until the answer buttons and the card accept taps again. */

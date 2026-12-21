@@ -1,5 +1,4 @@
 import { answerCorrect, answerMissed, createRun, type CardSide } from "./queue";
-import { planReveal, type RevealPlan } from "./progress";
 import type { Rng } from "./rng";
 
 /** State of one run through a deck. Nothing here is saved anywhere. */
@@ -7,12 +6,10 @@ export class Run {
   queue: CardSide[];
   readonly totalSteps: number;
   done = 0;
-  readonly reveal: RevealPlan;
 
-  constructor(cardCount: number, pictureAspect: number, private rng: Rng) {
+  constructor(cardCount: number, private rng: Rng) {
     this.queue = createRun(cardCount, rng);
     this.totalSteps = this.queue.length;
-    this.reveal = planReveal(this.totalSteps, pictureAspect, rng);
   }
 
   get current(): CardSide | undefined {
@@ -23,12 +20,14 @@ export class Run {
     return this.queue.length === 0;
   }
 
-  /** Returns the tile indexes this answer uncovers. */
-  correct(): number[] {
-    const tiles = this.reveal.groups[this.done] ?? [];
+  /** Share of card sides answered "Dobrze", from 0 to 1. */
+  get progress(): number {
+    return this.totalSteps === 0 ? 1 : this.done / this.totalSteps;
+  }
+
+  correct(): void {
     this.queue = answerCorrect(this.queue);
     this.done += 1;
-    return tiles;
   }
 
   missed(): void {
