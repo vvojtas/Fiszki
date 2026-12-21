@@ -9,7 +9,7 @@ Every superhero in the app shares one emblem outline: a regular hexagon with a s
 | `red-lion-anim.svg` | Red Lion, animated with CSS inside the SVG: loops forever. A shine glides across the badge, the emblem turns 60° and pauses, the lion breathes and blinks, and the mane line runs like energy. |
 | `red-lion-entrance.svg` | Mane line loops; plays once: the emblem spins in from nothing, then the lion pops in with a bounce. |
 | `red-lion-correct.svg` | Mane line loops; plays once, for a correct answer: the lion roars (the mane puffs, the mouth opens, yellow lines burst out). |
-| `red-lion-full.svg` | Loops while the emblem is fully powered: the emblem spins as in idle, all six sparks crackle together in the drop windows, energy runs along the pulsing yellow border, the badge buzzes and the mane pulses. |
+| `red-lion-full.svg` | Loops while the emblem is fully powered: the emblem spins constantly and fast, all six sparks crackle together in the drop windows, energy runs along the pulsing yellow border, the badge buzzes and the mane pulses. |
 | `red-lion-incorrect.svg` | Mane line loops; plays once, for a wrong answer: the badge wobbles, then the lion winks (try again). |
 
 All animations are CSS inside the SVG, so they need no library. They stop when the device asks for reduced motion. To replay a play-once file, insert the element again.
