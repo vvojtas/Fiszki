@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 .lion-emblem .spinner,.lion-emblem .counter{animation-timing-function:cubic-bezier(.65,0,.35,1);animation-play-state:paused}
 .m-base .spinner,.m-base .counter{animation-play-state:running}
 /* full power: constant fast spin on its own layer, paused (keeps its angle) otherwise */
-.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 1s linear infinite;animation-play-state:paused}
+.lion-emblem .fastspin,.lion-emblem .fastcounter{transform-box:view-box;transform-origin:0 0;animation:le-fast 2s linear infinite;animation-play-state:paused}
 .lion-emblem .fastcounter{animation-direction:reverse}
 .m-full .fastspin,.m-full .fastcounter,.m-settle .fastspin,.m-settle .fastcounter{animation-play-state:running}
 @keyframes le-fast{to{transform:rotate(360deg)}}
@@ -76,8 +76,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 @keyframes le-pulse{from{stroke-width:2.5}to{stroke-width:4}}
 .m-full .spark{animation:le-spark 2.2s steps(1) infinite}
 @keyframes le-spark{0%{opacity:1}12%{opacity:0}18%{opacity:1}26%,100%{opacity:0}}
-.m-full .lion{animation:le-buzz .14s linear infinite}
-@keyframes le-buzz{0%,100%{transform:translate(0,0)}25%{transform:translate(1px,-1px)}50%{transform:translate(-1px,.5px)}75%{transform:translate(.5px,1px)}}
+.m-full .eyes ellipse{fill:#FFC300}
 .m-full .mane{animation:le-f-mane .3s ease-in-out infinite alternate}
 @keyframes le-f-mane{from{transform:scale(1)}to{transform:scale(1.05)}}
 .m-full .energy{animation-duration:.7s}
@@ -150,7 +149,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 
   // Leaving full power: let the fast spin run on to the next 60° step, then stop
   // exactly there, so the emblem always rests square and idle turns stay aligned.
-  const FAST_MS = 1000, STEP_MS = FAST_MS / 6;
+  const FAST_MS = 2000, STEP_MS = FAST_MS / 6;
   let settleTimer = 0;
   function fastAnims() {
     return [...svg.querySelectorAll('.fastspin, .fastcounter')].flatMap(el => el.getAnimations());
