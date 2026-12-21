@@ -50,7 +50,7 @@ The overlay emblem is a fresh instance created at the old progress, so the top-b
 The end screen creates a large emblem at 100% (no transition), plays `entrance`, then `full` (loops). Confetti starts with it; `super_moc_aktywacja.mp3` is preloaded in `startRun` with the deck audio and played through `AudioEngine.play` instead of `triumph()`. "Brawo!" sits on a CSS/SVG starburst.
 
 ### Small emblem backing
-On a red hero screen the red fill of the top-bar emblem would vanish. The emblem SVG has a `.backing` path (the emblem's own outline shape, first in the turning group) filled with `--emblem-backing`, transparent by default. The top-bar emblem sets it to the hero's ink colour at about 80%, so the fill and ring show while the shape stays the emblem's.
+On a red hero screen the red fill of the top-bar emblem would vanish. The emblem SVG has a `.backing` path (the emblem's own outline shape, first in the turning group) filled with `--emblem-backing`, transparent by default. The top-bar emblem and the large emblem over the card set it to the hero's ink colour at about 80%, so the fill and ring show while the shape stays the emblem's.
 
 ### Hero data and colours as CSS custom properties
 `app/src/heroes.ts` exports `RED_LION = { id: "red-lion", name: "Red Lion", svg, colors: { main: "#D62828", accent: "#FFC300", ink: "#111111" } }` and `CURRENT_HERO = RED_LION`. The run and end screens set `--hero-main`, `--hero-accent`, `--hero-ink` from it on their `<main>` element; their CSS uses only these variables (backgrounds: main with a halftone of ink; top bar and starburst: accent + ink outline). Answer buttons keep fixed `--good`/`--bad` and gain `outline`/`box-shadow` in black.

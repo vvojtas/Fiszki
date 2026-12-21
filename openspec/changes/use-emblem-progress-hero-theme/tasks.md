@@ -35,7 +35,7 @@
 
 - [x] 6.1 Remove the pause after the progress rise, run the roar (1.12 s) and the rise (0.72 s) at 0.8x their first times; verify the whole-run e2e test passes
 - [x] 6.2 A tap on the large emblem during the "Dobrze" reveal closes it at once and goes on with the run; verify with the new e2e test that the next side shows within a second of the tap at 25%
-- [x] 6.3 Put a dark backing in the emblem's own shape behind the top-bar emblem so its red fill shows on the red screen; verify in the saved card pictures
+- [x] 6.3 Put a dark backing in the emblem's own shape behind the top-bar emblem and the large emblem so its red fill shows on the red screen; verify in the saved card pictures
 
 ## Workflow follow-up
 

@@ -36,7 +36,7 @@ When a run starts, the emblem in the top bar SHALL play its entrance animation o
 - **THEN** the first card side and its audio appear straight away, while the emblem in the top bar spins in and then starts idling
 
 ### Requirement: Emblem reveal after a correct answer
-After "Dobrze", the app SHALL open the emblem large over the dimmed card, play its correct (roar) animation, then raise its progress gradually to the new value, and close it as soon as the rise ends, without a pause, then show the next card side. A tap on the large emblem SHALL close it at once and go on with the run. The top-bar emblem SHALL then show the new progress and idle again.
+After "Dobrze", the app SHALL open the emblem large over the dimmed card, on the same dark backing as the top-bar emblem, play its correct (roar) animation, then raise its progress gradually to the new value, and close it as soon as the rise ends, without a pause, then show the next card side. A tap on the large emblem SHALL close it at once and go on with the run. The top-bar emblem SHALL then show the new progress and idle again.
 
 #### Scenario: Correct answer feedback
 - **GIVEN** a run at 10 of 26 steps
