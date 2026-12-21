@@ -23,7 +23,7 @@
 
 ## 5. CI and docs
 
-- [ ] 5.1 Add the `screens` job to `.github/workflows/tests.yml` (Playwright browser cache, `npm run e2e`, report upload on failure, manual input to update pictures and upload them); verify the job passes on the PR
+- [x] 5.1 Add the `screens` job to `.github/workflows/tests.yml` (Playwright browser cache, `npm run e2e`, report upload on failure, manual input to update pictures and upload them); verify the job passes on the PR
 - [x] 5.2 Document running, reading the report and updating saved pictures (including the Windows note) in `app/README.md`; verify the documented commands run as written
 - [x] 5.3 Verify a new deck added to `datasets/` in a scratch commit leaves the screen tests passing, then drop the scratch commit
 
