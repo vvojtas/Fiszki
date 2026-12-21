@@ -7,9 +7,9 @@ Every superhero in the app shares one emblem outline: a regular hexagon with a s
 | `emblem-outline.svg` | The shared outline only (black stroke, no fill). |
 | `red-lion.svg` | Red Lion, the first hero. |
 | `red-lion-anim.svg` | Red Lion, animated with CSS inside the SVG: loops forever. A shine glides across the badge, the emblem turns 60° and pauses, the lion breathes and blinks, and the mane line runs like energy. |
-| `red-lion-entrance.svg` | Plays once: the emblem spins in from nothing, then the lion pops in with a bounce. |
-| `red-lion-correct.svg` | Plays once, for a correct answer: the lion roars (the mane puffs, the mouth opens, yellow lines burst out). |
-| `red-lion-incorrect.svg` | Plays once, for a wrong answer: the badge wobbles, then the lion winks (try again). |
+| `red-lion-entrance.svg` | Loops like the base, plus once: the emblem spins in from nothing, then the lion pops in with a bounce. |
+| `red-lion-correct.svg` | Loops like the base, plus once, for a correct answer: the lion roars (the mane puffs, the mouth opens, yellow lines burst out). |
+| `red-lion-incorrect.svg` | Loops like the base, plus once, for a wrong answer: the badge wobbles, then the lion winks (try again). |
 
 All animations are CSS inside the SVG, so they need no library. They stop when the device asks for reduced motion. To replay a play-once file, insert the element again.
 
@@ -20,5 +20,7 @@ Emblem style: black outer border, red fill, a thin yellow line just inside the b
 `demo.html` shows the emblem used as a progress bar, with a slider and buttons for the four animations. Open it in a browser.
 
 - The yellow border line draws itself clockwise from the top centre (`pathLength="100"`, so `stroke-dashoffset = 100 - percent`).
-- The red fill is a circle growing from the centre, clipped to the emblem shape. Empty emblem is black.
-- The SVG must be inline in the page (not an `<img>`) so the app can set the value. The page's `setEmblemProgress(p)` (p from 0 to 1) is the whole API; animations are switched with the classes `m-base`, `m-entrance`, `m-correct` and `m-incorrect` on the `<svg>`.
+- The red fill is a circle growing from the centre, clipped to the emblem shape. The unfilled part is transparent. The circle's radius comes from a small table, so the red area you can see matches the percentage (corners fill last).
+- The SVG must be inline in the page (not an `<img>`) so the app can set the value. The page's `setEmblemProgress(p)` (p from 0 to 1) is the whole API; the one-time animations are started with the classes `m-base`, `m-entrance`, `m-correct` and `m-incorrect` on the `<svg>`.
+
+The spin, shine, breathing, blinking and the mane's yellow line loop in every animation file and every mode. Switching the one-time effect never resets the emblem's rotation.
