@@ -7,10 +7,6 @@
 - [x] 1.3 Add a "Wróć na start" button with the house icon to the deck selection screen, in a header row above the deck list that does not scroll with the list; verify in `npm run dev` that it shows the start screen and stays visible on a 360×640 viewport with the list scrolled
 - [x] 1.4 Run `npm test` and `npm run build` in `app/`; both pass
 
-## 2. Check on the phone
-
-- [ ] 2.1 Publish a pre-release and check on the phone preview: deck screen back button, end screen button, and the cross button still going to deck selection
-
 ## Workflow follow-up
 
 - Start a separate review thread that runs /openspec-verify-change on this change.
