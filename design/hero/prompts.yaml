@@ -1,0 +1,77 @@
+# Prompts for tools/hero_art/gen_hero.py (FLUX.2 [klein] on Cloudflare Workers AI).
+# A prompt = one subject sentence block + one style block. Write full sentences, subject
+# first. Do not name existing shows or characters: describe the look instead.
+# Reference paths are relative to this file; at most 4 per set, each under 512x512.
+
+styles:
+  flat2d: >-
+    Flat 2D vector cartoon in the style of a modern children's TV series: bold clean dark
+    outlines of even thickness, flat solid colours with at most one soft shade, simple
+    rounded shapes, chunky proportions with a big head about one third of the body height,
+    large friendly eyes, cheerful heroic mood, plain white background, crisp edges like an
+    SVG illustration, wordless image with no text or logos.
+  comic: >-
+    Bright children's comic-book illustration: thick black ink outlines, flat bold colours,
+    small halftone dot shading, a few action streaks behind the figure, rounded friendly
+    shapes, chunky proportions with a big head about one third of the body height, large
+    friendly eyes, energetic heroic mood, plain white background, wordless image with no
+    text or speech bubbles.
+
+sets:
+  # Round 1: who is the Red Lion? Several costume ideas, the emblem as the only reference.
+  concepts:
+    style: flat2d
+    count: 3
+    size: [1024, 1024]
+    refs: [refs/red-lion-emblem.png]
+    subjects:
+      helmet: >-
+        A cheerful 7-year-old boy superhero called Red Lion, full body, facing the viewer
+        in a proud hands-on-hips pose. He wears a bright red hero suit with yellow trim, a
+        short yellow cape, black gloves and black boots, and a round red helmet with two
+        small round lion ears and a spiky yellow mane-shaped crest. On his chest is the red
+        hexagon emblem with the yellow-maned lion face from the reference image. The
+        costume uses only red, yellow and black.
+      mane-hair: >-
+        A cheerful 7-year-old boy superhero called Red Lion, full body, facing the viewer
+        with one fist raised. He has big spiky golden-yellow hair shaped like a lion's mane
+        and wears a bright red hero suit, a yellow belt, a short red cape with a yellow
+        lining, and black boots and gloves. On his chest is the red hexagon emblem with
+        the lion face from the reference image. The costume uses only red, yellow and black.
+      hood: >-
+        A cheerful 7-year-old boy superhero called Red Lion, full body, standing ready
+        with fists at his sides and a big smile. He wears a bright red hooded hero suit:
+        the hood has two small round lion ears and a soft yellow mane-like ruff around his
+        face, plus a long red cape, yellow gloves and black boots. On his chest is the red
+        hexagon emblem with the lion face from the reference image. The costume uses only
+        red, yellow and black.
+      mask-badge: >-
+        A cheerful 7-year-old boy superhero called Red Lion, full body, facing the viewer
+        in a heroic stance. He has short dark hair, a small black eye mask, a bright red
+        hero suit with black side stripes, a yellow cape, yellow wristbands and red boots.
+        A big version of the red hexagon emblem with the lion face from the reference
+        image fills his chest. The costume uses only red, yellow and black.
+
+  # Round 2: fill in after a concept is chosen. Put the chosen picture (shrunk to under
+  # 512 px) in refs/ and list it first.
+  turnaround:
+    style: flat2d
+    count: 2
+    size: [1536, 768]
+    refs: [refs/red-lion-emblem.png]
+    subjects:
+      sheet: >-
+        Character turnaround sheet of the same boy superhero as in the first reference
+        image: four full-body views side by side on a plain white background, front,
+        three-quarter, side profile and back, same height, same proportions, same costume,
+        neutral standing pose, evenly spaced.
+  expressions:
+    style: flat2d
+    count: 2
+    size: [1536, 768]
+    refs: [refs/red-lion-emblem.png]
+    subjects:
+      faces: >-
+        Four head-and-shoulders portraits of the same boy superhero as in the first
+        reference image, in a row on white: big happy grin, surprised with wide eyes,
+        embarrassed with a sheepish smile, determined and focused.

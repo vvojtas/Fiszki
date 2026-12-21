@@ -8,3 +8,6 @@ __pycache__/
 
 # Flashcard datasets: audio batches kept only until recorded
 datasets/*.audio.csv
+
+# Hero art drafts (keep only chosen pictures)
+design/hero/out/
