@@ -36,13 +36,15 @@ export class App {
       this.audio.unlock();
       this.showDecks();
     });
-    this.screen(
+    const screen = this.screen(
       "start",
       el("div", { class: "logo" }, el("img", { src: "icons/icon-512.png", alt: "" })),
       el("h1", {}, "Fiszki"),
       el("p", { class: "subtitle" }, "Sprawdź, ile już umiesz po angielsku!"),
       button,
     );
+    // Which build is running, for the parent; set when the app is built.
+    if (__APP_VERSION__) screen.append(el("p", { class: "app-version" }, __APP_VERSION__));
   }
 
   private showDecks(): void {
