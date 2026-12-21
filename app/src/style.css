@@ -66,6 +66,7 @@ h1 {
 /* Start */
 .screen-start, .screen-end, .screen-loading { position: relative; justify-content: center; }
 .logo img { width: min(40vw, 180px); filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35)); animation: bob 3s ease-in-out infinite; }
+.logo.hero img { width: auto; height: min(36vh, 300px); }
 .btn-start { background: linear-gradient(180deg, #facc15, #f59e0b); color: var(--ink); font-size: 1.7rem; padding: 0.7em 2.2em; animation: pulse 1.8s ease-in-out infinite; }
 .app-version {
   position: absolute;

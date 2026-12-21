@@ -38,7 +38,7 @@ export class App {
     });
     const screen = this.screen(
       "start",
-      el("div", { class: "logo" }, el("img", { src: "icons/icon-512.png", alt: "" })),
+      el("div", { class: "logo hero" }, el("img", { src: "hero/red-lion-hero.webp", alt: "" })),
       el("h1", {}, "Super Fiszki"),
       el("p", { class: "subtitle" }, "Sprawdź, ile już umiesz po angielsku!"),
       button,
