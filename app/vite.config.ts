@@ -36,9 +36,9 @@ export default defineConfig({
       registerType: "prompt",
       injectRegister: "auto",
       manifest: {
-        name: "Fiszki",
-        short_name: "Fiszki",
-        description: "Fiszki do nauki angielskiego",
+        name: "Super Fiszki",
+        short_name: "Super Fiszki",
+        description: "Super Fiszki do nauki angielskiego",
         lang: "pl",
         start_url: "/",
         scope: "/",
