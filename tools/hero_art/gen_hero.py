@@ -171,7 +171,8 @@ def main(argv: list[str] | None = None) -> int:
                 "model: %s\nrefs: %s\nseed: %s\n\n%s\n" % (
                     args.model, ", ".join(r.name for r in refs), seed, prompt), encoding="utf-8")
             made += 1
-            print("saved %s" % target.relative_to(REPO_ROOT) if target.is_relative_to(REPO_ROOT) else target)
+            shown = target.relative_to(REPO_ROOT) if target.is_relative_to(REPO_ROOT) else target
+            print("saved %s" % shown)
             time.sleep(PACE_SECONDS)
     print("done: %d new, %d failed%s" % (made, len(failed), (": " + ", ".join(failed)) if failed else ""))
     return 1 if failed else 0
