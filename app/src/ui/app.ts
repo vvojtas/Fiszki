@@ -58,7 +58,10 @@ export class App {
       list.append(button);
     }
     if (this.decks.length === 0) list.append(el("p", {}, "Nie ma jeszcze żadnych zestawów."));
-    this.screen("decks", el("h1", {}, "Wybierz zestaw"), list);
+    const home = el("button", { class: "btn btn-home", type: "button" });
+    setLabel(home, "home", "Wróć na start");
+    home.addEventListener("click", () => this.backToStart());
+    this.screen("decks", el("header", { class: "decks-header" }, home, el("h1", {}, "Wybierz zestaw")), list);
   }
 
   private async startRun(deck: Deck): Promise<void> {
@@ -82,6 +85,11 @@ export class App {
     return this.screen(name, ...children);
   }
 
+  backToStart(): void {
+    this.audio.stop();
+    this.showStart();
+  }
+
   backToDecks(): void {
     this.audio.stop();
     this.showDecks();
@@ -89,8 +97,8 @@ export class App {
 
   showEnd(picture: string, run: Run): void {
     const back = el("button", { class: "btn btn-start btn-back", type: "button" });
-    setLabel(back, "decks", "Wybierz zestaw");
-    back.addEventListener("click", () => this.backToDecks());
+    setLabel(back, "home", "Wróć na start");
+    back.addEventListener("click", () => this.backToStart());
     const reward = new RewardView(picture, run.reveal, uncoveredTiles(run.reveal, run.totalSteps), "reward-end");
     this.screen("end", el("h1", { class: "bravo" }, "Brawo!"), el("p", { class: "subtitle" }, "Cały zestaw zrobiony!"), reward.root, back);
     confetti();

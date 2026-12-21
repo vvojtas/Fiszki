@@ -69,8 +69,10 @@ h1 {
 .btn-start { background: linear-gradient(180deg, #facc15, #f59e0b); color: var(--ink); font-size: 1.7rem; padding: 0.7em 2.2em; animation: pulse 1.8s ease-in-out infinite; }
 
 /* Decks */
-.screen-decks { overflow-y: auto; }
-.deck-list { width: min(100%, 520px); display: flex; flex-direction: column; gap: 14px; }
+.decks-header { width: min(100%, 520px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px; flex: none; }
+.decks-header h1 { font-size: clamp(1.7rem, 7vw, 2.6rem); }
+.btn-home { background: rgba(255, 255, 255, 0.92); color: var(--ink); font-size: 1rem; padding: 0.5em 0.9em; }
+.deck-list { width: min(100%, 520px); display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; overflow-y: auto; padding: 4px 4px 12px; }
 .btn.deck { display: flex; justify-content: space-between; align-items: center; gap: 1em; background: #fff; color: var(--ink); text-align: left; }
 .deck-count { font-size: 0.9rem; font-weight: 700; color: #6d28d9; white-space: nowrap; }
 

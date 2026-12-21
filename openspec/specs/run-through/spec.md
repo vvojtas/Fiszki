@@ -14,11 +14,15 @@ All text the app shows to the child, other than the English words on cards, SHAL
 - **THEN** buttons and messages are in Polish, for example "Start", "Wybierz zestaw", "Sprawdź", "Odwróć", "Dobrze" and "Jeszcze nie"
 
 ### Requirement: Icons on buttons
-Every button SHALL show an icon next to or instead of its text, so that a child who reads slowly can recognise it: a play sign on "Start", an eye on "Sprawdź", turning arrows on "Odwróć", a tick on "Dobrze", a cross on "Jeszcze nie", a grid of cards on "Wybierz zestaw", a speaker on sound buttons and a cross on the button that ends a run.
+Every button SHALL show an icon next to or instead of its text, so that a child who reads slowly can recognise it: a play sign on "Start", an eye on "Sprawdź", turning arrows on "Odwróć", a tick on "Dobrze", a cross on "Jeszcze nie", a grid of cards on "Wybierz zestaw", a speaker on sound buttons, a cross on the button that ends a run and a house on "Wróć na start".
 
 #### Scenario: Answer buttons with icons
 - **WHEN** "Dobrze" and "Jeszcze nie" are shown
 - **THEN** "Dobrze" shows a tick and "Jeszcze nie" shows a cross, each next to its word
+
+#### Scenario: Back to start with a house
+- **WHEN** a "Wróć na start" button is shown
+- **THEN** it shows a house next to its words
 
 ### Requirement: Start screen
 The app SHALL open on a start screen with a single "Start" button that leads to deck selection.
@@ -28,7 +32,7 @@ The app SHALL open on a start screen with a single "Start" button that leads to 
 - **THEN** the deck selection screen is shown
 
 ### Requirement: Deck selection
-The deck selection screen SHALL list every deck in the app by its name and number of cards, newest deck (by its date) first. Choosing a deck SHALL start a new run through that deck.
+The deck selection screen SHALL list every deck in the app by its name and number of cards, newest deck (by its date) first. Choosing a deck SHALL start a new run through that deck. The screen SHALL also show a "Wróć na start" button that leads back to the start screen.
 
 #### Scenario: Choosing a deck
 - **GIVEN** the app contains the deck "Tiger 1, my body"
@@ -39,6 +43,16 @@ The deck selection screen SHALL list every deck in the app by its name and numbe
 - **GIVEN** decks dated 2026-12-20 and 2027-01-10
 - **WHEN** the deck selection screen is shown
 - **THEN** the deck dated 2027-01-10 is at the top
+
+#### Scenario: Back to the start screen
+- **GIVEN** the deck selection screen is shown
+- **WHEN** the child presses "Wróć na start"
+- **THEN** the start screen is shown, and pressing "Start" there opens deck selection again
+
+#### Scenario: Back button with many decks
+- **GIVEN** more decks than fit on the screen
+- **WHEN** the deck selection screen is shown
+- **THEN** the "Wróć na start" button is visible without scrolling
 
 ### Requirement: Two sides per card
 A run SHALL contain every card of the chosen deck twice: once starting from the Polish side and once starting from the English side. The order of these card sides SHALL be random and SHALL differ between runs.
@@ -204,11 +218,16 @@ After "Dobrze", the app SHALL open the progress picture large and animate the ne
 - **THEN** the large progress picture opens, the 11th step uncovers with an animation, and the next card side is shown after the picture closes
 
 ### Requirement: End of run
-When the last card side is answered with "Dobrze", the app SHALL show the whole reward picture with a celebration and a Polish message, and SHALL offer to go back to deck selection.
+When the last card side is answered with "Dobrze", the app SHALL show the whole reward picture with a celebration and a Polish message, and SHALL offer a "Wróć na start" button that leads to the start screen.
 
 #### Scenario: Finishing a run
 - **WHEN** the last card side is answered with "Dobrze"
-- **THEN** the whole reward picture is shown with a celebration, and a button leads back to deck selection
+- **THEN** the whole reward picture is shown with a celebration, and a "Wróć na start" button is shown
+
+#### Scenario: Leaving the end screen
+- **GIVEN** the end screen of a finished run is shown
+- **WHEN** the child presses "Wróć na start"
+- **THEN** the start screen is shown and any sound still playing stops
 
 ### Requirement: Ending a run early
 During a run a button with a cross SHALL end the run at once and go back to deck selection, without asking.
