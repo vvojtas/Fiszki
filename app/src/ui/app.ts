@@ -107,7 +107,7 @@ export class App {
       "end",
       el("div", { class: "title-burst bravo-burst" }, starburst("burst-bravo"), el("h1", { class: "bravo" }, "Brawo!")),
       el("p", { class: "subtitle" }, "Cały zestaw zrobiony!"),
-      el("div", { class: "emblem-end" }, emblem.root),
+      el("div", { class: "end-row" }, heroFigure("hero-end"), el("div", { class: "emblem-end" }, emblem.root)),
       back,
     );
     applyHeroColors(screen, hero);
@@ -118,6 +118,7 @@ export class App {
 }
 
 class RunScreen {
+  private heroEl!: HTMLImageElement;
   private cardEl!: HTMLDivElement;
   private flipButton!: HTMLButtonElement;
   private answers!: HTMLDivElement;
@@ -152,7 +153,8 @@ class RunScreen {
 
     this.cardEl = el("div", { class: "card" });
     this.cardEl.addEventListener("click", () => this.flip());
-    const stage = el("div", { class: "stage" }, el("div", { class: "card-scene" }, this.cardEl));
+    this.heroEl = heroFigure("hero-run");
+    const stage = el("div", { class: "stage" }, el("div", { class: "card-wrap" }, el("div", { class: "card-scene" }, this.cardEl), this.heroEl));
 
     this.flipButton = el("button", { class: "btn btn-flip", type: "button" });
     setLabel(this.flipButton, "eye", "Sprawdź");
@@ -222,6 +224,7 @@ class RunScreen {
     this.cardEl.classList.remove("flipped");
     this.cardEl.replaceChildren(this.face(side.start, "front"), this.face(otherSide(side.start), "back"));
     const scene = this.cardEl.parentElement!;
+    heroReact(this.heroEl, "hero-oops");
     scene.classList.remove("enter");
     void scene.offsetWidth; // restart the entry animation
     scene.classList.add("enter");
@@ -254,6 +257,7 @@ class RunScreen {
     if (this.busy || !this.answers.classList.contains("visible")) return;
     this.setBusy(true);
     const before = this.run.progress;
+    heroReact(this.heroEl, "hero-hop");
     this.run.correct();
     if (this.run.finished) {
       this.app.showEnd(this.hero);
@@ -325,4 +329,16 @@ function preloadImage(src: string): Promise<void> {
     img.onload = img.onerror = () => resolve();
     img.src = src;
   });
+}
+
+/** The team's hero standing next to the card or the emblem; purely decorative. */
+function heroFigure(cls: string): HTMLImageElement {
+  return el("img", { class: `hero-figure ${cls}`, src: "hero/red-lion-hero.webp", alt: "" });
+}
+
+/** Plays a one-off hero reaction (a CSS animation class) from the start. */
+function heroReact(hero: HTMLElement, cls: "hero-hop" | "hero-oops"): void {
+  hero.classList.remove("hero-hop", "hero-oops");
+  void hero.offsetWidth;
+  hero.classList.add(cls);
 }
