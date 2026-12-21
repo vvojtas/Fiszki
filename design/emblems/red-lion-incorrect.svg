@@ -1,20 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="lion-emblem m-incorrect" viewBox="-110 -110 220 220" width="440" height="440" role="img" aria-label="Red Lion emblem">
 <title>Red Lion emblem</title>
-<!-- Spin, shine, breathing, blinking and the mane line loop forever. The named effect plays once; re-insert the element to replay it. -->
+<!-- The mane line loops forever; the named effect plays once. Re-insert the element to replay it. -->
 <style>
 .lion-emblem .spinner,.lion-emblem .emb,.lion-emblem .lion,.lion-emblem .breathe,.lion-emblem .mane,.lion-emblem .burst,.lion-emblem .all,.lion-emblem .band{transform-box:view-box;transform-origin:0 0}
 .lion-emblem .eyes,.lion-emblem .eyer{transform-box:view-box;transform-origin:0 -2px}
 .lion-emblem .eyer{transform-origin:9.5px -2px}
 .lion-emblem .om,.lion-emblem .burst{opacity:0}
-/* always running, never reset when the one-time animation changes */
-.lion-emblem .spinner{animation:le-spin 4s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes le-spin{0%,55%{transform:rotate(0)}85%,100%{transform:rotate(60deg)}}
-.lion-emblem .band{animation:le-shine 4s ease-in-out infinite}
+.lion-emblem .band{transform:rotate(25deg) translateX(-150px)}
+/* idle only. The spin is paused (not removed) outside idle, so the emblem keeps its angle. */
+.lion-emblem .spinner{animation:le-spin 24s infinite}
+.lion-emblem .spinner{animation-timing-function:cubic-bezier(.65,0,.35,1);animation-play-state:paused}
+.m-base .spinner{animation-play-state:running}
+@keyframes le-spin{0.000%,9.167%{transform:rotate(0deg)}16.667%,25.833%{transform:rotate(60deg)}33.333%,42.500%{transform:rotate(120deg)}50.000%,59.167%{transform:rotate(180deg)}66.667%,75.833%{transform:rotate(240deg)}83.333%,92.500%{transform:rotate(300deg)}14.167%{transform:rotate(60deg)}30.833%{transform:rotate(120deg)}47.500%{transform:rotate(180deg)}64.167%{transform:rotate(240deg)}80.833%{transform:rotate(300deg)}97.500%{transform:rotate(360deg)}}
+.m-base .band{animation:le-shine 4s ease-in-out infinite}
 @keyframes le-shine{0%,8%{transform:rotate(25deg) translateX(-150px)}45%,100%{transform:rotate(25deg) translateX(160px)}}
-.lion-emblem .breathe{animation:le-breathe 4s ease-in-out infinite}
+.m-base .breathe{animation:le-breathe 4s ease-in-out infinite}
 @keyframes le-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-.lion-emblem .eyes{animation:le-blink 5s infinite}
+.m-base .eyes{animation:le-blink 5s infinite}
 @keyframes le-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+/* every mode */
 .lion-emblem .energy{stroke-dasharray:14 8;animation:le-energy 3s linear infinite}
 @keyframes le-energy{to{stroke-dashoffset:-88}}
 /* one-time: entrance */
