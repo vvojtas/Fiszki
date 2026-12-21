@@ -76,6 +76,6 @@ The start screen shows the build's version in small text in its lower right corn
 
 1. Open the app's address in Chrome on the Android phone, while online.
 2. Chrome menu → *Add to Home screen* → *Install*.
-3. The *Fiszki* icon opens the app full screen. It now works without internet.
+3. The *Super Fiszki* icon opens the app full screen. It now works without internet.
 
 A newly published version downloads in the background the next time the app is opened online, and is used from the start after that (close the app fully and open it again). A run in progress is never interrupted.
