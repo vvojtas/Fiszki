@@ -1,0 +1,53 @@
+# Design
+
+## Context
+
+See proposal.md for why. The app is plain TypeScript building the DOM itself (`app/src/ui/app.ts`), with no UI framework. Relevant facts for testing:
+
+- Random choices (card order, reward picture, reveal plan, confetti) all go through `Math.random`.
+- Sound goes through one `AudioEngine` (`app/src/audio/engine.ts`): recordings are fetched, decoded with `AudioContext.decodeAudioData` and played as buffer sources; triumph and wrong sounds are oscillators.
+- Decks and rewards are loaded from `data/decks.json` and `data/rewards.json`; the version label is fixed at build time.
+- A Dobrze answer waits about 1.6 s (reveal animation); a Jeszcze nie answer waits for the wrong sound and the spoken sentence.
+- The parent develops on Windows; CI and cloud sessions run Linux. The phone is Android only.
+
+## Goals / Non-Goals
+
+**Goals:**
+- Real-browser tests of the built app on a phone screen and a PC window, run on every PR.
+- No change to the app's source code for testability.
+
+**Non-Goals:**
+- Testing on a real Android device or in Firefox/Safari.
+- Checking how sounds actually sound (only which recordings play, in which order).
+- Testing the publish workflow or the Cloudflare host.
+- Replacing the unit tests; game rules stay tested there.
+
+## Decisions
+
+**Playwright Test (`@playwright/test`), Chromium only.** Chosen by the parent over Vitest DOM tests and Vitest browser mode, because it drives the built, installable app (service worker, offline) like a person. Chromium matches Chrome on Android and Chrome/Edge on the PC. The version is pinned exactly in `package.json`, so CI, Windows and cloud sessions use the same browser build.
+
+**Two projects in `playwright.config.ts`.** `phone` uses Playwright's Android phone preset (Pixel 7: about 412×915, touch, mobile user agent); `desktop` uses the Desktop Chrome preset (1280×720). Every test runs in both. Tests tap with `click()`, which Playwright turns into taps on the touch project.
+
+**Test the production build.** The config's `webServer` runs `npm run build` then `vite preview` on a fixed port; locally it reuses a running server. This is the same output that gets published, including the service worker.
+
+**Fixed test data via network routes, not app changes.** Each test routes `data/decks.json` to a fixture deck of two real cards from `tig-1` (oczy/eyes, uszy/ears, using their existing pictures and recordings) and `data/rewards.json` to one fixed reward. Adding decks to `datasets/` therefore never changes test results or saved pictures. Alternative: a test-only build flag or URL parameter in the app; rejected because it adds code that ships to the child.
+
+**Seeded randomness via an init script.** Before the app loads, an init script replaces `Math.random` with a seeded generator (the same mulberry32 the unit tests use), seed set per test. Same order every run; a test can pick a seed that gives a Polish-first side.
+
+**Sound recorder via an init script.** The init script wraps `fetch` (remembering which URL each `arrayBuffer()` came from), `AudioContext.prototype.decodeAudioData` (mapping the decoded buffer to that URL) and `AudioBufferSourceNode.prototype.start` (pushing the URL onto `window.__played`). Oscillator sounds are recorded as `triumph` / `wrong` by wrapping `OscillatorNode.prototype.start`. Chromium is launched with `--autoplay-policy=no-user-gesture-required` and plays into its built-in fake output, so no sound device is needed and the real timing (end of each clip) still applies. Alternative: a full fake `AudioContext`; rejected because the real one keeps the app's waiting behaviour honest.
+
+**Screen pictures with `toHaveScreenshot`.** Start, deck selection, Polish side, English side (after flip) and the end screen, per project. Animations are disabled, the caret hidden, and the version label masked. A small tolerance (`maxDiffPixelRatio` about 0.01) absorbs anti-aliasing. Saved pictures live in `app/e2e/__screenshots__/` and are made on Linux only, because fonts differ by OS ("Trebuchet MS" exists on Windows, not on Linux).
+
+**Picture comparisons are Linux-only.** On Windows the picture assertions are skipped (flow, sound and offline tests still run); `npm run e2e` says so. CI on Linux is the judge. To update pictures after an intended change, run `npm run e2e:update` in a Linux cloud session or use the workflow's manual "update screenshots" input, which uploads the new pictures as a run artifact to commit.
+
+**Offline check (desktop project only).** Load the app, wait for `navigator.serviceWorker.ready` and the precache, set the browser context offline, reload, then start the test deck. One project is enough: the service worker does not depend on screen size.
+
+**CI job.** A third job `screens` in `.github/workflows/tests.yml`: setup Python (the build runs the dataset check) and Node, `npm ci`, `npx playwright install --with-deps chromium` (cached by Playwright version), `npm run e2e`. On failure it uploads `playwright-report/` and `test-results/` (expected/actual/diff pictures). Retries: 0 locally, 1 in CI, with traces only on retry.
+
+## Risks / Trade-offs
+
+- [Saved pictures made in a cloud session may differ slightly from the GitHub runner] → both use Playwright's pinned Chromium on Ubuntu; if they still differ, regenerate them from the CI artifact once.
+- [Real audio timing makes tests slower (~2 s per answer)] → the fixture deck has only 2 cards (4 sides); total run target under 2 minutes for both projects.
+- [Windows runs skip picture checks, so a local pass is not the full result] → stated in the README and in the command output; CI decides.
+- [Wrapping browser APIs could hide an app bug in sound loading] → the recorder only observes and forwards calls; a missing recording still shows up as a missing entry.
+- [Chromium download (~150 MB) on every CI run] → cache `~/.cache/ms-playwright` keyed by the Playwright version.
