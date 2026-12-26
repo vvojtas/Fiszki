@@ -157,6 +157,7 @@ h1 { color: #fff; -webkit-text-stroke: 1.5px var(--outline); paint-order: stroke
 .lion-emblem { display: block; width: 100%; height: 100%; overflow: visible; }
 
 .stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.card-wrap { position: relative; display: flex; align-items: center; justify-content: center; max-height: 100%; }
 .card-scene { width: min(88vw, 420px, 56dvh); aspect-ratio: 3 / 4; max-height: 100%; }
 /* Each face turns on its own (no preserve-3d on the card): Firefox left stray lines on the card
    when anything inside a preserve-3d card was repainted, e.g. after pressing the sound button.
@@ -249,3 +250,46 @@ h1 { color: #fff; -webkit-text-stroke: 1.5px var(--outline); paint-order: stroke
   .logo img, .btn-start, .starburst, .bravo-burst, .emblem-large, .screen { animation: none !important; }
 }
 
+
+/* The hero stands next to the card during a run and next to the emblem at the end.
+   On a phone the card sits at the top of its space and the hero stands just below its
+   lower left corner; with room to spare he stands beside the card. */
+.hero-figure { pointer-events: none; user-select: none; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35)); transform-origin: 50% 100%; }
+.screen-run .stage { align-items: flex-start; padding-top: 2px; }
+.hero-run { position: absolute; z-index: 2; height: 30%; left: -5%; bottom: -12%; animation: hero-idle 3.2s ease-in-out infinite; }
+.hero-run.hero-hop { animation: hero-hop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.hero-run.hero-oops { animation: hero-oops 0.6s ease both; }
+
+/* End screen: the hero as tall as a card, in a red power aura, with the full emblem beside him
+   (on a phone the emblem sits over his lower right side). */
+.end-row { position: relative; display: flex; align-items: flex-end; justify-content: center; margin: 0.2em 0 1.2em; }
+.end-row .emblem-end { position: absolute; right: -4vw; bottom: -2%; width: min(40vw, 22dvh, 200px); margin: 0; z-index: 2; }
+.hero-aura { position: relative; height: calc(min(80vw, 420px, 46dvh) * 4 / 3); aspect-ratio: 400 / 565; animation: hero-hop 0.7s 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+.hero-aura::before, .hero-aura::after {
+  content: ""; position: absolute; inset: -6% -22% -2%; z-index: 0; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse 50% 58% at 50% 58%, #fff6c2 0 14%, #ffb21a 30%, #ff3b0f 52%, rgba(200, 0, 0, 0.55) 68%, transparent 76%);
+  filter: blur(6px); transform-origin: 50% 100%; animation: aura-flicker 0.5s ease-in-out infinite alternate;
+}
+.hero-aura::after {
+  inset: -18% -10% 0; opacity: 0.85;
+  background:
+    conic-gradient(from 180deg at 50% 100%, transparent 0 8%, rgba(255, 40, 0, 0.9) 12% 14%, transparent 18% 26%, rgba(255, 140, 0, 0.9) 30% 32%, transparent 36% 64%, rgba(255, 140, 0, 0.9) 68% 70%, transparent 74% 82%, rgba(255, 40, 0, 0.9) 86% 88%, transparent 92%);
+  -webkit-mask: radial-gradient(ellipse 50% 62% at 50% 62%, #000 40%, transparent 72%); mask: radial-gradient(ellipse 50% 62% at 50% 62%, #000 40%, transparent 72%);
+  filter: blur(3px); animation: aura-rise 0.9s linear infinite;
+}
+.hero-end { position: relative; z-index: 1; height: 100%; filter: drop-shadow(0 0 3px #fff1a8) drop-shadow(0 0 10px #ff4a12) drop-shadow(0 0 22px #ff0000); animation: aura-glow 0.6s ease-in-out infinite alternate; }
+@media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+  .screen-run .stage { align-items: center; padding-top: 0; }
+  .hero-run { height: 72%; left: auto; right: calc(100% + 24px); bottom: 0; }
+  .end-row { gap: 6vw; align-items: center; }
+  .end-row .emblem-end { position: static; width: min(40dvh, 320px); }
+  .hero-aura { height: calc(min(46vh, 420px) * 4 / 3 * 0.85); }
+}
+@keyframes aura-flicker { from { transform: scale(0.97, 0.95); opacity: 0.85; } to { transform: scale(1.04, 1.07); opacity: 1; } }
+@keyframes aura-rise { from { transform: translateY(4%) scaleY(0.96); } 50% { transform: translateY(-3%) scaleY(1.05); } to { transform: translateY(4%) scaleY(0.96); } }
+@keyframes aura-glow { to { filter: drop-shadow(0 0 5px #fff1a8) drop-shadow(0 0 16px #ff4a12) drop-shadow(0 0 34px #ff0000); } }
+@media (prefers-reduced-motion: reduce) { .hero-aura, .hero-aura::before, .hero-aura::after, .hero-end { animation: none !important; } }
+@keyframes hero-idle { 50% { translate: 0 -6px; } }
+@keyframes hero-hop { 0% { translate: 0 0; scale: 1; } 30% { translate: 0 -22%; scale: 1.04; } 60% { translate: 0 0; scale: 1.06 0.94; } 100% { translate: 0 0; scale: 1; } }
+@keyframes hero-oops { 20% { rotate: -8deg; } 45% { rotate: 6deg; } 70% { rotate: -3deg; } 100% { rotate: 0deg; } }
+@media (prefers-reduced-motion: reduce) { .hero-figure { animation: none !important; } }
