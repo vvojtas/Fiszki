@@ -1,25 +1,26 @@
 import { AudioEngine } from "../audio/engine";
 import { meaningSequence, otherSide } from "../audio/sequence";
-import { FALLBACK_REWARD, OZNACZA_AUDIO, loadDecks, loadRewards, type Card, type Deck } from "../data";
-import { pickReward, uncoveredTiles } from "../game/progress";
+import { OZNACZA_AUDIO, SUPER_POWER_AUDIO, loadDecks, type Card, type Deck } from "../data";
 import type { Lang } from "../game/queue";
 import { Run } from "../game/run";
+import { CURRENT_HERO, applyHeroColors, type Hero } from "../heroes";
 import { confetti } from "./confetti";
 import { el, icon, setLabel, wait } from "./dom";
-import { RewardView, measureAspect } from "./reward";
+import { Emblem, RISE_MS } from "./emblem/emblem";
+import { heroBelt, starburst } from "./theme";
 
-const REVEAL_HOLD_MS = 1300;
+/** "Dobrze": pause before the roar, while the large emblem pops in. */
+const REVEAL_OPEN_MS = 200;
 
 export class App {
   private audio = new AudioEngine();
   private decks: Deck[] = [];
-  private rewards: string[] = [];
 
   constructor(private root: HTMLElement) {}
 
   async start(): Promise<void> {
     this.screen("loading", el("div", { class: "spinner" }));
-    [this.decks, this.rewards] = await Promise.all([loadDecks(), loadRewards()]);
+    this.decks = await loadDecks();
     this.showStart();
   }
 
@@ -38,10 +39,15 @@ export class App {
     });
     const screen = this.screen(
       "start",
-      el("div", { class: "logo" }, el("img", { src: "icons/icon-512.png", alt: "" })),
-      el("h1", {}, "Super Fiszki"),
-      el("p", { class: "subtitle" }, "Sprawdź, ile już umiesz po angielsku!"),
-      button,
+      el(
+        "div",
+        { class: "start-main" },
+        el("div", { class: "logo" }, el("img", { src: "icons/icon-512.png", alt: "" })),
+        el("div", { class: "title-burst" }, starburst("burst-title"), el("h1", {}, "Super Fiszki")),
+        el("p", { class: "subtitle" }, "Sprawdź, ile już umiesz po angielsku!"),
+        button,
+      ),
+      heroBelt(CURRENT_HERO),
     );
     // Which build is running, for the parent; set when the app is built.
     if (__APP_VERSION__) screen.append(el("p", { class: "app-version" }, __APP_VERSION__));
@@ -63,19 +69,14 @@ export class App {
     const home = el("button", { class: "btn btn-home", type: "button" });
     setLabel(home, "home", "Wróć na start");
     home.addEventListener("click", () => this.backToStart());
-    this.screen("decks", el("header", { class: "decks-header" }, home, el("h1", {}, "Wybierz zestaw")), list);
+    this.screen("decks", el("header", { class: "decks-header" }, home, el("h1", { class: "comic-title" }, "Wybierz zestaw")), list);
   }
 
   private async startRun(deck: Deck): Promise<void> {
     this.screen("loading", el("div", { class: "spinner" }), el("p", {}, "Ładuję…"));
-    const picture = pickReward(this.rewards, Math.random) ?? FALLBACK_REWARD;
-    const urls = deck.cards.flatMap((c) => [c.audioEn, c.audioPl]).concat(OZNACZA_AUDIO);
-    const [aspect] = await Promise.all([
-      measureAspect(picture),
-      ...urls.map((u) => this.audio.load(u)),
-      ...deck.cards.map((c) => preloadImage(c.image)),
-    ]);
-    new RunScreen(this, deck, new Run(deck.cards.length, aspect, Math.random), picture).show();
+    const urls = deck.cards.flatMap((c) => [c.audioEn, c.audioPl]).concat(OZNACZA_AUDIO, SUPER_POWER_AUDIO);
+    await Promise.all([...urls.map((u) => this.audio.load(u)), ...deck.cards.map((c) => preloadImage(c.image))]);
+    new RunScreen(this, deck, new Run(deck.cards.length, Math.random), CURRENT_HERO).show();
   }
 
   /** Used by the run screen. */
@@ -97,14 +98,22 @@ export class App {
     this.showDecks();
   }
 
-  showEnd(picture: string, run: Run): void {
+  showEnd(hero: Hero): void {
     const back = el("button", { class: "btn btn-start btn-back", type: "button" });
     setLabel(back, "home", "Wróć na start");
     back.addEventListener("click", () => this.backToStart());
-    const reward = new RewardView(picture, run.reveal, uncoveredTiles(run.reveal, run.totalSteps), "reward-end");
-    this.screen("end", el("h1", { class: "bravo" }, "Brawo!"), el("p", { class: "subtitle" }, "Cały zestaw zrobiony!"), reward.root, back);
+    const emblem = new Emblem(hero, 1);
+    const screen = this.screen(
+      "end",
+      el("div", { class: "title-burst bravo-burst" }, starburst("burst-bravo"), el("h1", { class: "bravo" }, "Brawo!")),
+      el("p", { class: "subtitle" }, "Cały zestaw zrobiony!"),
+      el("div", { class: "emblem-end" }, emblem.root),
+      back,
+    );
+    applyHeroColors(screen, hero);
     confetti();
-    void this.audio.triumph();
+    void this.audio.play(SUPER_POWER_AUDIO);
+    void emblem.play("entrance", "full");
   }
 }
 
@@ -112,7 +121,8 @@ class RunScreen {
   private cardEl!: HTMLDivElement;
   private flipButton!: HTMLButtonElement;
   private answers!: HTMLDivElement;
-  private miniSlot!: HTMLButtonElement;
+  private emblemSlot!: HTMLButtonElement;
+  private emblem!: Emblem;
   private leftLabel!: HTMLSpanElement;
   private overlay: HTMLDivElement | undefined;
   private flipped = false;
@@ -124,7 +134,7 @@ class RunScreen {
     private app: App,
     private deck: Deck,
     private run: Run,
-    private picture: string,
+    private hero: Hero,
   ) {}
 
   show(): void {
@@ -134,8 +144,9 @@ class RunScreen {
       this.app.backToDecks();
     });
     this.leftLabel = el("span", { class: "left" });
-    this.miniSlot = el("button", { class: "mini", type: "button", "aria-label": "Pokaż obrazek" });
-    this.miniSlot.addEventListener("click", () => {
+    this.emblem = new Emblem(this.hero, this.run.progress);
+    this.emblemSlot = el("button", { class: "emblem-mini", type: "button", "aria-label": "Pokaż postęp" }, this.emblem.root);
+    this.emblemSlot.addEventListener("click", () => {
       if (!this.busy) this.openLarge();
     });
 
@@ -154,13 +165,15 @@ class RunScreen {
     notYet.addEventListener("click", () => void this.missed());
     this.answers = el("div", { class: "answers" }, notYet, good);
 
-    this.app.render(
+    const screen = this.app.render(
       "run",
-      el("header", { class: "topbar" }, quit, el("span", { class: "deck-title" }, this.deck.name), this.leftLabel, this.miniSlot),
+      el("header", { class: "topbar" }, quit, el("span", { class: "deck-title" }, this.deck.name), this.leftLabel, this.emblemSlot),
       stage,
       el("footer", { class: "controls" }, this.flipButton, this.answers),
     );
-    this.renderMini();
+    applyHeroColors(screen, this.hero);
+    this.renderProgress();
+    void this.emblem.play("entrance");
     this.showSide();
   }
 
@@ -172,9 +185,8 @@ class RunScreen {
     return lang === "pl" ? this.card.audioPl : this.card.audioEn;
   }
 
-  private renderMini(): void {
-    const view = new RewardView(this.picture, this.run.reveal, uncoveredTiles(this.run.reveal, this.run.done), "reward-mini");
-    this.miniSlot.replaceChildren(view.root);
+  private renderProgress(): void {
+    this.emblem.setProgress(this.run.progress, false);
     this.leftLabel.textContent = `${this.run.done} / ${this.run.totalSteps}`;
   }
 
@@ -241,21 +253,26 @@ class RunScreen {
   private async correct(): Promise<void> {
     if (this.busy || !this.answers.classList.contains("visible")) return;
     this.setBusy(true);
-    void this.app.sound.triumph();
-    const beforeDone = this.run.done;
-    const tiles = this.run.correct();
-    const large = this.openLarge(uncoveredTiles(this.run.reveal, beforeDone));
-    await wait(300);
-    if (this.closed) return;
-    large.reveal(tiles);
-    await wait(REVEAL_HOLD_MS);
-    if (this.closed) return;
-    this.closeLarge();
+    const before = this.run.progress;
+    this.run.correct();
     if (this.run.finished) {
-      this.app.showEnd(this.picture, this.run);
+      this.app.showEnd(this.hero);
       return;
     }
-    this.renderMini();
+    void this.app.sound.triumph();
+    const large = this.openLarge(before);
+    // A tap on the large emblem skips the rest of the reveal and goes on with the run.
+    let skip!: () => void;
+    const skipped = new Promise<"skip">((resolve) => (skip = () => resolve("skip")));
+    this.overlay!.addEventListener("click", () => skip());
+    const step = async (p: Promise<void>) => (await Promise.race([p, skipped])) !== "skip";
+    if ((await step(wait(REVEAL_OPEN_MS))) && !this.closed && (await step(large.play("correct"))) && !this.closed) {
+      large.setProgress(this.run.progress);
+      await step(wait(RISE_MS));
+    }
+    if (this.closed) return;
+    this.closeLarge();
+    this.renderProgress();
     this.showSide();
   }
 
@@ -267,24 +284,26 @@ class RunScreen {
     const scene = this.cardEl.parentElement!;
     scene.classList.remove("enter");
     scene.classList.add("shake");
+    const reaction = this.emblem.play("incorrect");
     await this.app.sound.wrong();
     if (this.closed) return;
     scene.classList.remove("shake");
-    await this.app.sound.sequence(clips);
+    await Promise.all([this.app.sound.sequence(clips), reaction]);
     if (this.closed) return;
     this.run.missed();
     this.showSide();
   }
 
-  private openLarge(uncovered = uncoveredTiles(this.run.reveal, this.run.done)): RewardView {
+  /** Opens a large emblem over the card, showing `progress` (default: the current one). */
+  private openLarge(progress = this.run.progress): Emblem {
     this.closeLarge();
-    const view = new RewardView(this.picture, this.run.reveal, uncovered, "reward-large");
-    this.overlay = el("div", { class: "overlay" }, view.root);
+    const large = new Emblem(this.hero, progress);
+    this.overlay = el("div", { class: "overlay" }, el("div", { class: "emblem-large" }, large.root));
     this.overlay.addEventListener("click", () => {
       if (!this.busy) this.closeLarge();
     });
     this.root().append(this.overlay);
-    return view;
+    return large;
   }
 
   private closeLarge(): void {

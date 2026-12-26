@@ -23,11 +23,7 @@ describe("buildDecks", () => {
   it("turns the decks into decks.json and copies their media", () => {
     const dir = tempCopyOfDatasets();
     const outDir = path.join(dir, "out");
-    const result = buildDecks({
-      datasetsDir: path.join(dir, "datasets"),
-      outDir,
-      rewardsDir: path.join(dir, "none"),
-    });
+    buildDecks({ datasetsDir: path.join(dir, "datasets"), outDir });
     const json = JSON.parse(fs.readFileSync(path.join(outDir, "decks.json"), "utf8"));
     const tig = json.decks.find((d: { id: string }) => d.id === "tig-1");
     expect(tig.name).toBe("Tiger 1, my body");
@@ -37,7 +33,7 @@ describe("buildDecks", () => {
         expect(fs.existsSync(path.join(outDir, link.replace(/^data\//, "")))).toBe(true);
       }
     }
-    expect(result.rewards).toEqual([]);
+    expect(fs.existsSync(path.join(outDir, "rewards.json"))).toBe(false);
   });
 
   it("stops with the check's message when a deck is broken", () => {
@@ -48,15 +44,5 @@ describe("buildDecks", () => {
     expect(() => buildDecks({ datasetsDir: path.join(dir, "datasets"), outDir })).toThrow(BuildError);
     expect(() => buildDecks({ datasetsDir: path.join(dir, "datasets"), outDir })).toThrow(/tig-1\.yaml/);
     expect(fs.existsSync(path.join(outDir, "decks.json"))).toBe(false);
-  });
-
-  it("lists reward pictures", () => {
-    const dir = tempCopyOfDatasets();
-    const rewardsDir = path.join(dir, "rewards");
-    fs.mkdirSync(rewardsDir);
-    fs.writeFileSync(path.join(rewardsDir, "rocket.png"), "x");
-    fs.writeFileSync(path.join(rewardsDir, "CREDITS.md"), "x");
-    const result = buildDecks({ datasetsDir: path.join(dir, "datasets"), outDir: path.join(dir, "out"), rewardsDir });
-    expect(result.rewards).toEqual(["rewards/rocket.png"]);
   });
 });
