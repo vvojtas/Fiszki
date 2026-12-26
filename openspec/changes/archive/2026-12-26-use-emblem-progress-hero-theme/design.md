@@ -28,7 +28,7 @@ Copy the `<svg>` from `demo.html` to `app/src/ui/emblem/red-lion.svg` and its em
 ### `Emblem` class with unique ids per instance
 `new Emblem(hero)` parses the markup, rewrites every `id` and `url(#…)` reference with a per-instance suffix (up to four emblems can be on screen: belt, top bar, overlay, end screen), and exposes:
 - `setProgress(p, { animate })`: the demo's radius table and ring offset. The progress transition is lengthened from 0.5 s to 0.72 s for the "rise gradually" step; `animate: false` sets it at once (new overlay, belt, end screen).
-- `play(mode)`: the demo's `playMode`, including `settleFastSpin`. Returns a promise that resolves when a one-time animation ends (entrance 1.6 s, correct 1.4 s, incorrect 2 s; resolves at once under reduced motion), then switches back to `m-base` unless told otherwise.
+- `play(mode)`: the demo's `playMode`, including `settleFastSpin`. Returns a promise that resolves when a one-time animation ends (entrance 1.6 s, correct 1.12 s, incorrect 2 s; resolves at once under reduced motion), then switches back to `m-base` unless told otherwise.
 - `data-progress` (0–100, rounded) and `data-mode` on the root SVG for the screen tests.
 
 The id suffixing and radius table are pure functions (`emblem/progress.ts`), unit tested without a DOM library.

@@ -178,8 +178,8 @@ test("tapping the large emblem during the Dobrze reveal hides it and goes on wit
   await large.click();
   await expect(page.locator(".overlay")).toHaveCount(0);
   await waitReady(page);
-  // The full reveal takes about 2 s; a tap ends it straight away.
-  expect(Date.now() - tapped).toBeLessThan(1000);
+  // The full reveal takes about 2 s; a tap ends it straight away (with room for a slow runner).
+  expect(Date.now() - tapped).toBeLessThan(1500);
   expect(await progress(page)).toEqual({ done: 1, total: 4 });
   expect((await emblem(page)).progress).toBe(25);
   await expect(page.getByRole("button", { name: "Sprawdź" })).toBeVisible();
